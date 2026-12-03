@@ -14,6 +14,7 @@ namespace Rok
         public string[] enemies;
         public string boardFrame;
         public string summonButton;
+        public string yangButton, yinButton, rerollButton;
         public string[] cells;      // 오행 칸: 목·화·토·금·수·빈칸 순
 
         // 전장 그림(세로로 긴 배경). 위쪽(원형 전장)은 그대로 두고, 아래 풀밭 가운데만 화면 길이에 맞춰 늘린다.
@@ -37,9 +38,17 @@ namespace Rok
         public float gap;              // 원형 전장과 명식판 사이 최소 간격
         public float bottomMargin;     // 명식판 아래 여백
         public float[] speedRect;      // 배속 버튼 x,y,w,h (전장 왼쪽 위 기준, 줄 너비 비율)
-        public float[] boardCells;     // 명식판 틀 안 칸 영역 x,y,w,h (틀 그림 비율)
-        public float[] boardSummon;    // 명식판 틀 안 소환 버튼 영역 x,y,w,h (틀 그림 비율)
+        public float boardWidth;       // 명식판 너비 (줄 너비 비율). 좌우 남는 곳은 다른 UI 자리
+        public float boardAspect;      // 명식판 높이 ÷ 너비 (틀 그림을 이 비율로 늘려 그린다)
+        // 아래는 명식판 틀 그림 비율
+        public float[] boardColumns;   // 기둥 4개가 놓이는 가로 영역 x,w
+        public float[] boardPills;     // 음양 버튼 줄 y,h (기둥 위)
+        public float[] boardCells;     // 천간·지지 칸 줄 y,h
+        public float[] boardRerolls;   // 리롤 버튼 줄 y,h (기둥 아래)
+        public float[] boardSummon;    // 소환 버튼 영역 x,y,w,h
         public float cellGap;          // 칸 사이 간격 (칸 크기 비율)
+        public float buttonWidth;      // 음양·리롤 버튼 너비 (기둥 간격 비율)
+        public float minTouch;         // 누르는 영역 최소 높이 (줄 너비 비율, 그림보다 작으면 위아래로 넓힌다)
 
         public float pulseSeconds;     // 몬스터가 나올 때 소환문이 커졌다 돌아오는 시간
         public float pulseScale;
@@ -98,12 +107,12 @@ namespace Rok
 
         Sprite[] enemySprites;
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
-        Texture2D boardTex, summonTex;
+        Texture2D boardTex, summonTex, yangTex, yinTex, rerollTex;
         Texture2D[] cellTex;
 
         // 문자열은 바뀔 때만 다시 만든다.
-        int shownYear = -1, shownCount = -1, shownLeft = -1, shownSpeed = -1;
-        string yearText, countText, leftText, speedText;
+        int shownYear = -1, shownCount = -1, shownLeft = -1, shownSpeed = -1, shownCoins = -1;
+        string yearText, countText, speedText, coinText;
         GUIStyle hudStyle, bigStyle, buttonStyle, cellStyle;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -173,6 +182,9 @@ namespace Rok
 
             boardTex = Resources.Load<Texture2D>(layout.boardFrame);
             summonTex = Resources.Load<Texture2D>(layout.summonButton);
+            yangTex = Resources.Load<Texture2D>(layout.yangButton);
+            yinTex = Resources.Load<Texture2D>(layout.yinButton);
+            rerollTex = Resources.Load<Texture2D>(layout.rerollButton);
             cellTex = new Texture2D[layout.cells.Length];
             for (int i = 0; i < cellTex.Length; i++) cellTex[i] = Resources.Load<Texture2D>(layout.cells[i]);
             Place();
@@ -239,14 +251,14 @@ namespace Rok
             var fieldTex = fieldR.sprite.texture;
 
             float arena = layout.arenaBottom / fieldTex.width;   // 줄 너비 비율
-            float boardRatio = (float)boardTex.height / boardTex.width;
-            float need = arena + layout.gap + boardRatio + layout.bottomMargin;
+            float boardRatio = layout.boardAspect > 0f ? layout.boardAspect : (float)boardTex.height / boardTex.width;
+            float need = arena + layout.gap + boardRatio * layout.boardWidth + layout.bottomMargin;
             colW = Mathf.Min(safe.width, safeBottom / need);
             colX = safe.x + (safe.width - colW) / 2f;
 
             hudRect = new Rect(colX, safeTop, colW, layout.hudHeight * colW);
-            float boardH = boardRatio * colW;
-            boardRect = new Rect(colX, safeBottom - layout.bottomMargin * colW - boardH, colW, boardH);
+            float boardW = layout.boardWidth * colW, boardH = boardRatio * boardW;
+            boardRect = new Rect(colX + (colW - boardW) / 2f, safeBottom - layout.bottomMargin * colW - boardH, boardW, boardH);
             var sr = layout.speedRect;
             speedRect = new Rect(colX + sr[0] * colW, sr[1] * colW, sr[2] * colW, sr[3] * colW);
 
@@ -467,10 +479,14 @@ namespace Rok
             bigStyle.fontSize = Mathf.RoundToInt(110 * s);
             buttonStyle.fontSize = Mathf.RoundToInt(48 * s);
 
-            if (shownYear != run.year) { shownYear = run.year; yearText = string.Format(Texts.YearFormat, RokRun.YearName(run.year), run.year, data.years); }
-            if (shownCount != run.monsters.Count) { shownCount = run.monsters.Count; countText = string.Format(Texts.MonsterFormat, shownCount, data.lossCount); }
             int left = Mathf.CeilToInt(run.YearLeft);
-            if (shownLeft != left) { shownLeft = left; leftText = string.Format(Texts.NextFormat, left); }
+            if (shownYear != run.year || shownLeft != left)
+            {
+                shownYear = run.year; shownLeft = left;
+                yearText = string.Format(Texts.YearFormat, RokRun.YearName(run.year), run.year, data.years, left);
+            }
+            if (shownCount != run.monsters.Count) { shownCount = run.monsters.Count; countText = string.Format(Texts.MonsterFormat, shownCount, data.lossCount); }
+            if (shownCoins != run.coins) { shownCoins = run.coins; coinText = string.Format(Texts.CoinFormat, run.coins); }
             if (shownSpeed != speed) { shownSpeed = speed; speedText = string.Format(Texts.SpeedFormat, speed); }
 
             // 정보줄: 풀밭 위에서도 읽히게 뒤에 어두운 띠
@@ -481,11 +497,12 @@ namespace Rok
             float pad = 24 * s;
             var bar = new Rect(hudRect.x + pad, hudRect.y, hudRect.width - pad * 2, hudRect.height);
             hudStyle.alignment = TextAnchor.MiddleLeft; GUI.Label(bar, yearText, hudStyle);
-            hudStyle.alignment = TextAnchor.MiddleCenter; GUI.Label(bar, leftText, hudStyle);
             bool danger = run.monsters.Count > data.lossCount * 3 / 4;
             var old = hudStyle.normal.textColor;
             if (danger) hudStyle.normal.textColor = new Color(1f, .45f, .4f);
-            hudStyle.alignment = TextAnchor.MiddleRight; GUI.Label(bar, countText, hudStyle);
+            hudStyle.alignment = TextAnchor.MiddleCenter; GUI.Label(new Rect(bar.x + bar.width * .2f, bar.y, bar.width * .6f, bar.height), countText, hudStyle);
+            hudStyle.normal.textColor = new Color(1f, .86f, .35f);
+            hudStyle.alignment = TextAnchor.MiddleRight; GUI.Label(bar, coinText, hudStyle);
             hudStyle.normal.textColor = old;
 
             DrawBoard();
@@ -502,26 +519,41 @@ namespace Rok
             }
         }
 
-        Rect InBoard(float[] r) =>
-            new Rect(boardRect.x + r[0] * boardRect.width, boardRect.y + r[1] * boardRect.height, r[2] * boardRect.width, r[3] * boardRect.height);
+        // 명식판 틀 그림 비율 → 화면 픽셀
+        Rect InBoard(float x, float y, float w, float h) =>
+            new Rect(boardRect.x + x * boardRect.width, boardRect.y + y * boardRect.height, w * boardRect.width, h * boardRect.height);
 
-        // 명식판: 왼쪽에 기둥 4개(왼쪽부터 차례로 열림) × 위 천간 / 아래 지지, 오른쪽에 소환 버튼.
-        // 칸 색 = 그 글자의 오행, 닫힌 기둥은 빈칸.
+        // 그림 영역 r보다 누르는 영역을 위아래로 넓혀 손가락 크기를 지킨다.
+        Rect Touch(Rect r)
+        {
+            float min = layout.minTouch * colW;
+            if (r.height >= min) return r;
+            float d = (min - r.height) / 2f;
+            return new Rect(r.x, r.y - d, r.width, min);
+        }
+
+        // 명식판: 기둥 4개(왼쪽부터 차례로 열림). 기둥마다 위 음양 버튼(해=양, 달=음, 누르면 음양 바꾸기),
+        // 천간·지지 칸(색 = 오행), 아래 리롤 버튼(엽전). 오른쪽은 소환 버튼. 닫힌 기둥은 빈칸만.
         void DrawBoard()
         {
             GUI.DrawTexture(boardRect, boardTex, ScaleMode.StretchToFill);
-            var inner = InBoard(layout.boardCells);
-            float cell = Mathf.Min(inner.width / 4f, inner.height / 2f);
+            var col = layout.boardColumns;
+            float pitch = col[1] / 4f;
+            var cy = layout.boardCells;
+            var cellsArea = InBoard(col[0], cy[0], col[1], cy[1]);
+            float cell = Mathf.Min(cellsArea.width / 4f, cellsArea.height / 2f);
             float size = cell * (1f - layout.cellGap);
-            float x0 = inner.x + (inner.width - cell * 4f) / 2f, y0 = inner.y + (inner.height - cell * 2f) / 2f;
             cellStyle.fontSize = Mathf.RoundToInt(size * .5f);
 
             for (int c = 0; c < 4; c++)
             {
                 int v = run.pillars[c];
+                float cx = col[0] + pitch * (c + .5f); // 기둥 가운데 (틀 비율)
+                float bw = pitch * layout.buttonWidth;
                 for (int row = 0; row < 2; row++)
                 {
-                    var r = new Rect(x0 + c * cell + (cell - size) / 2f, y0 + row * cell + (cell - size) / 2f, size, size);
+                    var center = InBoard(cx, cy[0] + cy[1] * (row + .5f) / 2f, 0f, 0f).position;
+                    var r = new Rect(center.x - size / 2f, center.y - size / 2f, size, size);
                     if (v < 0)
                     {
                         GUI.color = new Color(1f, 1f, 1f, .55f);
@@ -538,10 +570,25 @@ namespace Rok
                     cellStyle.normal.textColor = Color.white;
                     GUI.Label(r, ch, cellStyle);
                 }
+                if (v < 0) continue;
+
+                // 음양 버튼 (무료)
+                var pr = InBoard(cx - bw / 2f, layout.boardPills[0], bw, layout.boardPills[1]);
+                GUI.DrawTexture(pr, RokRun.IsYang(v) ? yangTex : yinTex, ScaleMode.ScaleToFit);
+                if (GUI.Button(Touch(pr), GUIContent.none, GUIStyle.none)) run.FlipYinYang(c);
+
+                // 리롤 버튼 (엽전이 모자라면 흐리게)
+                var rr = InBoard(cx - bw / 2f, layout.boardRerolls[0], bw, layout.boardRerolls[1]);
+                bool canRe = run.CanReroll(c);
+                if (!canRe) GUI.color = new Color(.55f, .55f, .55f, .7f);
+                GUI.DrawTexture(rr, rerollTex, ScaleMode.ScaleToFit);
+                GUI.color = Color.white;
+                if (GUI.Button(Touch(rr), GUIContent.none, GUIStyle.none) && canRe) run.Reroll(c, rng.Next);
             }
 
             // 소환 버튼: 올해 소환을 다 썼으면 흐리게
-            var sb = InBoard(layout.boardSummon);
+            var ss = layout.boardSummon;
+            var sb = InBoard(ss[0], ss[1], ss[2], ss[3]);
             bool can = run.CanSummon;
             if (!can) GUI.color = new Color(.55f, .55f, .55f, .7f);
             GUI.DrawTexture(sb, summonTex, ScaleMode.ScaleToFit);
@@ -563,7 +610,7 @@ namespace Rok
             run = new RokRun(data, rng.Next);
             acc = 0f;
             gate = Gate.Hidden; gateYear = -1; SetGateVisible(false);
-            shownYear = shownCount = shownLeft = -1;
+            shownYear = shownCount = shownLeft = shownCoins = -1;
         }
     }
 }

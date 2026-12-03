@@ -20,6 +20,11 @@ namespace Rok
         public int kinds = 4;              // 몬스터 종류 수 (해마다 돌아가며 나옴)
         public int startPillars = 2;       // 처음 열린 명식 기둥 수 (최대 4, 왼쪽부터 차례로 열림)
         public int summonsPerYear = 1;     // 한 해에 소환할 수 있는 횟수
+        // 엽전 (임시 숫자: simulations.md 3번 A안 m≈0.2, 한 판 리롤 약 40번)
+        public int startCoins = 5;         // 시작 엽전
+        public int incomeBase = 1;         // 해마다 들어오는 엽전
+        public int incomeStepYears = 10;   // 이 햇수마다 수입 +1
+        public int rerollCost = 5;         // 기둥 하나 리롤 비용
     }
 
     // 길 위 몬스터 한 마리
@@ -50,6 +55,7 @@ namespace Rok
         // 12자리(子=0 … 亥=11)에 소환된 동물 수. 한 마리 = 구슬 하나.
         public int[] seats = new int[12];
         public int summonsLeft;   // 올해 남은 소환 횟수
+        public int coins;         // 엽전
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
@@ -61,9 +67,47 @@ namespace Rok
             int open = Math.Min(data.startPillars, pillars.Length);
             for (int i = 0; i < open; i++) pillars[i] = draw(60);
             summonsLeft = data.summonsPerYear;
+            coins = data.startCoins;
         }
 
-        public bool CanSummon => !lost && !cleared && summonsLeft > 0;
+        // 해가 바뀔 때 들어오는 엽전
+        public int Income(int y) => data.incomeBase + (y - 1) / Math.Max(1, data.incomeStepYears);
+
+        bool Playing => !lost && !cleared;
+        public bool IsOpen(int i) => i >= 0 && i < pillars.Length && pillars[i] >= 0;
+        public bool CanReroll(int i) => Playing && IsOpen(i) && coins >= data.rerollCost;
+
+        // 리롤: 기둥 하나를 엽전을 내고 다시 뽑는다 (60갑자 그대로).
+        public bool Reroll(int i, Func<int, int> draw)
+        {
+            if (!CanReroll(i)) return false;
+            coins -= data.rerollCost;
+            pillars[i] = draw(60);
+            return true;
+        }
+
+        // 음양 바꾸기(무료): 지지를 짝 자리로(子↔亥, 丑↔辰, 寅↔卯, 巳↔午, 未↔戌, 申↔酉),
+        // 천간은 같은 오행의 반대 음양으로(甲↔乙 …) 바꿔 60갑자 짝을 유지한다.
+        static readonly int[] PairBranch = { 11, 4, 3, 2, 1, 6, 5, 10, 9, 8, 7, 0 };
+        public bool FlipYinYang(int i)
+        {
+            if (!Playing || !IsOpen(i)) return false;
+            int v = pillars[i];
+            pillars[i] = Sexagenary((v % 10) ^ 1, PairBranch[v % 12]);
+            return true;
+        }
+
+        // 천간·지지 번호로 육십갑자 번호 (둘의 음양이 같아야 한다)
+        public static int Sexagenary(int stem, int branch)
+        {
+            for (int n = 0; n < 60; n++) if (n % 10 == stem && n % 12 == branch) return n;
+            return -1;
+        }
+
+        // 양(甲丙戊庚壬 / 子寅辰午申戌)이면 true
+        public static bool IsYang(int sexagenary) => sexagenary % 2 == 0;
+
+        public bool CanSummon => Playing && summonsLeft > 0;
 
         // 소환: 열린 기둥마다 지지 동물 1마리를 그 자리에 놓고, 다음 소환에 쓸 명식을 새로 뽑는다.
         // (지지 = 어느 자리에 들어가는지. 확률은 60갑자 그대로)
@@ -134,6 +178,7 @@ namespace Rok
                 year++;
                 waveTime = 0f;
                 summonsLeft = data.summonsPerYear;
+                coins += Income(year);
                 spawned = 0;
             }
         }
