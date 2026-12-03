@@ -1,0 +1,17 @@
+{
+  "field": "Art/field/battlefield",
+  "circle": "Art/field/summon_circle",
+  "enemies": ["Art/enemies/imp", "Art/enemies/wisp", "Art/enemies/boar", "Art/enemies/warden"],
+  "pathCx": 0.4933,
+  "pathCy": 0.4731,
+  "pathRx": 0.1815,
+  "pathRy": 0.1733,
+  "circleWidth": 0.112,
+  "monsterHeight": 0.068,
+  "monsterFoot": 0.15,
+  "enemiesFaceLeft": true,
+  "hudTop": 0.06,
+  "pulseSeconds": 0.35,
+  "pulseScale": 0.15,
+  "background": [0.11, 0.16, 0.12]
+}

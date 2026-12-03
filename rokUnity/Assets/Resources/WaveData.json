@@ -1,0 +1,12 @@
+{
+  "tick": 0.1,
+  "years": 60,
+  "lossCount": 80,
+  "firstDelay": 2,
+  "waveSeconds": 30,
+  "spawnInterval": 0.8,
+  "baseCount": 10,
+  "countPerYear": 1,
+  "lapSeconds": 20,
+  "kinds": 4
+}
