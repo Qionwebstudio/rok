@@ -9,5 +9,6 @@ namespace Rok
         public const string Lost = "패배";
         public const string Cleared = "육십갑자 완주";
         public const string Retry = "다시";
+        public const string SpeedFormat = "×{0}";   // 배속
     }
 }

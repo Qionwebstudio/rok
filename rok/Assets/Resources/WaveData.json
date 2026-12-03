@@ -8,5 +8,6 @@
   "baseCount": 10,
   "countPerYear": 1,
   "lapSeconds": 20,
-  "kinds": 4
+  "kinds": 4,
+  "startPillars": 2
 }

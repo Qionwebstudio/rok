@@ -18,6 +18,7 @@ namespace Rok
         public int countPerYear = 1;       // 해마다 늘어나는 몬스터 수
         public float lapSeconds = 20f;     // 몬스터가 원형 길을 한 바퀴 도는 시간(초)
         public int kinds = 4;              // 몬스터 종류 수 (해마다 돌아가며 나옴)
+        public int startPillars = 2;       // 처음 열린 명식 기둥 수 (최대 4)
     }
 
     // 길 위 몬스터 한 마리
@@ -26,7 +27,7 @@ namespace Rok
     {
         public int id;
         public int kind;
-        public float lap; // 마법진(0)에서 시계 방향으로 진행한 비율, 0~1
+        public float lap; // 길 맨 위(子 앞, 0)에서 시계 방향으로 진행한 비율, 0~1
     }
 
     [Serializable]
@@ -43,11 +44,32 @@ namespace Rok
         public List<Monster> monsters = new List<Monster>();
         public bool lost;
         public bool cleared;
+        // 명식 기둥 4개: 육십갑자 번호(0 = 甲子), -1 = 아직 닫힘. 0번이 연주(年柱).
+        public int[] pillars = { -1, -1, -1, -1 };
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
 
-        public RokRun(WaveData data) { this.data = data; }
+        // draw(n): 0~n-1 난수
+        public RokRun(WaveData data, Func<int, int> draw)
+        {
+            this.data = data;
+            int open = Math.Min(data.startPillars, pillars.Length);
+            for (int i = 0; i < open; i++) pillars[i] = draw(60);
+        }
+
+        // 소환문 위치(길 비율): 1년차는 子 앞(맨 위), 해마다 시계 방향으로 한 자리(1/12)씩 옮긴다.
+        public static float GateLap(int year) => ((year - 1) % 12) / 12f;
+
+        // 이번 해 몬스터가 아직 다 나오지 않았으면 소환문이 열려 있다.
+        public bool GateOpen => !lost && !cleared && spawned < WaveCount;
+
+        // 오행 번호: 0 목, 1 화, 2 토, 3 금, 4 수
+        public static int StemElement(int sexagenary) => (sexagenary % 10) / 2;
+        static readonly int[] BranchElements = { 4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4 };
+        public static int BranchElement(int sexagenary) => BranchElements[sexagenary % 12];
+        public static string StemName(int sexagenary) => Stems[sexagenary % 10];
+        public static string BranchName(int sexagenary) => Branches[sexagenary % 12];
 
         // 이번 해에 나올 몬스터 수
         public int WaveCount => data.baseCount + data.countPerYear * (year - 1);
@@ -77,7 +99,7 @@ namespace Rok
 
             while (spawned < WaveCount && waveTime >= data.firstDelay + spawned * data.spawnInterval)
             {
-                monsters.Add(new Monster { id = nextId++, kind = (year - 1) % data.kinds, lap = 0f });
+                monsters.Add(new Monster { id = nextId++, kind = (year - 1) % data.kinds, lap = GateLap(year) });
                 spawned++;
                 spawnedThisTick++;
             }

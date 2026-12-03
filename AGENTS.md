@@ -48,9 +48,9 @@
 │  ├─ 천명록/              천명록 그림 전체 사본 (보관함/, 게임그림/) — 새 게임에 쓸 때 골라서 옮긴다
 │  ├─ <날짜>_<작업명>/       작업별 시안·합본·원본
 │  └─ INDEX.md             보관함 목록
-└─ rokUnity/               Unity 프로젝트 (6000.6.10f1)
+└─ rok/                    Unity 프로젝트 (6000.6.10f1, 2026-12-04 rokUnity에서 이름 바꿈)
    └─ Assets/  Scripts/Rules/RokRun.cs(규칙), Scripts/RokGame.cs(화면·부트스트랩), Scripts/Texts.cs(문구),
-               Resources/WaveData.json(밸런스), Resources/Layout.json(연출·좌표), Resources/Art/, Editor/ArtImport.cs
+               Resources/WaveData.json(밸런스), Resources/Layout.json(연출·좌표·화면 배치), Resources/Art/(field·enemies·ui), Editor/ArtImport.cs
 ```
 
 ## 그림 파일
