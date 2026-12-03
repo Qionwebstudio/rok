@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Rok
 {
     // 연출 설정 (Resources/Layout.json).
-    // 전장 안 위치·크기는 전장 그림 비율(0~1, 위에서 아래), 화면 배치 높이는 세로 줄(column) 너비 비율로 적는다.
+    // 전장 안 좌표·크기는 전장 그림의 픽셀(왼쪽 위 0,0), 화면 배치는 세로 줄(column) 너비 비율로 적는다.
     [Serializable]
     public sealed class LayoutData
     {
@@ -13,18 +13,35 @@ namespace Rok
         public string circle;
         public string[] enemies;
         public string boardFrame;
+        public string summonButton;
         public string[] cells;      // 오행 칸: 목·화·토·금·수·빈칸 순
-        public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 타원
-        public float circleWidth;   // 소환문 너비 (전장 너비 비율) — 주황 길 폭 안에 들어가는 크기
-        public float monsterHeight; // 몬스터 키 (전장 높이 비율)
-        public float monsterFoot;   // 발끝을 길 중심보다 아래로 내리는 정도 (몬스터 키 비율)
+
+        // 전장 그림(세로로 긴 배경). 위쪽(원형 전장)은 그대로 두고, 아래 풀밭 가운데만 화면 길이에 맞춰 늘린다.
+        public float fieldTopFixed;    // 위에서부터 늘리지 않는 높이(px) — 원형 전장 전체
+        public float fieldBottomFixed; // 아래에서부터 늘리지 않는 높이(px) — 구석 덤불
+        public float arenaBottom;      // 원형 전장 맨 아래(px). 명식판은 이보다 아래에 놓는다.
+        public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 가운데 선 타원(px)
+        public float[] seats;          // 12자리 받침대 윗면 가운데(px) x,y × 12 (子부터 亥까지)
+        public float circleWidth;      // 소환문 너비(px) — 주황 길 폭 안에 들어가는 크기
+        public float monsterHeight;    // 몬스터 키(px)
+        public float monsterFoot;      // 발끝을 길 중심보다 아래로 내리는 정도 (몬스터 키 비율)
         public bool enemiesFaceLeft;
-        public float hudHeight;     // 정보줄 높이 (줄 너비 비율)
-        public float gap;           // 전장·명식판 사이 간격 (줄 너비 비율)
-        public float rowHeight;     // 맨 아래 버튼 줄 높이 (줄 너비 비율)
-        public float[] boardInner;  // 명식판 틀 안쪽 칸 영역 x,y,w,h (틀 그림 비율)
-        public float cellGap;       // 칸 사이 간격 (칸 크기 비율)
-        public float pulseSeconds;  // 몬스터가 나올 때 소환문이 커졌다 돌아오는 시간
+        public float beadSize;         // 구슬 지름(px)
+        public float beadRx, beadRy;   // 구슬이 받침대 둘레를 도는 타원 반지름(px)
+        public float beadSpin;         // 구슬 도는 속도(바퀴/초)
+        public int beadMax;            // 한 자리에 그리는 구슬 최대 수
+
+        // 화면 배치 (줄 너비 비율)
+        public float hudHeight;        // 정보줄 높이
+        public float[] hudShade;       // 정보줄 뒤 어두운 띠 색 r,g,b,a
+        public float gap;              // 원형 전장과 명식판 사이 최소 간격
+        public float bottomMargin;     // 명식판 아래 여백
+        public float[] speedRect;      // 배속 버튼 x,y,w,h (전장 왼쪽 위 기준, 줄 너비 비율)
+        public float[] boardCells;     // 명식판 틀 안 칸 영역 x,y,w,h (틀 그림 비율)
+        public float[] boardSummon;    // 명식판 틀 안 소환 버튼 영역 x,y,w,h (틀 그림 비율)
+        public float cellGap;          // 칸 사이 간격 (칸 크기 비율)
+
+        public float pulseSeconds;     // 몬스터가 나올 때 소환문이 커졌다 돌아오는 시간
         public float pulseScale;
         public float gateRiseSeconds;  // 소환문이 땅에서 올라오는 시간
         public float gateSinkSeconds;  // 소환문이 땅 밑으로 가라앉는 시간
@@ -33,7 +50,7 @@ namespace Rok
         public int dustCount;          // 가라앉을 때 튀는 흙먼지 수
         public float dustSeconds;
         public int maxSpeed;           // 배속 단계 (1~maxSpeed)
-        public float[] background;     // 전장 밖 바탕색
+        public float[] background;     // 줄 밖 바탕색
     }
 
     // 화면 클래스: 규칙(RokRun)을 고정 틱으로 돌리고 그리기만 한다.
@@ -52,10 +69,11 @@ namespace Rok
         int speed = 1;
 
         Camera cam;
-        Transform fieldT, circleT, holeT;
+        SpriteRenderer fieldR;
+        Transform circleT, holeT;
         SpriteRenderer circleR, holeR;
-        float fieldH, gateH;
-        Vector2 fieldPos;
+        float pxToWorld, gateW, gateH;   // 전장 그림 1px의 월드 길이, 소환문 크기(월드)
+        Vector2 fieldTopLeft;            // 전장 그림 왼쪽 위의 월드 좌표
         int lastW, lastH;
         Rect lastSafe;
 
@@ -71,13 +89,16 @@ namespace Rok
         Vector2[] dustVel;
         float dustT = -1f;
 
+        // 구슬 염주 (자리마다 beadMax개 미리 만들어 둔다)
+        SpriteRenderer[] beads;
+
         // 화면 배치 (픽셀, 위에서 아래)
         float colX, colW;
-        Rect hudRect, boardRect, rowRect;
+        Rect hudRect, boardRect, speedRect;
 
         Sprite[] enemySprites;
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
-        Texture2D boardTex;
+        Texture2D boardTex, summonTex;
         Texture2D[] cellTex;
 
         // 문자열은 바뀔 때만 다시 만든다.
@@ -100,12 +121,18 @@ namespace Rok
 
             SetupCamera();
             var fieldTex = Resources.Load<Texture2D>(layout.field);
-            fieldH = FieldWidth * fieldTex.height / fieldTex.width;
-            fieldT = MakeSprite("Field", fieldTex, new Vector2(.5f, .5f), fieldTex.width / FieldWidth, -3000).transform;
+            pxToWorld = FieldWidth / fieldTex.width;
+            // 위(원형 전장)·아래(덤불)는 그대로, 가운데 풀밭만 늘어나는 9-slice
+            var border = new Vector4(0f, layout.fieldBottomFixed, 0f, layout.fieldTopFixed);
+            fieldR = new GameObject("Field").AddComponent<SpriteRenderer>();
+            fieldR.sprite = Sprite.Create(fieldTex, new Rect(0, 0, fieldTex.width, fieldTex.height), new Vector2(.5f, 1f),
+                                          1f / pxToWorld, 0, SpriteMeshType.FullRect, border);
+            fieldR.drawMode = SpriteDrawMode.Sliced;
+            fieldR.sortingOrder = -3000;
 
-            softDot = MakeSoftDot(64);
-            float gateW = layout.circleWidth * FieldWidth;
+            softDot = MakeDot(64, false);
             var circleTex = Resources.Load<Texture2D>(layout.circle);
+            gateW = layout.circleWidth * pxToWorld;
             gateH = gateW * circleTex.height / circleTex.width;
             holeR = new GameObject("GateHole").AddComponent<SpriteRenderer>();
             holeR.sprite = softDot;
@@ -125,15 +152,27 @@ namespace Rok
                 dust[i].enabled = false;
             }
 
+            var beadSprite = MakeDot(32, true);
+            float beadScale = layout.beadSize * pxToWorld;
+            beads = new SpriteRenderer[12 * layout.beadMax];
+            for (int i = 0; i < beads.Length; i++)
+            {
+                beads[i] = new GameObject("Bead").AddComponent<SpriteRenderer>();
+                beads[i].sprite = beadSprite;
+                beads[i].transform.localScale = Vector3.one * beadScale;
+                beads[i].enabled = false;
+            }
+
             enemySprites = new Sprite[layout.enemies.Length];
+            float monsterH = layout.monsterHeight * pxToWorld;
             for (int i = 0; i < enemySprites.Length; i++)
             {
                 var t = Resources.Load<Texture2D>(layout.enemies[i]);
-                float ppu = t.height / (layout.monsterHeight * fieldH);
-                enemySprites[i] = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, 0f), ppu);
+                enemySprites[i] = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, 0f), t.height / monsterH);
             }
 
             boardTex = Resources.Load<Texture2D>(layout.boardFrame);
+            summonTex = Resources.Load<Texture2D>(layout.summonButton);
             cellTex = new Texture2D[layout.cells.Length];
             for (int i = 0; i < cellTex.Length; i++) cellTex[i] = Resources.Load<Texture2D>(layout.cells[i]);
             Place();
@@ -160,8 +199,9 @@ namespace Rok
             return r;
         }
 
-        // 가장자리가 부드러운 흰 원 (흙먼지·구멍 그림자에 색을 입혀 쓴다). 월드 크기 1.
-        static Sprite MakeSoftDot(int n)
+        // 흰 원 (월드 크기 1). bead = false: 가장자리가 부드러운 원(흙먼지·구멍 그림자),
+        // bead = true: 짙은 테두리와 하이라이트가 있는 구슬(색은 등급에 따라 코드로 입힌다).
+        static Sprite MakeDot(int n, bool bead)
         {
             var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             var px = new Color32[n * n];
@@ -170,15 +210,25 @@ namespace Rok
                 for (int x = 0; x < n; x++)
                 {
                     float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c;
-                    float a = Mathf.Clamp01(1f - d);
-                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * a * (3f - 2f * a) * 255f));
+                    if (!bead)
+                    {
+                        float a = Mathf.Clamp01(1f - d);
+                        px[y * n + x] = new Color32(255, 255, 255, (byte)(a * a * (3f - 2f * a) * 255f));
+                        continue;
+                    }
+                    float edge = Mathf.Clamp01((1f - d) * c);           // 바깥 경계 부드럽게
+                    float hx = (x - c * .65f) / c, hy = (y - c * 1.35f) / c;
+                    float hi = Mathf.Clamp01(1f - Mathf.Sqrt(hx * hx + hy * hy) / .35f);
+                    float v = d > .72f ? .25f : Mathf.Lerp(.85f, 1f, hi); // 테두리는 짙게
+                    byte g = (byte)(v * 255f);
+                    px[y * n + x] = new Color32(g, g, g, (byte)(edge * 255f));
                 }
             t.SetPixels32(px);
             t.Apply();
             return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(.5f, .5f), n);
         }
 
-        // 세로 한 줄로 배치한다: 정보줄 / 전장 / 명식판 / (빈 곳) / 버튼 줄.
+        // 세로 한 줄 배치: 전장 그림이 화면 위부터 아래까지 깔리고, 그 위에 정보줄(위)·배속 버튼·명식판(아래)을 얹는다.
         // 화면이 가로로 넓으면 줄을 가운데 두고 양옆을 비워, 어떤 비율에서도 잘리지 않게 한다.
         void Place()
         {
@@ -186,28 +236,31 @@ namespace Rok
             var safe = Screen.safeArea;
             float safeTop = Screen.height - safe.yMax;   // 위에서부터 픽셀
             float safeBottom = Screen.height - safe.yMin;
+            var fieldTex = fieldR.sprite.texture;
 
-            float fieldRatio = fieldH / FieldWidth;
+            float arena = layout.arenaBottom / fieldTex.width;   // 줄 너비 비율
             float boardRatio = (float)boardTex.height / boardTex.width;
-            float need = layout.hudHeight + fieldRatio + layout.gap + boardRatio + layout.gap + layout.rowHeight;
-            colW = Mathf.Min(safe.width, safe.height / need);
+            float need = arena + layout.gap + boardRatio + layout.bottomMargin;
+            colW = Mathf.Min(safe.width, safeBottom / need);
             colX = safe.x + (safe.width - colW) / 2f;
 
             hudRect = new Rect(colX, safeTop, colW, layout.hudHeight * colW);
-            float fieldTop = hudRect.yMax, fieldPx = fieldRatio * colW;
-            boardRect = new Rect(colX, fieldTop + fieldPx + layout.gap * colW, colW, boardRatio * colW);
-            float rowH = layout.rowHeight * colW;
-            rowRect = new Rect(colX, safeBottom - rowH, colW, rowH);
+            float boardH = boardRatio * colW;
+            boardRect = new Rect(colX, safeBottom - layout.bottomMargin * colW - boardH, colW, boardH);
+            var sr = layout.speedRect;
+            speedRect = new Rect(colX + sr[0] * colW, sr[1] * colW, sr[2] * colW, sr[3] * colW);
 
-            float ppw = colW / FieldWidth; // 월드 1당 픽셀
-            cam.orthographicSize = Screen.height / 2f / ppw;
-            fieldPos = new Vector2((colX + colW / 2f - Screen.width / 2f) / ppw, (Screen.height / 2f - (fieldTop + fieldPx / 2f)) / ppw);
-            fieldT.position = fieldPos;
+            float ppw = colW / FieldWidth; // 월드 1당 화면 픽셀
+            float worldH = Screen.height / ppw;
+            cam.orthographicSize = worldH / 2f;
+            float left = (colX - Screen.width / 2f) / ppw;
+            fieldTopLeft = new Vector2(left, worldH / 2f);
+            fieldR.transform.position = new Vector2(left + FieldWidth / 2f, worldH / 2f);
+            fieldR.size = new Vector2(FieldWidth, worldH);
         }
 
-        // 전장 그림 비율 좌표(u: 왼→오, v: 위→아래)를 월드 좌표로
-        Vector2 FieldToWorld(float u, float v) =>
-            new Vector2(fieldPos.x + (u - .5f) * FieldWidth, fieldPos.y + (.5f - v) * fieldH);
+        // 전장 그림 픽셀 좌표(왼쪽 위 0,0)를 월드 좌표로. 원형 전장은 늘어나지 않는 위쪽에 있어 그대로 맞는다.
+        Vector2 FieldToWorld(float px, float py) => fieldTopLeft + new Vector2(px * pxToWorld, -py * pxToWorld);
 
         // 길 위 점: lap 0 = 맨 위(子 앞), 시계 방향
         Vector2 PathPoint(float lap)
@@ -235,6 +288,7 @@ namespace Rok
             UpdateGate(Time.deltaTime);
             DrawGate();
             DrawDust(Time.deltaTime);
+            DrawBeads();
             DrawMonsters();
         }
 
@@ -313,9 +367,8 @@ namespace Rok
             circleR.color = tint;
 
             // 땅에 난 구멍 그림자
-            float gw = layout.circleWidth * FieldWidth;
             holeT.position = at;
-            holeT.localScale = new Vector3(gw * 1.15f, gateH * 1.15f, 1f);
+            holeT.localScale = new Vector3(gateW * 1.15f, gateH * 1.15f, 1f);
             holeR.color = new Color(.12f, .06f, .05f, hole);
         }
 
@@ -323,13 +376,12 @@ namespace Rok
         {
             dustT = 0f;
             Vector2 at = PathPoint(gateLap);
-            float gw = layout.circleWidth * FieldWidth;
             for (int i = 0; i < dust.Length; i++)
             {
                 float a = (i + (float)rng.NextDouble() * .6f) / dust.Length * Mathf.PI * 2f;
-                var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a) * gateH / gw);
-                dust[i].transform.position = at + dir * gw * .45f;
-                dustVel[i] = dir * gw * (.6f + (float)rng.NextDouble() * .5f) + new Vector2(0f, gateH * .9f);
+                var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a) * gateH / gateW);
+                dust[i].transform.position = at + dir * gateW * .45f;
+                dustVel[i] = dir * gateW * (.6f + (float)rng.NextDouble() * .5f) + new Vector2(0f, gateH * .9f);
                 dust[i].enabled = true;
             }
         }
@@ -345,7 +397,7 @@ namespace Rok
                 dustT = -1f;
                 return;
             }
-            float size = layout.circleWidth * FieldWidth * Mathf.Lerp(.22f, .4f, p);
+            float size = gateW * Mathf.Lerp(.22f, .4f, p);
             var c = new Color(.78f, .62f, .45f, (1f - p) * .85f);
             for (int i = 0; i < dust.Length; i++)
             {
@@ -355,6 +407,28 @@ namespace Rok
                 t.position = (Vector2)t.position + dustVel[i] * dt;
                 t.localScale = new Vector3(size, size * .8f, 1f);
                 dust[i].color = c;
+            }
+        }
+
+        // 구슬 염주: 자리마다 소환된 수만큼 흰 구슬(1성)이 받침대 둘레를 천천히 돈다.
+        void DrawBeads()
+        {
+            int max = layout.beadMax;
+            float spin = Time.time * layout.beadSpin * Mathf.PI * 2f;
+            for (int s = 0; s < 12; s++)
+            {
+                int n = Mathf.Min(run.seats[s], max);
+                Vector2 c = FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1]);
+                for (int k = 0; k < max; k++)
+                {
+                    var b = beads[s * max + k];
+                    if (k >= n) { if (b.enabled) b.enabled = false; continue; }
+                    b.enabled = true;
+                    float a = spin + k * Mathf.PI * 2f / n;
+                    Vector2 p = c + new Vector2(Mathf.Cos(a) * layout.beadRx, -Mathf.Sin(a) * layout.beadRy) * pxToWorld;
+                    b.transform.position = p;
+                    b.sortingOrder = -(int)(p.y * 100f);
+                }
             }
         }
 
@@ -368,7 +442,7 @@ namespace Rok
             }
             // 틱 사이를 이어 그려 부드럽게 움직인다.
             float ahead = (run.lost || run.cleared) ? 0f : acc / run.data.lapSeconds;
-            float foot = layout.monsterFoot * layout.monsterHeight * fieldH;
+            float foot = layout.monsterFoot * layout.monsterHeight * pxToWorld;
             for (int i = 0; i < pool.Count; i++)
             {
                 var r = pool[i];
@@ -391,7 +465,7 @@ namespace Rok
             if (hudStyle == null) MakeStyles();
             hudStyle.fontSize = Mathf.RoundToInt(42 * s);
             bigStyle.fontSize = Mathf.RoundToInt(110 * s);
-            buttonStyle.fontSize = Mathf.RoundToInt(52 * s);
+            buttonStyle.fontSize = Mathf.RoundToInt(48 * s);
 
             if (shownYear != run.year) { shownYear = run.year; yearText = string.Format(Texts.YearFormat, RokRun.YearName(run.year), run.year, data.years); }
             if (shownCount != run.monsters.Count) { shownCount = run.monsters.Count; countText = string.Format(Texts.MonsterFormat, shownCount, data.lossCount); }
@@ -399,6 +473,11 @@ namespace Rok
             if (shownLeft != left) { shownLeft = left; leftText = string.Format(Texts.NextFormat, left); }
             if (shownSpeed != speed) { shownSpeed = speed; speedText = string.Format(Texts.SpeedFormat, speed); }
 
+            // 정보줄: 풀밭 위에서도 읽히게 뒤에 어두운 띠
+            var hs = layout.hudShade;
+            GUI.color = new Color(hs[0], hs[1], hs[2], hs[3]);
+            GUI.DrawTexture(new Rect(colX, 0, colW, hudRect.yMax), Texture2D.whiteTexture);
+            GUI.color = Color.white;
             float pad = 24 * s;
             var bar = new Rect(hudRect.x + pad, hudRect.y, hudRect.width - pad * 2, hudRect.height);
             hudStyle.alignment = TextAnchor.MiddleLeft; GUI.Label(bar, yearText, hudStyle);
@@ -411,27 +490,27 @@ namespace Rok
 
             DrawBoard();
 
-            // 버튼 줄: 배속 (누를 때마다 1→2→…→최대→1)
-            var sp = new Rect(rowRect.x + pad, rowRect.y + pad * .5f, rowRect.height * 1.5f, rowRect.height - pad);
-            if (GUI.Button(sp, speedText, buttonStyle)) speed = speed % Mathf.Max(1, layout.maxSpeed) + 1;
+            // 배속 (누를 때마다 1→2→…→최대→1)
+            if (GUI.Button(speedRect, speedText, buttonStyle)) speed = speed % Mathf.Max(1, layout.maxSpeed) + 1;
 
             if (run.lost || run.cleared)
             {
-                var mid = new Rect(colX, hudRect.yMax + colW * .2f, colW, 160 * s);
+                var mid = new Rect(colX, colW * .45f, colW, 160 * s);
                 GUI.Label(mid, run.lost ? Texts.Lost : Texts.Cleared, bigStyle);
                 var btn = new Rect(colX + (colW - 360 * s) / 2, mid.yMax + 30 * s, 360 * s, 130 * s);
                 if (GUI.Button(btn, Texts.Retry, buttonStyle)) Restart();
             }
         }
 
-        // 명식판: 기둥 4개(왼쪽부터 시·일·월·연, 연주가 오른쪽) × 위 천간 / 아래 지지.
+        Rect InBoard(float[] r) =>
+            new Rect(boardRect.x + r[0] * boardRect.width, boardRect.y + r[1] * boardRect.height, r[2] * boardRect.width, r[3] * boardRect.height);
+
+        // 명식판: 왼쪽에 기둥 4개(왼쪽부터 차례로 열림) × 위 천간 / 아래 지지, 오른쪽에 소환 버튼.
         // 칸 색 = 그 글자의 오행, 닫힌 기둥은 빈칸.
         void DrawBoard()
         {
             GUI.DrawTexture(boardRect, boardTex, ScaleMode.StretchToFill);
-            var bi = layout.boardInner;
-            var inner = new Rect(boardRect.x + bi[0] * boardRect.width, boardRect.y + bi[1] * boardRect.height,
-                                 bi[2] * boardRect.width, bi[3] * boardRect.height);
+            var inner = InBoard(layout.boardCells);
             float cell = Mathf.Min(inner.width / 4f, inner.height / 2f);
             float size = cell * (1f - layout.cellGap);
             float x0 = inner.x + (inner.width - cell * 4f) / 2f, y0 = inner.y + (inner.height - cell * 2f) / 2f;
@@ -439,7 +518,7 @@ namespace Rok
 
             for (int c = 0; c < 4; c++)
             {
-                int v = run.pillars[3 - c];
+                int v = run.pillars[c];
                 for (int row = 0; row < 2; row++)
                 {
                     var r = new Rect(x0 + c * cell + (cell - size) / 2f, y0 + row * cell + (cell - size) / 2f, size, size);
@@ -460,6 +539,14 @@ namespace Rok
                     GUI.Label(r, ch, cellStyle);
                 }
             }
+
+            // 소환 버튼: 올해 소환을 다 썼으면 흐리게
+            var sb = InBoard(layout.boardSummon);
+            bool can = run.CanSummon;
+            if (!can) GUI.color = new Color(.55f, .55f, .55f, .7f);
+            GUI.DrawTexture(sb, summonTex, ScaleMode.ScaleToFit);
+            GUI.color = Color.white;
+            if (GUI.Button(sb, GUIContent.none, GUIStyle.none) && can) run.Summon(rng.Next);
         }
 
         void MakeStyles()

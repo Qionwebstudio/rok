@@ -18,7 +18,8 @@ namespace Rok
         public int countPerYear = 1;       // 해마다 늘어나는 몬스터 수
         public float lapSeconds = 20f;     // 몬스터가 원형 길을 한 바퀴 도는 시간(초)
         public int kinds = 4;              // 몬스터 종류 수 (해마다 돌아가며 나옴)
-        public int startPillars = 2;       // 처음 열린 명식 기둥 수 (최대 4)
+        public int startPillars = 2;       // 처음 열린 명식 기둥 수 (최대 4, 왼쪽부터 차례로 열림)
+        public int summonsPerYear = 1;     // 한 해에 소환할 수 있는 횟수
     }
 
     // 길 위 몬스터 한 마리
@@ -44,8 +45,11 @@ namespace Rok
         public List<Monster> monsters = new List<Monster>();
         public bool lost;
         public bool cleared;
-        // 명식 기둥 4개: 육십갑자 번호(0 = 甲子), -1 = 아직 닫힘. 0번이 연주(年柱).
+        // 명식 기둥 4개: 육십갑자 번호(0 = 甲子), -1 = 아직 닫힘. 0번이 맨 왼쪽이고 왼쪽부터 차례로 열린다.
         public int[] pillars = { -1, -1, -1, -1 };
+        // 12자리(子=0 … 亥=11)에 소환된 동물 수. 한 마리 = 구슬 하나.
+        public int[] seats = new int[12];
+        public int summonsLeft;   // 올해 남은 소환 횟수
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
@@ -56,6 +60,24 @@ namespace Rok
             this.data = data;
             int open = Math.Min(data.startPillars, pillars.Length);
             for (int i = 0; i < open; i++) pillars[i] = draw(60);
+            summonsLeft = data.summonsPerYear;
+        }
+
+        public bool CanSummon => !lost && !cleared && summonsLeft > 0;
+
+        // 소환: 열린 기둥마다 지지 동물 1마리를 그 자리에 놓고, 다음 소환에 쓸 명식을 새로 뽑는다.
+        // (지지 = 어느 자리에 들어가는지. 확률은 60갑자 그대로)
+        public bool Summon(Func<int, int> draw)
+        {
+            if (!CanSummon) return false;
+            for (int i = 0; i < pillars.Length; i++)
+            {
+                if (pillars[i] < 0) continue;
+                seats[pillars[i] % 12]++;
+                pillars[i] = draw(60);
+            }
+            summonsLeft--;
+            return true;
         }
 
         // 소환문 위치(길 비율): 1년차는 子 앞(맨 위), 해마다 시계 방향으로 한 자리(1/12)씩 옮긴다.
@@ -111,6 +133,7 @@ namespace Rok
                 if (year >= data.years) { cleared = true; return; }
                 year++;
                 waveTime = 0f;
+                summonsLeft = data.summonsPerYear;
                 spawned = 0;
             }
         }

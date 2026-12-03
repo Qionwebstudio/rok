@@ -9,5 +9,6 @@
   "countPerYear": 1,
   "lapSeconds": 20,
   "kinds": 4,
-  "startPillars": 2
+  "startPillars": 2,
+  "summonsPerYear": 1
 }
