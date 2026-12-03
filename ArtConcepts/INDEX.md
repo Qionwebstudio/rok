@@ -8,3 +8,4 @@
 - `2026-12-04_명식판배치/` · Claude 확인용 · `미리보기-세로화면-전장명식판-1080x1920.png`(정보줄·전장·명식판·배속 버튼 배치, 소환문 크기를 子·丑·寅·午 자리에 겹쳐 확인) · 최종본 `Resources/Art/ui/board_frame.png`, `cell_wood·fire·earth·metal·water·empty.png`(천명록 `게임그림/Resources-Art/ui/four-pillars/` 명식판-바탕·명식칸에서 복사)
 - `2026-12-04_원형전장시안/초원의 열두 별자리 아레나.png` · 사용자 제공(916×1717, 세로 전체 배경: 위 원형 전장 + 아래 풀밭) · 최종본 `Resources/Art/field/battlefield.png`로 교체(이전 1344×1024 전장을 대신함). 확인용 `2026-12-04_명식판배치/미리보기-새전장-명식판소환버튼-1080x1920.png`, `-1080x2400.png`(소환문 4자리·구슬·명식판·소환 버튼·배속). 소환 버튼 최종본 `Resources/Art/ui/summon_button.png`(천명록 `소환버튼.png`)
 - `2026-12-04_명식판배치/미리보기-명식판-음양리롤-축소-1080x1920.png` · Claude 확인용 · 명식판 줄 너비 76%·세로 비율 0.6, 기둥 위 음양(해·달)·아래 리롤 버튼, 정보줄 엽전 · 최종본 `Resources/Art/ui/yang_button.png`, `yin_button.png`, `reroll_button.png`(천명록 `음양버튼-양·음`, `리롤버튼-열`)
+- `2026-12-04_오행오각형/` · Codex 시안 · `시안-오행오각형-균등.png` · 최종본 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`
