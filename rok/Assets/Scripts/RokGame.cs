@@ -59,6 +59,16 @@ namespace Rok
         public int dustCount;          // 가라앉을 때 튀는 흙먼지 수
         public float dustSeconds;
         public int maxSpeed;           // 배속 단계 (1~maxSpeed)
+
+        // 오행 오각형 (오른쪽 위). 그림 한 장을 바탕·오행 삼각형 5개·테두리로 나눠 그린다.
+        public string pentagon;
+        public float[] pentagonBox;     // x(줄 너비 비율), 정보줄 아래 간격(줄 너비 비율), 너비(줄 너비 비율)
+        public float[] pentagonCenter;  // 그림 안 다섯 선이 만나는 점(px, 왼쪽 위 0,0)
+        public float[] pentagonInner;   // 색 칸 안쪽 꼭짓점(px) 위·오른쪽·오른쪽아래·왼쪽아래·왼쪽 순 x,y × 5
+        public float[] pentagonOuter;   // 테두리 바깥 꼭짓점(px), 같은 순서
+        public float pentagonFullShare; // 이 비율일 때 삼각형이 테두리에 꼭 맞는다. 넘으면 테두리 밖으로 삐져나온다.
+        public float[] pentagonBackTint;// 줄어든 칸 뒤로 보이는 바탕 색 r,g,b,a
+        public float pentagonEase;      // 크기 변화 속도(클수록 빠름)
         public float[] background;     // 줄 밖 바탕색
     }
 
@@ -104,6 +114,12 @@ namespace Rok
         // 화면 배치 (픽셀, 위에서 아래)
         float colX, colW;
         Rect hudRect, boardRect, speedRect;
+
+        // 오행 오각형
+        SpriteRenderer penBack, penFrame;
+        readonly SpriteRenderer[] penWedges = new SpriteRenderer[5];
+        readonly float[] penShown = new float[5];
+        float penWorldW;
 
         Sprite[] enemySprites;
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
@@ -187,7 +203,82 @@ namespace Rok
             rerollTex = Resources.Load<Texture2D>(layout.rerollButton);
             cellTex = new Texture2D[layout.cells.Length];
             for (int i = 0; i < cellTex.Length; i++) cellTex[i] = Resources.Load<Texture2D>(layout.cells[i]);
+            SetupPentagon();
             Place();
+        }
+
+        // 오행 오각형: 바탕(어둡게) → 오행 삼각형 5개(가운데 점 기준으로 크기 변화) → 테두리 순으로 겹친다.
+        // 삼각형 e(목·화·토·금수)는 꼭짓점 e와 e+1 사이(위→오른쪽이 목, 오른쪽→오른쪽아래가 화 …, 왼쪽→위가 수).
+        void SetupPentagon()
+        {
+            var tex = Resources.Load<Texture2D>(layout.pentagon);
+            var c = new Vector2(layout.pentagonCenter[0], layout.pentagonCenter[1]);
+            var inner = new Vector2[5];
+            var outer = new Vector2[5];
+            for (int i = 0; i < 5; i++)
+            {
+                inner[i] = new Vector2(layout.pentagonInner[i * 2], layout.pentagonInner[i * 2 + 1]);
+                outer[i] = new Vector2(layout.pentagonOuter[i * 2], layout.pentagonOuter[i * 2 + 1]);
+            }
+
+            // 바탕: 가운데 점 + 안쪽 꼭짓점 5개
+            var backV = new Vector2[6];
+            var backT = new ushort[15];
+            backV[0] = c;
+            for (int i = 0; i < 5; i++)
+            {
+                backV[i + 1] = inner[i];
+                backT[i * 3] = 0; backT[i * 3 + 1] = (ushort)(i + 1); backT[i * 3 + 2] = (ushort)((i + 1) % 5 + 1);
+            }
+            var bt = layout.pentagonBackTint;
+            penBack = MakePoly("PentagonBack", tex, c, backV, backT, 3000);
+            penBack.color = new Color(bt[0], bt[1], bt[2], bt[3]);
+
+            for (int e = 0; e < 5; e++)
+            {
+                penWedges[e] = MakePoly("Pentagon" + e, tex, c, new[] { c, inner[e], inner[(e + 1) % 5] }, new ushort[] { 0, 1, 2 }, 3001);
+                penShown[e] = PentagonScale(e);
+            }
+
+            // 테두리: 바깥·안쪽 꼭짓점 사이 사다리꼴 5개
+            var frameV = new Vector2[10];
+            var frameT = new ushort[30];
+            for (int i = 0; i < 5; i++)
+            {
+                frameV[i] = outer[i];
+                frameV[i + 5] = inner[i];
+                int j = (i + 1) % 5;
+                frameT[i * 6] = (ushort)i; frameT[i * 6 + 1] = (ushort)j; frameT[i * 6 + 2] = (ushort)(j + 5);
+                frameT[i * 6 + 3] = (ushort)i; frameT[i * 6 + 4] = (ushort)(j + 5); frameT[i * 6 + 5] = (ushort)(i + 5);
+            }
+            penFrame = MakePoly("PentagonFrame", tex, c, frameV, frameT, 3002);
+        }
+
+        // 그림의 일부(다각형)만 그리는 스프라이트. 좌표는 그림 픽셀(왼쪽 위 0,0), 기준점 = pivotPx, 월드 너비 1.
+        static SpriteRenderer MakePoly(string name, Texture2D tex, Vector2 pivotPx, Vector2[] px, ushort[] tris, int order)
+        {
+            float w = tex.width, h = tex.height;
+            var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(pivotPx.x / w, 1f - pivotPx.y / h), w, 0, SpriteMeshType.FullRect);
+            var v = new Vector2[px.Length];
+            for (int i = 0; i < px.Length; i++) v[i] = new Vector2(Mathf.Clamp(px[i].x, 0f, w), Mathf.Clamp(h - px[i].y, 0f, h));
+            sp.OverrideGeometry(v, tris);
+            var r = new GameObject(name).AddComponent<SpriteRenderer>();
+            r.sprite = sp;
+            r.sortingOrder = order;
+            return r;
+        }
+
+        // 넓이가 비율에 비례하도록 길이는 제곱근으로. 비율이 pentagonFullShare면 1(테두리에 꼭 맞음).
+        float PentagonScale(int e) => Mathf.Sqrt(run.ElementShare(e) / Mathf.Max(.01f, layout.pentagonFullShare));
+
+        void DrawPentagon(float dt)
+        {
+            float k = 1f - Mathf.Exp(-layout.pentagonEase * dt);
+            for (int e = 0; e < 5; e++)
+            {
+                penShown[e] += (PentagonScale(e) - penShown[e]) * k;
+                penWedges[e].transform.localScale = Vector3.one * (penWorldW * penShown[e]);
+            }
         }
 
         void OnDestroy() => Time.timeScale = 1f;
@@ -269,6 +360,22 @@ namespace Rok
             fieldTopLeft = new Vector2(left, worldH / 2f);
             fieldR.transform.position = new Vector2(left + FieldWidth / 2f, worldH / 2f);
             fieldR.size = new Vector2(FieldWidth, worldH);
+
+            // 오행 오각형: 정보줄 바로 아래 오른쪽. 화면 픽셀(위에서 아래) → 월드
+            var pb = layout.pentagonBox;
+            var tex = penFrame.sprite.texture;
+            float boxW = pb[2] * colW;
+            float sx = colX + pb[0] * colW + layout.pentagonCenter[0] / tex.width * boxW;
+            float sy = hudRect.yMax + pb[1] * colW + layout.pentagonCenter[1] / tex.height * boxW;
+            var at = new Vector2((sx - Screen.width / 2f) / ppw, (Screen.height / 2f - sy) / ppw);
+            penWorldW = boxW / ppw;
+            penBack.transform.position = penFrame.transform.position = at;
+            penBack.transform.localScale = penFrame.transform.localScale = Vector3.one * penWorldW;
+            for (int e = 0; e < 5; e++)
+            {
+                penWedges[e].transform.position = at;
+                penWedges[e].transform.localScale = Vector3.one * (penWorldW * penShown[e]);
+            }
         }
 
         // 전장 그림 픽셀 좌표(왼쪽 위 0,0)를 월드 좌표로. 원형 전장은 늘어나지 않는 위쪽에 있어 그대로 맞는다.
@@ -302,6 +409,7 @@ namespace Rok
             DrawDust(Time.deltaTime);
             DrawBeads();
             DrawMonsters();
+            DrawPentagon(Time.deltaTime);
         }
 
         // 소환문: 해가 시작되면 그해 자리에서 올라오고, 그해 몬스터가 다 나오면 땅 밑으로 가라앉는다.

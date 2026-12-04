@@ -56,6 +56,8 @@ namespace Rok
         public int[] seats = new int[12];
         public int summonsLeft;   // 올해 남은 소환 횟수
         public int coins;         // 엽전
+        // 소환한 오행 수 (0 목, 1 화, 2 토, 3 금, 4 수). 소환한 기둥마다 천간 1 + 지지 1을 센다.
+        public int[] elements = new int[5];
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
@@ -111,13 +113,17 @@ namespace Rok
 
         // 소환: 열린 기둥마다 지지 동물 1마리를 그 자리에 놓고, 다음 소환에 쓸 명식을 새로 뽑는다.
         // (지지 = 어느 자리에 들어가는지. 확률은 60갑자 그대로)
+        // 오행은 실제 사주처럼 천간·지지 글자를 모두 센다. 공명(천간·지지 같은 오행)이면 그 오행에 2가 쌓인다.
         public bool Summon(Func<int, int> draw)
         {
             if (!CanSummon) return false;
             for (int i = 0; i < pillars.Length; i++)
             {
-                if (pillars[i] < 0) continue;
-                seats[pillars[i] % 12]++;
+                int v = pillars[i];
+                if (v < 0) continue;
+                seats[v % 12]++;
+                elements[StemElement(v)]++;
+                elements[BranchElement(v)]++;
                 pillars[i] = draw(60);
             }
             summonsLeft--;
@@ -134,6 +140,14 @@ namespace Rok
         public static int StemElement(int sexagenary) => (sexagenary % 10) / 2;
         static readonly int[] BranchElements = { 4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4 };
         public static int BranchElement(int sexagenary) => BranchElements[sexagenary % 12];
+        // 오행 비율(0~1). 아직 소환하지 않았으면 모두 20%.
+        public float ElementShare(int e)
+        {
+            int total = 0;
+            for (int i = 0; i < elements.Length; i++) total += elements[i];
+            return total == 0 ? 1f / elements.Length : (float)elements[e] / total;
+        }
+
         public static string StemName(int sexagenary) => Stems[sexagenary % 10];
         public static string BranchName(int sexagenary) => Branches[sexagenary % 12];
 

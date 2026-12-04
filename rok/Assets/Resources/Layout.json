@@ -49,5 +49,13 @@
   "dustCount": 10,
   "dustSeconds": 0.8,
   "maxSpeed": 5,
+  "pentagon": "Art/ui/five_elements_pentagon",
+  "pentagonBox": [0.78, 0.012, 0.2],
+  "pentagonCenter": [256, 265],
+  "pentagonInner": [254.7, 53.9, 467.3, 208.4, 385.9, 459.0, 123.5, 459.0, 42.1, 208.5],
+  "pentagonOuter": [255.6, 11.3, 508.5, 195.0, 411.0, 495.0, 98.9, 495.0, 1.7, 195.8],
+  "pentagonFullShare": 0.45,
+  "pentagonBackTint": [0.22, 0.2, 0.26, 1],
+  "pentagonEase": 6,
   "background": [0.29, 0.55, 0.12]
 }

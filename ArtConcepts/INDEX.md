@@ -10,3 +10,4 @@
 - `2026-12-04_명식판배치/미리보기-명식판-음양리롤-축소-1080x1920.png` · Claude 확인용 · 명식판 줄 너비 76%·세로 비율 0.6, 기둥 위 음양(해·달)·아래 리롤 버튼, 정보줄 엽전 · 최종본 `Resources/Art/ui/yang_button.png`, `yin_button.png`, `reroll_button.png`(천명록 `음양버튼-양·음`, `리롤버튼-열`)
 - `2026-12-04_오행오각형/` · Codex 시안 · `시안-오행오각형-균등.png` · 최종본 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`
 - `2026-12-04_오행오각형/시안-오행오각형-중심꼭짓점.png` · Codex 수정 시안 · 중심점에서 다섯 꼭짓점에 선 연결 · 최종본 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`
+- `2026-12-04_오행오각형/미리보기-오행오각형-비율면적-20·쏠림·태과.png` · Claude 확인용 · 게임과 같은 꼭짓점 좌표로 그린 비율별 모습(모두 20% / 목 35% / 목 45% = 테두리에 꼭 맞음). 바탕 어둡게 + 오행 삼각형(가운데 점 기준 넓이 ∝ 비율) + 테두리 · 최종본 그대로 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`(좌표는 `Layout.json` pentagon*)
