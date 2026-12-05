@@ -56,6 +56,12 @@ namespace Rok
         public float[] boardBack;      // 명식판 바탕 색 r,g,b,a
         public float cardHanja, cardReading, cardStamp, cardAnimal; // 카드 높이 비율: 큰 한자·한글 읽기·오행 도장·동물 키
         public float flashSeconds;     // 바뀐 칸에 금테가 보이는 시간
+        // 명식판 그림 (Art/ui/board). 카드 틀·도장은 무채색이라 코드가 오행 색을 곱한다.
+        public string cardFrame, cardGoldFrame, stamp, resonanceBadge, iconCell, iconRow, iconAll;
+        public string goldAnimal;      // 지지 카드 금빛 동물: 이 경로 + animalNames (모두 왼쪽 보기)
+        public float[] cardSlice;      // 카드 틀 9-slice 테두리 px: 왼·오른·위·아래 (오른쪽 위 대각선 보존)
+        public float[] goldSlice;      // 금테 9-slice 테두리 px
+        public float cardFrameAlpha;   // 오행 색 바탕 위에 카드 틀을 겹치는 진하기
         public float summonH;          // 소환 버튼 높이 (명식판 아래 가운데)
         public float minTouch;         // 누르는 영역 최소 높이 (줄 너비 비율, 그림보다 작으면 위아래로 넓힌다)
 
@@ -164,6 +170,8 @@ namespace Rok
         Sprite[] enemySprites;
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
         Texture2D summonTex, yangTex, yinTex, rerollTex;
+        Texture2D cardTex, goldFrameTex, stampTex, resonanceTex, iconCellTex, iconRowTex, iconAllTex;
+        readonly Texture2D[] goldTex = new Texture2D[12];
 
         // 문자열은 바뀔 때만 다시 만든다.
         int shownYear = -1, shownCount = -1, shownLeft = -1, shownSpeed = -1, shownCoins = -1;
@@ -268,6 +276,14 @@ namespace Rok
             yangTex = Resources.Load<Texture2D>(layout.yangButton);
             yinTex = Resources.Load<Texture2D>(layout.yinButton);
             rerollTex = Resources.Load<Texture2D>(layout.rerollButton);
+            cardTex = Resources.Load<Texture2D>(layout.cardFrame);
+            goldFrameTex = Resources.Load<Texture2D>(layout.cardGoldFrame);
+            stampTex = Resources.Load<Texture2D>(layout.stamp);
+            resonanceTex = Resources.Load<Texture2D>(layout.resonanceBadge);
+            iconCellTex = Resources.Load<Texture2D>(layout.iconCell);
+            iconRowTex = Resources.Load<Texture2D>(layout.iconRow);
+            iconAllTex = Resources.Load<Texture2D>(layout.iconAll);
+            for (int i = 0; i < 12; i++) goldTex[i] = Resources.Load<Texture2D>(layout.goldAnimal + layout.animalNames[i]);
             branchLabels = new string[12];
             for (int i = 0; i < 12; i++) branchLabels[i] = string.Format(Texts.BranchLabelFormat, Texts.BranchReadings[i], Texts.AnimalNames[i]);
             openYearText = new string[4];
@@ -832,6 +848,26 @@ namespace Rok
             GUI.color = Color.white;
         }
 
+        // 9-slice: 테두리(px: 왼·오른·위·아래)는 카드 높이 비율로 줄여 그대로 두고, 가운데만 늘린다.
+        static readonly float[] xs = new float[4], ys = new float[4], sx = new float[4], sy = new float[4]; // 매 프레임 new 금지
+        static void Slice9(Rect r, Texture2D tex, float[] b, Color tint)
+        {
+            if (tex == null) return;
+            float tw = tex.width, th = tex.height, k = r.height / th;
+            xs[0] = 0f; xs[1] = b[0]; xs[2] = tw - b[1]; xs[3] = tw;          // 그림 px (위에서 아래)
+            ys[0] = 0f; ys[1] = b[2]; ys[2] = th - b[3]; ys[3] = th;
+            sx[0] = r.x; sx[1] = r.x + b[0] * k; sx[2] = r.xMax - b[1] * k; sx[3] = r.xMax;
+            sy[0] = r.y; sy[1] = r.y + b[2] * k; sy[2] = r.yMax - b[3] * k; sy[3] = r.yMax;
+            GUI.color = tint;
+            for (int j = 0; j < 3; j++)
+                for (int i = 0; i < 3; i++)
+                {
+                    var uv = new Rect(xs[i] / tw, 1f - ys[j + 1] / th, (xs[i + 1] - xs[i]) / tw, (ys[j + 1] - ys[j]) / th);
+                    GUI.DrawTextureWithTexCoords(new Rect(sx[i], sy[j], sx[i + 1] - sx[i], sy[j + 1] - sy[j]), tex, uv);
+                }
+            GUI.color = Color.white;
+        }
+
         // 그림자 있는 글자
         static void Shadowed(Rect r, string text, GUIStyle st, Color c, float off)
         {
@@ -871,12 +907,13 @@ namespace Rok
 
                 if (open)
                 {
-                    // 음양 배지: 해(양)·달(음) 그림 + 글자
+                    // 음양 배지: 양은 태극이 오른쪽이라 글자 왼쪽, 음은 태극이 왼쪽이라 글자 오른쪽
                     float bh = badgeH * .8f, bw = bh * yangTex.width / yangTex.height;
                     var br = new Rect(x + (cardW - bw) / 2f, badgeY + (badgeH - bh) / 2f, bw, bh);
                     bool yang = RokRun.IsYang(v);
                     GUI.DrawTexture(br, yang ? yangTex : yinTex, ScaleMode.StretchToFill);
-                    Shadowed(new Rect(br.x + bw * .08f, br.y, bw * .5f, bh), yang ? Texts.Yang : Texts.Yin, smallStyle, Color.white, 2f * s);
+                    var tr = new Rect(br.x + bw * (yang ? .06f : .38f), br.y, bw * .56f, bh);
+                    Shadowed(tr, yang ? Texts.Yang : Texts.Yin, smallStyle, Color.white, 2f * s);
                     if (GUI.Button(Touch(br), GUIContent.none, GUIStyle.none)) run.FlipYinYang(c);
                 }
 
@@ -888,11 +925,12 @@ namespace Rok
                 // 공명 배지: 천간·지지 카드 사이에 걸친다
                 if (RokRun.IsResonant(v))
                 {
-                    float rh = layout.cardRowGap * u * 1.5f, rw = cardW * .62f;
+                    float rh = layout.cardRowGap * u * 1.5f, rw = Mathf.Min(cardW * .8f, rh * resonanceTex.width / resonanceTex.height);
                     var rr = new Rect(x + (cardW - rw) / 2f, stemY + cardH + (layout.cardRowGap * u - rh) / 2f, rw, rh);
-                    Box(rr, new Color(.35f, .22f, .05f), Gold, 2f * s);
-                    smallStyle.fontSize = Mathf.RoundToInt(rh * .62f);
-                    Shadowed(rr, Texts.Resonance, smallStyle, Gold, 1.5f * s);
+                    GUI.DrawTexture(rr, resonanceTex, ScaleMode.StretchToFill);
+                    smallStyle.fontSize = Mathf.RoundToInt(rh * .6f);
+                    // 그림 왼쪽의 별 장식 오른쪽에 글자
+                    Shadowed(new Rect(rr.x + rw * .18f, rr.y, rw * .74f, rh), Texts.Resonance, smallStyle, Gold, 1.5f * s);
                     smallStyle.fontSize = Mathf.RoundToInt(34 * s);
                 }
 
@@ -906,10 +944,10 @@ namespace Rok
             float rx = boardRect.xMax - pad - layout.boardRightW * u, rw2 = layout.boardRightW * u;
             Shadowed(new Rect(rx, nameY, rw2, layout.boardNameH * u), Texts.Board, smallStyle, Gold, 2f * s);
             float ib = Mathf.Min(rw2 * .8f, badgeH * 1.1f);
-            if (RerollButton(new Rect(rx + (rw2 - ib) / 2f, badgeY + (badgeH - ib) / 2f, ib, ib), run.CanRerollAll, allCostText, s, Texts.AllRerollIcon)) run.RerollAll(rng.Next);
+            if (RerollButton(new Rect(rx + (rw2 - ib) / 2f, badgeY + (badgeH - ib) / 2f, ib, ib), run.CanRerollAll, allCostText, s, iconAllTex)) run.RerollAll(rng.Next);
             float ir = Mathf.Min(rw2 * .8f, cardH * .6f);
-            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, stemY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, Texts.RowRerollIcon)) run.RerollRow(0, rng.Next);
-            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, branchY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, Texts.RowRerollIcon)) run.RerollRow(1, rng.Next);
+            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, stemY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, iconRowTex)) run.RerollRow(0, rng.Next);
+            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, branchY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, iconRowTex)) run.RerollRow(1, rng.Next);
 
             // 소환 버튼: 올해 소환을 다 썼으면 흐리게
             bool can = run.CanSummon;
@@ -919,20 +957,11 @@ namespace Rok
             if (GUI.Button(summonRect, GUIContent.none, GUIStyle.none) && can) run.Summon(rng.Next);
         }
 
-        // 리롤 버튼(눌렀고 엽전이 있으면 true): icon == null이면 ↕ 그림, 아니면 임시 글자 아이콘. 오른쪽 아래에 엽전 비용. 엽전이 모자라면 흐리게.
-        bool RerollButton(Rect r, bool can, string cost, float s, string icon)
+        // 리롤 버튼(눌렀고 엽전이 있으면 true): icon == null이면 ↕ 알약 그림, 아니면 아이콘 그림. 오른쪽 아래에 엽전 비용. 엽전이 모자라면 흐리게.
+        bool RerollButton(Rect r, bool can, string cost, float s, Texture2D icon)
         {
             if (!can) GUI.color = Dim;
-            if (icon == null) GUI.DrawTexture(r, rerollTex, ScaleMode.StretchToFill);
-            else
-            {
-                Box(r, new Color(.98f, .88f, .7f), new Color(.75f, .5f, .15f), 3f * s);
-                if (!can) GUI.color = Dim;
-                cardStyle.fontSize = Mathf.RoundToInt(r.height * .6f);
-                cardStyle.alignment = TextAnchor.MiddleCenter;
-                cardStyle.normal.textColor = new Color(.2f, .12f, .05f);
-                GUI.Label(r, icon, cardStyle);
-            }
+            GUI.DrawTexture(r, icon == null ? rerollTex : icon, icon == null ? ScaleMode.StretchToFill : ScaleMode.ScaleToFit);
             GUI.color = Color.white;
             smallStyle.fontSize = Mathf.RoundToInt(28 * s);
             smallStyle.alignment = TextAnchor.MiddleCenter;
@@ -950,7 +979,8 @@ namespace Rok
             float t = 3f * s;
             if (v < 0)
             {
-                Box(r, new Color(.12f, .12f, .15f, .9f), new Color(.25f, .25f, .3f), t);
+                Box(r, new Color(.12f, .12f, .15f, .9f), new Color(.12f, .12f, .15f, .9f), t);
+                Slice9(r, cardTex, layout.cardSlice, new Color(.5f, .5f, .55f, layout.cardFrameAlpha));
                 if (row == 0)
                 {
                     smallStyle.alignment = TextAnchor.MiddleCenter;
@@ -962,14 +992,18 @@ namespace Rok
             int el = row == 0 ? RokRun.StemElement(v) : RokRun.BranchElement(v);
             Color ec = elementColor[el];
             float flash = Mathf.Clamp01(flashT[c * 2 + row] / Mathf.Max(.01f, layout.flashSeconds));
-            Color border = Color.Lerp(Color.Lerp(CardDark, ec, .55f), Gold, flash);
-            Box(r, Color.Lerp(CardDark, ec, .4f), border, flash > 0f ? t * 2f : t);
+            // 오행 색 바탕 위에 무채색 카드 틀(테두리·오른쪽 위 대각선)을 오행 색으로 물들여 겹친다
+            var fill = Color.Lerp(CardDark, ec, .45f);
+            Box(r, fill, fill, t);
+            var ft = Color.Lerp(ec, Color.white, .35f); ft.a = layout.cardFrameAlpha;
+            Slice9(r, cardTex, layout.cardSlice, ft);
+            if (flash > 0f) Slice9(r, goldFrameTex, layout.goldSlice, new Color(1f, 1f, 1f, flash));
 
-            // 지지 카드: 그 자리 동물(지금 성장 단계 그림)을 오른쪽에
+            // 지지 카드: 금빛 동물을 오른쪽에 (없으면 그 자리 지금 단계 그림)
             if (row == 1)
             {
                 int b = v % 12;
-                var tex = animalSprites[b, Mathf.Clamp(run.Stage(b), 0, 3)].texture;
+                var tex = goldTex[b] != null ? goldTex[b] : animalSprites[b, Mathf.Clamp(run.Stage(b), 0, 3)].texture;
                 float ah = r.height * layout.cardAnimal, aw = ah * tex.width / tex.height;
                 if (aw > r.width * .52f) { aw = r.width * .52f; ah = aw * tex.height / tex.width; }
                 // 아래 한글 읽기·리롤 표시 줄을 가리지 않게 그 위에 세운다
@@ -991,18 +1025,26 @@ namespace Rok
             // 오행 도장 (오른쪽 위)
             float ss = r.height * layout.cardStamp;
             var sr = new Rect(r.xMax - ss - r.width * .05f, r.y + r.height * .07f, ss, ss);
-            Box(sr, Color.Lerp(CardDark, ec, .7f), Color.Lerp(ec, Color.white, .5f), 2f * s);
+            float si = ss * .06f;
+            GUI.color = Color.Lerp(CardDark, ec, .7f);
+            GUI.DrawTexture(new Rect(sr.x + si, sr.y + si, ss - 2f * si, ss - 2f * si), Texture2D.whiteTexture);
+            GUI.color = Color.Lerp(ec, Color.white, .5f);
+            GUI.DrawTexture(sr, stampTex, ScaleMode.StretchToFill);
+            GUI.color = Color.white;
             smallStyle.fontSize = Mathf.RoundToInt(ss * .7f);
             smallStyle.alignment = TextAnchor.MiddleCenter;
             Shadowed(sr, Texts.ElementHanja[el], smallStyle, Color.white, 1.5f * s);
 
             // 작은 리롤 표시 + 비용 (오른쪽 아래, 표시만. 누르는 곳은 카드 전체)
             bool can = run.CanRerollCell(c);
-            float is2 = r.height * .2f;
-            var ir = new Rect(r.xMax - is2 * 2.1f, r.yMax - is2 * 1.15f, is2 * 2f, is2);
-            smallStyle.fontSize = Mathf.RoundToInt(is2 * .85f);
+            float is2 = r.height * .22f;
+            var ir = new Rect(r.xMax - is2 * 1.1f, r.yMax - is2 * 1.1f, is2, is2);
+            GUI.color = can ? new Color(1f, 1f, 1f, .85f) : Dim;
+            GUI.DrawTexture(ir, iconCellTex, ScaleMode.ScaleToFit);
+            GUI.color = Color.white;
+            smallStyle.fontSize = Mathf.RoundToInt(is2 * .7f);
             smallStyle.alignment = TextAnchor.MiddleRight;
-            Shadowed(ir, Texts.CellRerollIcon + cellCostText, smallStyle, can ? new Color(1f, 1f, 1f, .85f) : Dim, 1.5f * s);
+            Shadowed(new Rect(ir.x - is2, ir.y, is2 * .95f, is2), cellCostText, smallStyle, can ? new Color(1f, 1f, 1f, .85f) : Dim, 1.5f * s);
             smallStyle.fontSize = Mathf.RoundToInt(34 * s);
 
             if (GUI.Button(r, GUIContent.none, GUIStyle.none) && can) run.RerollCell(c, row, rng.Next);
