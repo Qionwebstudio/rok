@@ -14,7 +14,10 @@
   "startCoins": 5,
   "incomeBase": 1,
   "incomeStepYears": 10,
+  "cellRerollCost": 4,
   "rerollCost": 5,
+  "rowRerollCost": 6,
+  "allRerollCost": 8,
   "pillarOpenYears": [
     11,
     31

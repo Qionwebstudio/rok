@@ -24,7 +24,11 @@ namespace Rok
         public int startCoins = 5;         // 시작 엽전
         public int incomeBase = 1;         // 해마다 들어오는 엽전
         public int incomeStepYears = 10;   // 이 햇수마다 수입 +1
-        public int rerollCost = 5;         // 기둥 하나 리롤 비용
+        // 리롤 4종 (넓을수록 비싸다). 칸·줄은 60갑자 음양 짝을 지키며 지금과 다른 글자로 바꾼다.
+        public int cellRerollCost = 4;     // 칸 하나(천간 또는 지지)
+        public int rerollCost = 5;         // 기둥 하나(천간·지지 함께, 60갑자 그대로)
+        public int rowRerollCost = 6;      // 줄 하나(열린 기둥의 천간 전부 또는 지지 전부)
+        public int allRerollCost = 8;      // 열린 기둥 전부
         public int[] pillarOpenYears = { 11, 31 }; // 이 해가 시작될 때 다음 기둥이 열린다 (왼쪽부터 차례로)
 
         // 몬스터 체력 (임시: simulations.md 5번)
@@ -123,14 +127,64 @@ namespace Rok
         bool Playing => !lost && !cleared;
         public bool IsOpen(int i) => i >= 0 && i < pillars.Length && pillars[i] >= 0;
         public bool CanReroll(int i) => Playing && IsOpen(i) && coins >= data.rerollCost;
+        public bool CanRerollCell(int i) => Playing && IsOpen(i) && coins >= data.cellRerollCost;
+        public bool CanRerollRow => Playing && IsOpen(0) && coins >= data.rowRerollCost;
+        public bool CanRerollAll => Playing && IsOpen(0) && coins >= data.allRerollCost;
 
-        // 리롤: 기둥 하나를 엽전을 내고 다시 뽑는다 (60갑자 그대로).
+        // 기둥 리롤: 기둥 하나를 엽전을 내고 다시 뽑는다 (60갑자 그대로).
         public bool Reroll(int i, Func<int, int> draw)
         {
             if (!CanReroll(i)) return false;
             coins -= data.rerollCost;
             pillars[i] = draw(60);
             return true;
+        }
+
+        // 칸 리롤: row 0 = 천간, 1 = 지지. 다른 칸은 그대로 두고, 음양이 같은 다른 글자로 바꾼다.
+        public bool RerollCell(int i, int row, Func<int, int> draw)
+        {
+            if (!CanRerollCell(i)) return false;
+            coins -= data.cellRerollCost;
+            ChangeCell(i, row, draw);
+            return true;
+        }
+
+        // 줄 리롤: 열린 기둥의 천간 전부(row 0) 또는 지지 전부(row 1)를 칸 리롤처럼 바꾼다.
+        public bool RerollRow(int row, Func<int, int> draw)
+        {
+            if (!CanRerollRow) return false;
+            coins -= data.rowRerollCost;
+            for (int i = 0; i < pillars.Length; i++) if (IsOpen(i)) ChangeCell(i, row, draw);
+            return true;
+        }
+
+        // 전체 리롤: 열린 기둥을 모두 다시 뽑는다 (60갑자 그대로).
+        public bool RerollAll(Func<int, int> draw)
+        {
+            if (!CanRerollAll) return false;
+            coins -= data.allRerollCost;
+            for (int i = 0; i < pillars.Length; i++) if (IsOpen(i)) pillars[i] = draw(60);
+            return true;
+        }
+
+        // 천간은 5개, 지지는 6개 중 음양이 같은 글자만 짝이 된다. 지금 글자를 뺀 나머지에서 고른다.
+        void ChangeCell(int i, int row, Func<int, int> draw)
+        {
+            int v = pillars[i], stem = v % 10, branch = v % 12, parity = v % 2;
+            if (row == 0)
+            {
+                int k = draw(4);                       // 같은 음양 천간 5개 중 지금 것 빼고 4개
+                int pick = parity + 2 * k;
+                if (pick >= stem) pick += 2;
+                pillars[i] = Sexagenary(pick, branch);
+            }
+            else
+            {
+                int k = draw(5);                       // 같은 음양 지지 6개 중 지금 것 빼고 5개
+                int pick = parity + 2 * k;
+                if (pick >= branch) pick += 2;
+                pillars[i] = Sexagenary(stem, pick);
+            }
         }
 
         // 음양 바꾸기(무료): 지지를 짝 자리로(子↔亥, 丑↔辰, 寅↔卯, 巳↔午, 未↔戌, 申↔酉),

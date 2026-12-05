@@ -2,7 +2,7 @@ using System;
 using Rok;
 
 // 밸런스 시뮬레이션: RokRun 규칙을 그대로 돌린다.
-// 사용법: dotnet run -c Release -- [판 수] [전략 0 그대로 / 1 공명 아닌 기둥 리롤] [덮어쓸 숫자 json]
+// 사용법: dotnet run -c Release -- [판 수] [전략 0 그대로 / 1 기둥 / 2 칸 / 3 줄 / 4 전체 리롤로 공명 늘리기] [덮어쓸 숫자 json]
 static class Program
 {
     static void Main(string[] args)
@@ -33,9 +33,25 @@ static class Program
                 {
                     if (strategy == 1)
                     {
-                        // 공명이 아닌 기둥은 엽전이 있으면 리롤
+                        // 공명이 아닌 기둥은 엽전이 있으면 기둥 리롤
                         for (int i = 0; i < 4; i++)
                             while (run.IsOpen(i) && !RokRun.IsResonant(run.pillars[i]) && run.CanReroll(i)) run.Reroll(i, draw);
+                    }
+                    else if (strategy == 2)
+                    {
+                        // 공명이 아닌 기둥은 천간 칸만 리롤 (지지 = 자리는 그대로)
+                        for (int i = 0; i < 4; i++)
+                            while (run.IsOpen(i) && !RokRun.IsResonant(run.pillars[i]) && run.CanRerollCell(i)) run.RerollCell(i, 0, draw);
+                    }
+                    else if (strategy == 3)
+                    {
+                        // 공명 기둥이 절반 미만이면 천간 줄 리롤
+                        while (run.CanRerollRow && Resonant(run) * 2 < Open(run)) run.RerollRow(0, draw);
+                    }
+                    else if (strategy == 4)
+                    {
+                        // 공명 기둥이 2개 미만이면 전체 리롤
+                        while (run.CanRerollAll && Resonant(run) < 2) run.RerollAll(draw);
                     }
                     run.Summon(draw);
                     summons++; multSum += run.lastMultiplier; if (run.lastMultiplier > 1) jackpots++;
@@ -53,4 +69,7 @@ static class Program
         string h = ""; for (int i = 1; i <= 60; i += 5) { int c = 0; for (int k = i; k < i + 5 && k <= 60; k++) c += yearHist[k]; h += $"{i}~{i+4}:{c} "; }
         Console.WriteLine("끝난 해 분포 " + h);
     }
+
+    static int Open(RokRun r) { int n = 0; for (int i = 0; i < 4; i++) if (r.IsOpen(i)) n++; return n; }
+    static int Resonant(RokRun r) { int n = 0; for (int i = 0; i < 4; i++) if (r.IsOpen(i) && RokRun.IsResonant(r.pillars[i])) n++; return n; }
 }

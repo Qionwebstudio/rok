@@ -12,5 +12,18 @@ namespace Rok
         public const string LevelFormat = "Lv{0}";
         public const string ResonanceFormat = "공명 {0} · 경험치 ×{1}";
         public const string SpeedFormat = "×{0}";   // 배속
+
+        // 명식판
+        public const string Board = "명식";
+        public static readonly string[] PillarNames = { "연주", "월주", "일주", "시주" };
+        public const string Yang = "양", Yin = "음";
+        public const string Resonance = "✦ 공명";
+        public const string OpenYearFormat = "{0}년";  // 닫힌 기둥이 열리는 해
+        public static readonly string[] ElementHanja = { "木", "火", "土", "金", "水" };
+        public static readonly string[] StemReadings = { "갑", "을", "병", "정", "무", "기", "경", "신", "임", "계" };
+        public static readonly string[] BranchReadings = { "자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해" };
+        public static readonly string[] AnimalNames = { "쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지" };
+        public const string BranchLabelFormat = "{0} · {1}"; // 유 · 닭
+        public const string RowRerollIcon = "⇄", AllRerollIcon = "↻", CellRerollIcon = "↻";
     }
 }
