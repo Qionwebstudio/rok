@@ -25,6 +25,32 @@ namespace Rok
         public int incomeBase = 1;         // 해마다 들어오는 엽전
         public int incomeStepYears = 10;   // 이 햇수마다 수입 +1
         public int rerollCost = 5;         // 기둥 하나 리롤 비용
+        public int[] pillarOpenYears = { 11, 31 }; // 이 해가 시작될 때 다음 기둥이 열린다 (왼쪽부터 차례로)
+
+        // 몬스터 체력 (임시: simulations.md 5번)
+        public float monsterHp = 30f;      // 1년차 체력
+        public float monsterHpGrowth = 1.13f; // 해마다 곱해지는 배수
+
+        // 동물 공격 (게임이 만든 규칙). 자리마다 동물 1마리가 대표로 공격한다.
+        public float attackInterval = 0.8f; // 공격 간격(초)
+        public float attackRange = 0.11f;   // 사거리(길 한 바퀴 비율). 자리 각도에서 앞뒤로 이만큼
+        public float baseDamage = 10f;
+        public float countBonus = 0.1f;     // 그 자리 동물 1마리 늘 때마다 +10%
+        public float levelBonus = 0.15f;    // 레벨 1 오를 때마다 +15%
+        public float[] stageDamage = { 1f, 1.5f, 2.2f, 3.2f }; // 새끼·성체·왕·영수 배수
+
+        // 레벨·경험치 (자리마다). 소환할 때 그 지지 자리에 경험치가 쌓인다.
+        public int expPerAnimal = 10;       // 동물 1마리 소환 경험치
+        public int expNeedBase = 5;         // 레벨 1→2에 필요한 경험치
+        public int expNeedStep = 5;         // 레벨마다 늘어나는 필요 경험치
+        public int maxLevel = 20;
+        public int[] stageLevels = { 1, 5, 10, 15 }; // 이 레벨부터 새끼·성체·왕·영수
+
+        // 공명 경험치 배수: 한 번 소환할 때 공명 기둥(천간·지지 같은 오행)이 2·3·4개면 확률에 따라 배수.
+        // resMultN[i]가 나올 확률 = resWeightN[i] / 합. 공명 0~1개는 ×1.
+        public int[] resMult2 = { 2, 3, 5 };   public int[] resWeight2 = { 60, 30, 10 };
+        public int[] resMult3 = { 3, 5, 10 };  public int[] resWeight3 = { 50, 35, 15 };
+        public int[] resMult4 = { 5, 10, 20 }; public int[] resWeight4 = { 50, 35, 15 };
     }
 
     // 길 위 몬스터 한 마리
@@ -34,6 +60,16 @@ namespace Rok
         public int id;
         public int kind;
         public float lap; // 길 맨 위(子 앞, 0)에서 시계 방향으로 진행한 비율, 0~1
+        public float hp;
+        public int lastHit = -100; // 마지막으로 맞은 틱 (연출용)
+    }
+
+    // 연출용 공격 기록: 어느 자리가 길 어디(lap)의 몬스터를 쳤는지
+    public struct Shot
+    {
+        public int seat;
+        public float lap;
+        public bool kill;
     }
 
     [Serializable]
@@ -58,9 +94,18 @@ namespace Rok
         public int coins;         // 엽전
         // 소환한 오행 수 (0 목, 1 화, 2 토, 3 금, 4 수). 소환한 기둥마다 천간 1 + 지지 1을 센다.
         public int[] elements = new int[5];
+        // 자리마다 레벨(0 = 동물 없음)과 다음 레벨까지 모은 경험치
+        public int[] seatLevel = new int[12];
+        public int[] seatExp = new int[12];
+        public float[] seatCooldown = new float[12];
+        public int tickCount;
+        public int kills;
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
+        [NonSerialized] public readonly List<Shot> shots = new List<Shot>(); // 연출용: 이번 틱 공격
+        // 연출용: 마지막 소환의 공명 기둥 수와 경험치 배수
+        [NonSerialized] public int lastResonance, lastMultiplier = 1, summonSerial;
 
         // draw(n): 0~n-1 난수
         public RokRun(WaveData data, Func<int, int> draw)
@@ -114,20 +159,132 @@ namespace Rok
         // 소환: 열린 기둥마다 지지 동물 1마리를 그 자리에 놓고, 다음 소환에 쓸 명식을 새로 뽑는다.
         // (지지 = 어느 자리에 들어가는지. 확률은 60갑자 그대로)
         // 오행은 실제 사주처럼 천간·지지 글자를 모두 센다. 공명(천간·지지 같은 오행)이면 그 오행에 2가 쌓인다.
+        // 공명 기둥이 2개 이상이면 확률에 따라 경험치 배수가 붙는다(게임이 만든 규칙).
         public bool Summon(Func<int, int> draw)
         {
             if (!CanSummon) return false;
+            int res = 0;
+            for (int i = 0; i < pillars.Length; i++)
+                if (pillars[i] >= 0 && IsResonant(pillars[i])) res++;
+            int mult = ResonanceMultiplier(res, draw);
             for (int i = 0; i < pillars.Length; i++)
             {
                 int v = pillars[i];
                 if (v < 0) continue;
-                seats[v % 12]++;
+                int s = v % 12;
+                seats[s]++;
+                if (seatLevel[s] == 0) seatLevel[s] = 1;
+                AddExp(s, data.expPerAnimal * mult);
                 elements[StemElement(v)]++;
                 elements[BranchElement(v)]++;
                 pillars[i] = draw(60);
             }
+            lastResonance = res;
+            lastMultiplier = mult;
+            summonSerial++;
             summonsLeft--;
             return true;
+        }
+
+        // 공명: 한 기둥의 천간과 지지가 같은 오행 (甲寅·乙卯·丙午·丁巳·戊辰·戊戌·己丑·己未·庚申·辛酉·壬子·癸亥)
+        public static bool IsResonant(int sexagenary) => StemElement(sexagenary) == BranchElement(sexagenary);
+
+        public int ResonanceMultiplier(int resonance, Func<int, int> draw)
+        {
+            int[] mult, weight;
+            if (resonance >= 4) { mult = data.resMult4; weight = data.resWeight4; }
+            else if (resonance == 3) { mult = data.resMult3; weight = data.resWeight3; }
+            else if (resonance == 2) { mult = data.resMult2; weight = data.resWeight2; }
+            else return 1;
+            int total = 0;
+            for (int i = 0; i < weight.Length; i++) total += weight[i];
+            if (total <= 0) return 1;
+            int r = draw(total);
+            for (int i = 0; i < weight.Length; i++) { if (r < weight[i]) return mult[i]; r -= weight[i]; }
+            return mult[mult.Length - 1];
+        }
+
+        // 레벨 L에서 L+1로 가는 데 필요한 경험치
+        public int ExpNeed(int level) => data.expNeedBase + data.expNeedStep * (level - 1);
+
+        void AddExp(int s, int exp)
+        {
+            if (seatLevel[s] >= data.maxLevel) return;
+            seatExp[s] += exp;
+            while (seatLevel[s] < data.maxLevel && seatExp[s] >= ExpNeed(seatLevel[s]))
+            {
+                seatExp[s] -= ExpNeed(seatLevel[s]);
+                seatLevel[s]++;
+            }
+            if (seatLevel[s] >= data.maxLevel) seatExp[s] = 0;
+        }
+
+        // 성장 단계: 0 새끼, 1 성체, 2 왕, 3 영수 (-1 = 동물 없음)
+        public int Stage(int s)
+        {
+            int lv = seatLevel[s];
+            if (lv <= 0) return -1;
+            int st = 0;
+            for (int i = 0; i < data.stageLevels.Length; i++) if (lv >= data.stageLevels[i]) st = i;
+            return st;
+        }
+
+        // 한 번 공격 피해
+        public float Damage(int s)
+        {
+            int st = Stage(s);
+            if (st < 0) return 0f;
+            float stage = st < data.stageDamage.Length ? data.stageDamage[st] : 1f;
+            return data.baseDamage * stage * (1f + data.levelBonus * (seatLevel[s] - 1)) * (1f + data.countBonus * (seats[s] - 1));
+        }
+
+        // 그 해 몬스터 체력
+        public float MonsterHp(int y) => data.monsterHp * (float)Math.Pow(data.monsterHpGrowth, y - 1);
+
+        // 두 lap 사이 거리(원이라 0~0.5)
+        static float LapDistance(float a, float b)
+        {
+            float d = Math.Abs(a - b) % 1f;
+            return d > .5f ? 1f - d : d;
+        }
+
+        // 자리마다 사거리 안에서 가장 먼저 나온 몬스터를 친다. 죽으면 길에서 뺀다.
+        void Attack()
+        {
+            float dt = data.tick;
+            for (int s = 0; s < 12; s++)
+            {
+                if (seats[s] <= 0) continue;
+                if (seatCooldown[s] > 0f) { seatCooldown[s] -= dt; if (seatCooldown[s] > 0f) continue; }
+                float at = s / 12f;
+                Monster target = null;
+                for (int i = 0; i < monsters.Count; i++)
+                {
+                    var m = monsters[i];
+                    if (LapDistance(m.lap, at) > data.attackRange) continue;
+                    if (target == null || m.id < target.id) target = m; // 먼저 나온 몬스터 먼저
+                }
+                if (target == null) continue;
+                seatCooldown[s] += data.attackInterval;
+                if (seatCooldown[s] < 0f) seatCooldown[s] = 0f;
+                target.hp -= Damage(s);
+                target.lastHit = tickCount;
+                bool kill = target.hp <= 0f;
+                shots.Add(new Shot { seat = s, lap = target.lap, kill = kill });
+                if (kill) { monsters.Remove(target); kills++; }
+            }
+        }
+
+        // 정해진 해가 되면 닫힌 기둥 중 가장 왼쪽을 연다.
+        void OpenPillarIfDue(Func<int, int> draw)
+        {
+            if (data.pillarOpenYears == null) return;
+            for (int k = 0; k < data.pillarOpenYears.Length; k++)
+            {
+                if (data.pillarOpenYears[k] != year) continue;
+                for (int i = 0; i < pillars.Length; i++)
+                    if (pillars[i] < 0) { pillars[i] = draw(60); break; }
+            }
         }
 
         // 소환문 위치(길 비율): 1년차는 子 앞(맨 위), 해마다 시계 방향으로 한 자리(1/12)씩 옮긴다.
@@ -161,10 +318,12 @@ namespace Rok
         public static string YearName(int year) => Stems[(year - 1) % 10] + Branches[(year - 1) % 12];
 
         // 한 틱 진행: 이동 → 마법진 소환 → 패배 판정 → 해 넘김
-        public void Tick()
+        public void Tick(Func<int, int> draw)
         {
             spawnedThisTick = 0;
+            shots.Clear();
             if (lost || cleared) return;
+            tickCount++;
 
             float dt = data.tick;
             waveTime += dt;
@@ -179,10 +338,12 @@ namespace Rok
 
             while (spawned < WaveCount && waveTime >= data.firstDelay + spawned * data.spawnInterval)
             {
-                monsters.Add(new Monster { id = nextId++, kind = (year - 1) % data.kinds, lap = GateLap(year) });
+                monsters.Add(new Monster { id = nextId++, kind = (year - 1) % data.kinds, lap = GateLap(year), hp = MonsterHp(year) });
                 spawned++;
                 spawnedThisTick++;
             }
+
+            Attack();
 
             if (monsters.Count > data.lossCount) { lost = true; return; }
 
@@ -193,6 +354,7 @@ namespace Rok
                 waveTime = 0f;
                 summonsLeft = data.summonsPerYear;
                 coins += Income(year);
+                OpenPillarIfDue(draw);
                 spawned = 0;
             }
         }

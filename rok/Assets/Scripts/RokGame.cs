@@ -23,8 +23,14 @@ namespace Rok
         public float arenaBottom;      // 원형 전장 맨 아래(px). 명식판은 이보다 아래에 놓는다.
         public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 가운데 선 타원(px)
         public float[] seats;          // 12자리 받침대 윗면 가운데(px) x,y × 12 (子부터 亥까지)
-        public string[] animals;       // 12지 동물 그림 (子부터 亥까지). 모두 왼쪽을 보는 그림
-        public float animalHeight;     // 동물 키(px, 전장 그림 기준)
+        public string[] animalStages;  // 성장 단계별 그림 폴더: 새끼·성체·왕·영수
+        public string[] animalNames;   // 12지 동물 파일 이름 (子부터 亥까지). 모두 왼쪽을 보는 그림
+        public float[] animalHeights;  // 단계별 동물 키(px, 전장 그림 기준)
+        public float shotSeconds;      // 공격이 날아가는 시간
+        public float shotSize;         // 공격 구슬 지름(px)
+        public float[] elementColors;  // 오행 색 r,g,b × 5 (목·화·토·금·수)
+        public float popupSeconds;     // 공명 배수 알림이 보이는 시간
+        public float levelOffset;      // 레벨 글자를 받침대 윗면 가운데보다 아래로 내리는 거리(px)
         public float animalFoot;       // 발끝을 받침대 윗면 가운데보다 아래로 내리는 거리(px)
         public float animalPop;        // 소환될 때 통통 튀는 시간(초)
         public float circleWidth;      // 소환문 너비(px) — 주황 길 폭 안에 들어가는 크기
@@ -117,8 +123,26 @@ namespace Rok
 
         // 자리마다 동물 1마리 (소환된 수가 1 이상이면 보인다). 가운데 길을 보도록 왼쪽 자리는 좌우를 뒤집는다.
         readonly SpriteRenderer[] animals = new SpriteRenderer[12];
+        readonly Sprite[,] animalSprites = new Sprite[12, 4];
         readonly int[] shownSeats = new int[12];
+        readonly int[] shownStage = new int[12];
         readonly float[] popT = new float[12];
+
+        // 공격 연출: 자리에서 몬스터로 날아가는 오행 색 구슬, 처치하면 퍼지는 고리
+        const int ShotPool = 96;
+        readonly SpriteRenderer[] shotR = new SpriteRenderer[ShotPool];
+        readonly Vector2[] shotFrom = new Vector2[ShotPool], shotTo = new Vector2[ShotPool];
+        readonly float[] shotT = new float[ShotPool];
+        readonly bool[] shotKill = new bool[ShotPool];
+        int shotNext;
+        Color[] elementColor;
+
+        // 레벨 글자는 미리 만들어 둔다(매 프레임 문자열 생성 금지)
+        string[] levelText;
+        GUIStyle levelStyle, popupStyle;
+        int shownSummon;
+        float popupT;
+        string popupText;
 
         // 화면 배치 (픽셀, 위에서 아래)
         float colX, colW;
@@ -197,16 +221,34 @@ namespace Rok
                 beads[i].enabled = false;
             }
 
-            float animalH = layout.animalHeight * pxToWorld;
             for (int i = 0; i < 12; i++)
             {
-                var t = Resources.Load<Texture2D>(layout.animals[i]);
+                for (int st = 0; st < 4; st++)
+                {
+                    var t = Resources.Load<Texture2D>(layout.animalStages[st] + layout.animalNames[i]);
+                    float h = layout.animalHeights[st] * pxToWorld;
+                    animalSprites[i, st] = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, 0f), t.height / h);
+                }
                 var r = new GameObject("Animal").AddComponent<SpriteRenderer>();
-                r.sprite = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, 0f), t.height / animalH);
+                r.sprite = animalSprites[i, 0];
                 r.flipX = layout.seats[i * 2] < layout.pathCx - 20f; // 왼쪽 자리 → 오른쪽(가운데)을 보게
                 r.enabled = false;
                 animals[i] = r;
+                shownStage[i] = -1;
             }
+
+            elementColor = new Color[5];
+            for (int e = 0; e < 5; e++)
+                elementColor[e] = new Color(layout.elementColors[e * 3], layout.elementColors[e * 3 + 1], layout.elementColors[e * 3 + 2]);
+            for (int i = 0; i < ShotPool; i++)
+            {
+                shotR[i] = new GameObject("Shot").AddComponent<SpriteRenderer>();
+                shotR[i].sprite = softDot;
+                shotR[i].sortingOrder = 3000;
+                shotR[i].enabled = false;
+            }
+            levelText = new string[data.maxLevel + 1];
+            for (int i = 0; i <= data.maxLevel; i++) levelText[i] = string.Format(Texts.LevelFormat, i);
 
             enemySprites = new Sprite[layout.enemies.Length];
             float monsterH = layout.monsterHeight * pxToWorld;
@@ -419,7 +461,8 @@ namespace Rok
             while (acc >= data.tick && guard++ < 20)
             {
                 acc -= data.tick;
-                run.Tick();
+                run.Tick(rng.Next);
+                QueueShots();
                 if (run.spawnedThisTick > 0) pulse = layout.pulseSeconds;
             }
             if (guard >= 20) acc = 0f;
@@ -428,6 +471,7 @@ namespace Rok
             DrawGate();
             DrawDust(Time.deltaTime);
             DrawAnimals(Time.deltaTime);
+            DrawShots(Time.deltaTime);
             DrawBeads();
             DrawMonsters();
             DrawPentagon(Time.deltaTime);
@@ -558,9 +602,11 @@ namespace Rok
             {
                 var r = animals[s];
                 int n = run.seats[s];
-                if (n > shownSeats[s]) popT[s] = layout.animalPop;
+                int st = run.Stage(s);
+                if (n > shownSeats[s] || st != shownStage[s]) popT[s] = layout.animalPop;
                 shownSeats[s] = n;
-                if (n <= 0) { if (r.enabled) r.enabled = false; continue; }
+                if (st != shownStage[s]) { shownStage[s] = st; if (st >= 0) r.sprite = animalSprites[s, Mathf.Min(st, 3)]; }
+                if (n <= 0 || st < 0) { if (r.enabled) r.enabled = false; continue; }
                 r.enabled = true;
                 float k = 0f;
                 if (popT[s] > 0f) { popT[s] -= dt; k = Mathf.Sin(Mathf.Clamp01(popT[s] / layout.animalPop) * Mathf.PI); }
@@ -568,6 +614,61 @@ namespace Rok
                 r.transform.position = foot;
                 r.transform.localScale = new Vector3(1f - .15f * k, 1f + .3f * k, 1f); // 위로 늘었다 돌아옴
                 r.sortingOrder = -(int)(foot.y * 100f);
+            }
+        }
+
+        // 동물 몸 가운데(공격이 나가는 곳)
+        Vector2 AnimalCenter(int s)
+        {
+            int st = Mathf.Max(0, run.Stage(s));
+            return FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1] + layout.animalFoot - layout.animalHeights[st] * .5f);
+        }
+
+        // 몬스터 몸 가운데
+        Vector2 MonsterCenter(float lap) =>
+            PathPoint(lap) + new Vector2(0f, (.5f - layout.monsterFoot) * layout.monsterHeight * pxToWorld);
+
+        // 이번 틱 공격 기록을 연출 구슬로 바꾼다
+        void QueueShots()
+        {
+            var shots = run.shots;
+            for (int i = 0; i < shots.Count; i++)
+            {
+                var sh = shots[i];
+                int k = shotNext; shotNext = (shotNext + 1) % ShotPool;
+                shotFrom[k] = AnimalCenter(sh.seat);
+                shotTo[k] = MonsterCenter(sh.lap);
+                shotT[k] = 0f;
+                shotKill[k] = sh.kill;
+                shotR[k].color = elementColor[RokRun.BranchElement(sh.seat)];
+                shotR[k].enabled = true;
+            }
+        }
+
+        // 공격 구슬이 날아가고, 처치했으면 그 자리에서 고리가 퍼진다
+        void DrawShots(float dt)
+        {
+            float fly = layout.shotSeconds, ring = .3f;
+            float size = layout.shotSize * pxToWorld;
+            for (int k = 0; k < ShotPool; k++)
+            {
+                var r = shotR[k];
+                if (!r.enabled) continue;
+                shotT[k] += dt;
+                float t = shotT[k];
+                if (t < fly)
+                {
+                    float p = t / fly;
+                    Vector2 pos = Vector2.Lerp(shotFrom[k], shotTo[k], p) + new Vector2(0f, Mathf.Sin(p * Mathf.PI) * size * 1.5f);
+                    r.transform.position = pos;
+                    r.transform.localScale = Vector3.one * size;
+                    continue;
+                }
+                if (!shotKill[k] || t >= fly + ring) { r.enabled = false; continue; }
+                float q = (t - fly) / ring;
+                r.transform.position = shotTo[k];
+                r.transform.localScale = new Vector3(size * (1f + 3f * q), size * (1f + 3f * q) * .7f, 1f);
+                var c = r.color; c.a = 1f - q; r.color = c;
             }
         }
 
@@ -616,6 +717,7 @@ namespace Rok
                 r.transform.position = p;
                 bool movingRight = Mathf.Cos(lap * Mathf.PI * 2f) > 0f;
                 r.flipX = layout.enemiesFaceLeft ? movingRight : !movingRight;
+                r.color = run.tickCount - m.lastHit < 2 ? new Color(1f, .45f, .45f) : Color.white; // 맞으면 붉게
                 r.sortingOrder = -(int)(p.y * 100f); // 아래쪽이 앞에
             }
         }
@@ -654,6 +756,8 @@ namespace Rok
             hudStyle.alignment = TextAnchor.MiddleRight; GUI.Label(bar, coinText, hudStyle);
             hudStyle.normal.textColor = old;
 
+            DrawLevels(s);
+            DrawPopup(s);
             DrawBoard();
 
             // 배속 (누를 때마다 1→2→…→최대→1)
@@ -745,6 +849,51 @@ namespace Rok
             if (GUI.Button(sb, GUIContent.none, GUIStyle.none) && can) run.Summon(rng.Next);
         }
 
+        // 자리마다 받침대 앞에 레벨
+        void DrawLevels(float s)
+        {
+            levelStyle.fontSize = Mathf.RoundToInt(30 * s);
+            float w = 110 * s, h = 40 * s;
+            for (int i = 0; i < 12; i++)
+            {
+                int lv = run.seatLevel[i];
+                if (lv <= 0) continue;
+                Vector3 sp = cam.WorldToScreenPoint(FieldToWorld(layout.seats[i * 2], layout.seats[i * 2 + 1] + layout.levelOffset));
+                var r = new Rect(sp.x - w / 2f, Screen.height - sp.y - h / 2f, w, h);
+                string t = levelText[Mathf.Min(lv, levelText.Length - 1)];
+                levelStyle.normal.textColor = new Color(0f, 0f, 0f, .8f);
+                GUI.Label(new Rect(r.x + 2 * s, r.y + 2 * s, w, h), t, levelStyle);
+                levelStyle.normal.textColor = run.Stage(i) >= 3 ? new Color(1f, .85f, .3f) : Color.white;
+                GUI.Label(r, t, levelStyle);
+            }
+        }
+
+        // 공명 배수 알림: 배수가 붙은 소환이면 전장 가운데에 잠깐 크게
+        void DrawPopup(float s)
+        {
+            if (shownSummon != run.summonSerial)
+            {
+                shownSummon = run.summonSerial;
+                if (run.lastMultiplier > 1)
+                {
+                    popupT = layout.popupSeconds;
+                    popupText = string.Format(Texts.ResonanceFormat, run.lastResonance, run.lastMultiplier);
+                }
+            }
+            if (popupT <= 0f) return;
+            popupT -= Time.unscaledDeltaTime;
+            float p = 1f - popupT / layout.popupSeconds;           // 0 → 1
+            float a = p < .8f ? 1f : (1f - p) / .2f;
+            float grow = 1f + .25f * Mathf.Clamp01(1f - p * 4f);  // 처음에 크게 떴다가 제자리
+            popupStyle.fontSize = Mathf.RoundToInt(70 * s * grow);
+            Vector3 c = cam.WorldToScreenPoint(FieldToWorld(layout.pathCx, layout.pathCy));
+            var r = new Rect(colX, Screen.height - c.y - 60 * s - p * 40 * s, colW, 120 * s);
+            popupStyle.normal.textColor = new Color(0f, 0f, 0f, .7f * a);
+            GUI.Label(new Rect(r.x + 3 * s, r.y + 3 * s, r.width, r.height), popupText, popupStyle);
+            popupStyle.normal.textColor = new Color(1f, .85f, .3f, a);
+            GUI.Label(r, popupText, popupStyle);
+        }
+
         void MakeStyles()
         {
             hudStyle = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold };
@@ -752,6 +901,8 @@ namespace Rok
             bigStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter };
             buttonStyle = new GUIStyle(GUI.skin.button) { fontStyle = FontStyle.Bold };
             cellStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter };
+            levelStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter };
+            popupStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter };
         }
 
         void Restart()

@@ -13,3 +13,4 @@
 - `2026-12-04_오행오각형/미리보기-오행오각형-비율면적-20·쏠림·태과.png` · Claude 확인용 · 게임과 같은 꼭짓점 좌표로 그린 비율별 모습(모두 20% / 목 35% / 목 45% = 테두리에 꼭 맞음). 바탕 어둡게 + 오행 삼각형(가운데 점 기준 넓이 ∝ 비율) + 테두리 · 최종본 그대로 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`(좌표는 `Layout.json` pentagon*)
 - `2026-12-05_유니티화면확인/` · 사용자 제공 · Unity 에디터 스크린샷(플레이 전 Game 창, 1080:1920) · 최종본 없음
 - `2026-12-05_동물소환연결/` · Claude 확인용 · `확인용-새끼12마리-여백정리.png`(천명록 cubs 12마리 여백 6px 정리, 모두 왼쪽 보기), `미리보기-12자리-동물배치-구슬.png`(받침대 위 배치·좌우 뒤집기·구슬 앞뒤) · 최종본 `Resources/Art/animals/rat·ox·tiger·rabbit·dragon·snake·horse·goat·monkey·rooster·dog·pig.png`(천명록 `게임그림/Resources-Art/cubs/`에서)
+- `2026-12-05_동물소환연결/` (추가) · Claude 확인용 · `확인용-4단계48마리-새끼성체왕영수.png`, `확인용-4단계48마리-조각제거·왼쪽보기.png`(왕 용·뱀·양 아래 옆칸 조각 제거, 성체 개·왕 쥐 좌우 뒤집어 왼쪽 보기), `미리보기-단계섞임-레벨표시-공명알림.png` · 최종본 `Resources/Art/animals/adult·king·spirit/<영어이름>.png`(천명록 adults·kings·spirits에서)

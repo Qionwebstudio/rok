@@ -10,5 +10,66 @@
   "lapSeconds": 20,
   "kinds": 4,
   "startPillars": 2,
-  "summonsPerYear": 1
+  "summonsPerYear": 1,
+  "startCoins": 5,
+  "incomeBase": 1,
+  "incomeStepYears": 10,
+  "rerollCost": 5,
+  "pillarOpenYears": [
+    11,
+    31
+  ],
+  "monsterHp": 30,
+  "monsterHpGrowth": 1.11,
+  "attackInterval": 0.8,
+  "attackRange": 0.11,
+  "baseDamage": 10,
+  "countBonus": 0.1,
+  "levelBonus": 0.15,
+  "stageDamage": [
+    1,
+    1.5,
+    2.2,
+    3.2
+  ],
+  "expPerAnimal": 10,
+  "expNeedBase": 5,
+  "expNeedStep": 3,
+  "maxLevel": 20,
+  "stageLevels": [
+    1,
+    4,
+    8,
+    13
+  ],
+  "resMult2": [
+    2,
+    3,
+    5
+  ],
+  "resWeight2": [
+    60,
+    30,
+    10
+  ],
+  "resMult3": [
+    3,
+    5,
+    10
+  ],
+  "resWeight3": [
+    50,
+    35,
+    15
+  ],
+  "resMult4": [
+    5,
+    10,
+    20
+  ],
+  "resWeight4": [
+    50,
+    35,
+    15
+  ]
 }
