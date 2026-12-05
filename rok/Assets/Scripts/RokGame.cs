@@ -81,12 +81,16 @@ namespace Rok
         public float[] pentagonCenter;  // 그림 안 다섯 선이 만나는 점(px, 왼쪽 위 0,0)
         public float[] pentagonInner;   // 색 칸 안쪽 꼭짓점(px) 위·오른쪽·오른쪽아래·왼쪽아래·왼쪽 순 x,y × 5
         public float[] pentagonOuter;   // 테두리 바깥 꼭짓점(px), 같은 순서
-        public float pentagonFullShare; // 이 비율일 때 삼각형이 테두리에 꼭 맞는다. 넘으면 테두리 밖으로 삐져나온다.
-        public float[] pentagonBackTint;// 줄어든 칸 뒤로 보이는 바탕 색 r,g,b,a
+        public float pentagonFullShare; // 태과 기준 비율. 넘으면 그 칸 한자·숫자가 붉어진다.
+        public float pentagonLineWidth; // 칸을 나누는 선 굵기(그림 px)
         public float pentagonEase;      // 크기 변화 속도(클수록 빠름)
         public float[] pentagonColors;  // 오행 칸 단색 r,g,b × 5 (목·화·토·금·수). 그림 속 아이콘 대신 한자를 얹는다
         public float pentagonHanja;     // 칸 한자 크기 (오각형 너비 비율)
         public float pentagonNumber;    // 칸 비율 숫자 크기 (오각형 너비 비율)
+        public float pentagonLabelOut;  // 글자를 가운데 점에서 칸 테두리 쪽으로 내보내는 정도(0~1)
+        public float pentagonLabelMin;  // 좁은 칸 글자 최소 배율 (20%일 때 1)
+        public float pentagonOneLine;   // 이 비율 미만인 칸은 한자·숫자를 한 줄로
+        public float pentagonLabelHide; // 이 비율 미만인 칸은 글자를 숨긴다
         public float[] background;     // 줄 밖 바탕색
     }
 
@@ -165,13 +169,21 @@ namespace Rok
         GUIStyle cardStyle, smallStyle, penStyle;
 
         // 오행 오각형
-        SpriteRenderer penBack, penFrame;
-        readonly SpriteRenderer[] penWedges = new SpriteRenderer[5];
-        readonly float[] penShown = new float[5];
+        SpriteRenderer penFrame;
+        const int PenSlots = 9;                       // 칸 하나 메시 점 수: 가운데 + 경계 2 + 꼭짓점 최대 5 (+1 여유)
+        Mesh penMesh; Transform penMeshT;
+        readonly Vector3[] penVerts = new Vector3[5 * PenSlots + 20];
+        readonly Color[] penCols = new Color[5 * PenSlots + 20];
+        readonly int[] penTris = new int[5 * (PenSlots - 2) * 3 + 30];
+        readonly Vector2[] penIn = new Vector2[5], penPts = new Vector2[PenSlots];
+        readonly float[] penEdgeArea = new float[5], penVertexArea = new float[5], penBound = new float[5];
+        readonly Color[] penColor = new Color[5];
+        Vector2 penC; float penTotal, penTexW;
+        readonly float[] penShown = new float[5];     // 화면에 보이는 비율 (실제 비율로 부드럽게 따라감)
         float penWorldW;
         readonly Vector2[] penLabel = new Vector2[5]; // 칸 가운데(무게중심) — 그림 가운데 점에서, 그림 너비 비율(아래 +)
         Vector2 penScreenC; float penScreenW;         // 오각형 가운데 점(화면 px, 위에서 아래)과 너비
-        string[] percentText;                         // "0%"~"100%" 미리 만들어 둔다
+        string[] percentText, oneLineText;            // "0%"~"100%", "木0%"~"水100%" 미리 만들어 둔다
 
         Sprite[] enemySprites;
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
@@ -321,37 +333,45 @@ namespace Rok
                 outer[i] = new Vector2(layout.pentagonOuter[i * 2], layout.pentagonOuter[i * 2 + 1]);
             }
 
-            // 바탕: 가운데 점 + 안쪽 꼭짓점 5개
-            var backV = new Vector2[6];
-            var backT = new ushort[15];
-            backV[0] = c;
+            // 오행 칸: 오각형 안을 늘 꽉 채우고, 가운데에서 테두리로 뻗은 나누는 선 5개가 테두리를 따라 움직여
+            // 칸 넓이 = 오행 비율이 되게 한다. 칸 5개와 선 5개를 메시 하나로 그리고, 비율이 바뀔 때만 다시 만든다.
+            penC = c;
+            float total = 0f;
             for (int i = 0; i < 5; i++)
             {
-                backV[i + 1] = inner[i];
-                backT[i * 3] = 0; backT[i * 3 + 1] = (ushort)(i + 1); backT[i * 3 + 2] = (ushort)((i + 1) % 5 + 1);
+                penIn[i] = inner[i];
+                var a = inner[i] - c; var b = inner[(i + 1) % 5] - c;
+                penEdgeArea[i] = Mathf.Abs(a.x * b.y - a.y * b.x) * .5f;
+                penVertexArea[i] = total;          // 꼭짓점 i까지 쓸고 온 넓이 (꼭짓점 0 = 위에서 시작)
+                total += penEdgeArea[i];
             }
-            // 오행 칸: 그림 속 아이콘을 쓰지 않고 단색 삼각형으로 칠한다(위에 한자·비율을 얹는다)
-            var white = new Texture2D(4, 4, TextureFormat.RGBA32, false);
-            var wp = new Color32[16];
-            for (int i = 0; i < 16; i++) wp[i] = new Color32(255, 255, 255, 255);
-            white.SetPixels32(wp); white.Apply();
-            var bt = layout.pentagonBackTint;
-            penBack = MakePoly("PentagonBack", white, c, backV, backT, 3000, tex.width, tex.height); // 바탕도 단색(아이콘이 비치지 않게)
-            penBack.color = new Color(bt[0], bt[1], bt[2], bt[3]);
-
-            // 오행 칸 색 (위에 한자·비율을 얹는다)
+            penTotal = total;
+            penTexW = tex.width;
             var pc = layout.pentagonColors;
-            for (int e = 0; e < 5; e++)
+            for (int i = 0; i < 5; i++) penColor[i] = new Color(pc[i * 3], pc[i * 3 + 1], pc[i * 3 + 2]);
+            int tri = 0;
+            for (int i = 0; i < 5; i++)
+                for (int k = 0; k < PenSlots - 2; k++) { penTris[tri++] = i * PenSlots; penTris[tri++] = i * PenSlots + k + 1; penTris[tri++] = i * PenSlots + k + 2; }
+            for (int i = 0; i < 5; i++)
             {
-                var a = inner[e]; var b = inner[(e + 1) % 5];
-                penWedges[e] = MakePoly("Pentagon" + e, white, c, new[] { c, a, b }, new ushort[] { 0, 1, 2 }, 3001, tex.width, tex.height);
-                penWedges[e].color = new Color(pc[e * 3], pc[e * 3 + 1], pc[e * 3 + 2]);
-                penShown[e] = PentagonScale(e);
-                penLabel[e] = ((c + a + b) / 3f - c) / tex.width;
+                int v0 = 5 * PenSlots + i * 4;
+                penTris[tri++] = v0; penTris[tri++] = v0 + 1; penTris[tri++] = v0 + 2;
+                penTris[tri++] = v0; penTris[tri++] = v0 + 2; penTris[tri++] = v0 + 3;
             }
+            penMesh = new Mesh { name = "PentagonSectors" };
+            penMesh.MarkDynamic();
+            var go = new GameObject("PentagonSectors");
+            go.AddComponent<MeshFilter>().sharedMesh = penMesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = new Material(Shader.Find("Sprites/Default"));
+            mr.sortingOrder = 3001;
+            penMeshT = go.transform;
+            for (int i = 0; i < 5; i++) penShown[i] = run.ElementShare(i);
+            BuildPentagon();
             percentText = new string[101];
             for (int i = 0; i <= 100; i++) percentText[i] = i + "%";
-
+            oneLineText = new string[5 * 101];
+            for (int e = 0; e < 5; e++) for (int i = 0; i <= 100; i++) oneLineText[e * 101 + i] = Texts.ElementHanja[e] + percentText[i];
             // 테두리: 바깥·안쪽 꼭짓점 사이 사다리꼴 5개
             var frameV = new Vector2[10];
             var frameT = new ushort[30];
@@ -383,19 +403,76 @@ namespace Rok
             return r;
         }
 
-        // 넓이가 비율에 비례하도록 길이는 제곱근으로. 비율이 pentagonFullShare면 1(테두리에 꼭 맞음).
-        float PentagonScale(int e) => Mathf.Sqrt(run.ElementShare(e) / Mathf.Max(.01f, layout.pentagonFullShare));
+        // 테두리 위 점: 꼭짓점 0(위)에서 시계 방향으로 넓이 area만큼 쓸고 간 곳 (0~penTotal을 넘으면 한 바퀴 돌림)
+        Vector2 PenPoint(float area)
+        {
+            area %= penTotal; if (area < 0f) area += penTotal;
+            int i = 4;
+            for (int k = 1; k < 5; k++) if (area < penVertexArea[k]) { i = k - 1; break; }
+            float f = Mathf.Clamp01((area - penVertexArea[i]) / penEdgeArea[i]); // 삼각형 넓이는 변 위 위치에 정비례
+            return Vector2.Lerp(penIn[i], penIn[(i + 1) % 5], f);
+        }
+
+        // 비율(penShown)로 칸 경계를 정하고 메시를 다시 만든다.
+        // 비율이 모두 같으면 경계가 원래 꼭짓점에 오도록, 경계가 꼭짓점에서 벗어난 정도의 평균만큼 전체를 돌린다.
+        void BuildPentagon()
+        {
+            float cum = 0f, shift = 0f;
+            for (int e = 0; e < 5; e++) { penBound[e] = cum * penTotal; shift += penVertexArea[e] - penBound[e]; cum += penShown[e]; }
+            shift /= 5f;
+            for (int e = 0; e < 5; e++) penBound[e] += shift;
+
+            for (int e = 0; e < 5; e++)
+            {
+                float a0 = penBound[e], a1 = e < 4 ? penBound[e + 1] : penBound[0] + penTotal;
+                int n = 0;
+                penPts[n++] = PenPoint(a0);
+                // a0과 a1 사이에 있는 꼭짓점을 차례로 넣는다
+                float baseA = Mathf.Floor(a0 / penTotal) * penTotal;
+                for (int k = 0; k < 10 && n < PenSlots - 2; k++)
+                {
+                    float va = baseA + penVertexArea[k % 5] + (k / 5) * penTotal;
+                    if (va > a0 && va < a1) penPts[n++] = penIn[k % 5];
+                }
+                penPts[n++] = PenPoint(a1);
+                int v0 = e * PenSlots;
+                penVerts[v0] = PenLocal(penC);
+                for (int k = 0; k < PenSlots - 1; k++) penVerts[v0 + 1 + k] = PenLocal(penPts[Mathf.Min(k, n - 1)]);
+                for (int k = 0; k < PenSlots; k++) penCols[v0 + k] = penColor[e];
+
+                // 글자 자리: 칸의 테두리 쪽 가운데(넓이 절반 지점) 방향으로 pentagonLabelOut만큼. 좁은 칸끼리 글자가 덜 겹친다.
+                penLabel[e] = (PenPoint((a0 + a1) * .5f) - penC) * layout.pentagonLabelOut / penTexW;
+            }
+            // 나누는 선: 가운데 → 경계 점, 짙은 띠
+            float hw = layout.pentagonLineWidth * .5f;
+            var lc = new Color(.18f, .12f, .06f);
+            for (int e = 0; e < 5; e++)
+            {
+                var b = PenPoint(penBound[e]);
+                var d = (b - penC).normalized; var nrm = new Vector2(-d.y, d.x) * hw;
+                int v0 = 5 * PenSlots + e * 4;
+                penVerts[v0] = PenLocal(penC + nrm); penVerts[v0 + 1] = PenLocal(b + nrm);
+                penVerts[v0 + 2] = PenLocal(b - nrm); penVerts[v0 + 3] = PenLocal(penC - nrm);
+                for (int k = 0; k < 4; k++) penCols[v0 + k] = lc;
+            }
+            penMesh.vertices = penVerts;
+            penMesh.colors = penCols;
+            penMesh.triangles = penTris;
+        }
+
+        // 그림 픽셀(왼쪽 위 0,0) → 메시 좌표(가운데 점 0, 그림 너비 1, 위가 +)
+        Vector3 PenLocal(Vector2 px) => new Vector3((px.x - penC.x) / penTexW, (penC.y - px.y) / penTexW, 0f);
 
         void DrawPentagon(float dt)
         {
-            float k = 1f - Mathf.Exp(-layout.pentagonEase * dt);
+            float k = 1f - Mathf.Exp(-layout.pentagonEase * dt), moved = 0f;
             for (int e = 0; e < 5; e++)
             {
-                penShown[e] += (PentagonScale(e) - penShown[e]) * k;
-                penWedges[e].transform.localScale = Vector3.one * (penWorldW * penShown[e]);
+                float d = (run.ElementShare(e) - penShown[e]) * k;
+                penShown[e] += d; moved += Mathf.Abs(d);
             }
+            if (moved > 1e-5f) BuildPentagon();
         }
-
         void OnDestroy() => Time.timeScale = 1f;
 
         void SetupCamera()
@@ -492,13 +569,8 @@ namespace Rok
             var at = new Vector2((sx - Screen.width / 2f) / ppw, (Screen.height / 2f - sy) / ppw);
             penWorldW = boxW / ppw;
             penScreenC = new Vector2(sx, sy); penScreenW = boxW;
-            penBack.transform.position = penFrame.transform.position = at;
-            penBack.transform.localScale = penFrame.transform.localScale = Vector3.one * penWorldW;
-            for (int e = 0; e < 5; e++)
-            {
-                penWedges[e].transform.position = at;
-                penWedges[e].transform.localScale = Vector3.one * (penWorldW * penShown[e]);
-            }
+            penFrame.transform.position = penMeshT.position = at;
+            penFrame.transform.localScale = penMeshT.localScale = Vector3.one * penWorldW;
         }
 
         // 전장 그림 픽셀 좌표(왼쪽 위 0,0)를 월드 좌표로. 원형 전장은 늘어나지 않는 위쪽에 있어 그대로 맞는다.
@@ -1082,22 +1154,34 @@ namespace Rok
             for (int e = 0; e < 5; e++)
             {
                 var p = penScreenC + penLabel[e] * w;
-                int pct = Mathf.Clamp(Mathf.FloorToInt(run.ElementShare(e) * 100f + .5f), 0, 100);
-                penStyle.fontSize = hs;
-                Outlined(new Rect(p.x - w * .15f, p.y - hs * 1.05f, w * .3f, hs * 1.2f), Texts.ElementHanja[e], o);
-                penStyle.fontSize = ns;
-                Outlined(new Rect(p.x - w * .15f, p.y - ns * .05f, w * .3f, ns * 1.2f), percentText[pct], o);
+                float share = run.ElementShare(e);
+                int pct = Mathf.Clamp(Mathf.FloorToInt(share * 100f + .5f), 0, 100);
+                var col = share >= layout.pentagonFullShare ? new Color(1f, .45f, .35f) : Color.white; // 태과 기준을 넘으면 붉게
+                if (share < layout.pentagonLabelHide) continue;            // 너무 가는 칸은 글자 자리가 없다
+                // 좁은 칸은 글자를 줄이고, pentagonOneLine 미만이면 "水10%"처럼 한 줄로
+                float ls = Mathf.Clamp(Mathf.Sqrt(share / .2f), layout.pentagonLabelMin, 1f);
+                int h2 = Mathf.RoundToInt(hs * ls), n2 = Mathf.RoundToInt(ns * ls);
+                if (share < layout.pentagonOneLine)
+                {
+                    penStyle.fontSize = n2;
+                    Outlined(new Rect(p.x - w * .2f, p.y - n2 * .6f, w * .4f, n2 * 1.2f), oneLineText[e * 101 + pct], o, col);
+                    continue;
+                }
+                penStyle.fontSize = h2;
+                Outlined(new Rect(p.x - w * .15f, p.y - h2 * 1.05f, w * .3f, h2 * 1.2f), Texts.ElementHanja[e], o, col);
+                penStyle.fontSize = n2;
+                Outlined(new Rect(p.x - w * .15f, p.y - n2 * .05f, w * .3f, n2 * 1.2f), percentText[pct], o, col);
             }
         }
 
         // 검은 테두리(8방향) + 흰 글자
-        void Outlined(Rect r, string text, float o)
+        void Outlined(Rect r, string text, float o, Color c)
         {
             penStyle.normal.textColor = new Color(0f, 0f, 0f, .9f);
             for (int dx = -1; dx <= 1; dx++)
                 for (int dy = -1; dy <= 1; dy++)
                     if (dx != 0 || dy != 0) GUI.Label(new Rect(r.x + dx * o, r.y + dy * o, r.width, r.height), text, penStyle);
-            penStyle.normal.textColor = Color.white;
+            penStyle.normal.textColor = c;
             GUI.Label(r, text, penStyle);
         }
 
