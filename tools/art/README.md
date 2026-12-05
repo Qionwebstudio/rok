@@ -14,3 +14,7 @@ Add-Type -Path tools/art/Sheet.cs -ReferencedAssemblies System.Drawing
 - `Repack.Run(src, dst, bottoms, cols, cellW, cellH, above, below, baseY, shiftX, frames)`: 줄마다 실제 바닥선(bottoms)을 기준으로 잘라 정확한 칸에 바닥 y=baseY, 가로 shiftX로 다시 놓는다.
 
 장면별 위아래 범위 측정은 AGENTS.md 기준 5의 숫자 비교에 쓴다(원본 시트와 ±2px).
+
+## 원형 전장 만들기 (`arena/`)
+
+`arena/arena.json`의 숫자(전장 가운데·크기, 받침대 거리·크기, 자리마다 옮기기·크기·각도)를 고치고 `arena/make_arena.bat`을 두 번 누르면, `ArtConcepts/2026-12-04_원형전장시안/` 조각으로 `Resources/Art/field/battlefield.png`(1080×1920)를 다시 합성하고 `Layout.json`의 길·자리·전장 아래끝·레벨 글자 위치를 맞춘다. 받침대는 작은 원 세로선 기준 좌우 대칭, 돌리지 않는다.
