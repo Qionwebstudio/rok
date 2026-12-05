@@ -18,9 +18,24 @@ namespace Rok
         // 전장 그림(세로로 긴 배경). 위쪽(원형 전장)은 그대로 두고, 아래 풀밭 가운데만 화면 길이에 맞춰 늘린다.
         public float fieldTopFixed;    // 위에서부터 늘리지 않는 높이(px) — 원형 전장 전체
         public float fieldBottomFixed; // 아래에서부터 늘리지 않는 높이(px) — 구석 덤불
-        public float arenaBottom;      // 원형 전장 맨 아래(px). 명식판은 이보다 아래에 놓는다.
-        public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 가운데 선 타원(px)
-        public float[] seats;          // 12자리 받침대 윗면 가운데(px) x,y × 12 (子부터 亥까지)
+        // 원형 전장 조각 (RokGame.Arena.cs). 원판 그림을 두 번 그린다: 가운데 고리(줄여서) 위에 가운데 비운 원판.
+        public string arenaInner, arenaOuter; // 원판 그림, 가운데를 비운 원판 그림
+        public float[] arenaPivot;     // 원판 그림 속 가운데(px, 왼쪽 위 0,0)
+        public float arenaRimPx, arenaPathPx, arenaBottomPx; // 원판 그림 속 가장자리·길 가운데 반지름, 가운데~아래 장식 끝(px)
+        public float[] arenaCenter;    // 전장 가운데(전장 px)
+        public float arenaRadius;      // 원판 가장자리 반지름(전장 px)
+        public float innerScale;       // 가운데 주황·회색 고리 배율 (원판 대비)
+        public string[] pedestals;     // 받침대 그림 목·화·토·금·수 (좌우 대칭, 돌리지 않음)
+        public float[] pedestalPivot;  // 받침대 그림 속 큰 원 가운데(px) x,y × 5
+        public float[] pedestalD;      // 받침대 그림 크기 기준(px): 금테 꼭대기 ~ 작은 원 가운데, × 5
+        public int[] seatElement;      // 자리(子~亥)별 받침대 오행
+        public float pedestalSize;     // 받침대 크기(전장 px, 크기 기준 D)
+        public float[] seatSize;       // 자리마다 크기 배율 × 12
+        public float levelRatio;       // 레벨 글자: 큰 원 가운데에서 pedestalSize × 이 비율만큼 아래(작은 원 가운데)
+        // 아래 넷은 원판 값에서 계산한다(ArenaDerive)
+        [System.NonSerialized] public float arenaBottom;    // 원형 전장 맨 아래(px). 명식판은 이보다 아래에 놓는다.
+        [System.NonSerialized] public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 가운데 선(px)
+        public float[] seats;          // 12자리 받침대 큰 원 가운데(px) x,y × 12 (子부터 亥까지)
         public string[] animalStages;  // 성장 단계별 그림 폴더: 새끼·성체·왕·영수
         public string[] animalNames;   // 12지 동물 파일 이름 (子부터 亥까지). 모두 왼쪽을 보는 그림
         public float[] animalHeights;  // 단계별 동물 키(px, 전장 그림 기준)
@@ -28,7 +43,6 @@ namespace Rok
         public float shotSize;         // 공격 구슬 지름(px)
         public float[] elementColors;  // 오행 색 r,g,b × 5 (목·화·토·금·수)
         public float popupSeconds;     // 공명 배수 알림이 보이는 시간
-        public float levelOffset;      // 레벨 글자를 받침대 윗면 가운데보다 아래로 내리는 거리(px)
         public float animalFoot;       // 발끝을 받침대 윗면 가운데보다 아래로 내리는 거리(px)
         public float animalPop;        // 소환될 때 통통 튀는 시간(초)
         public float circleWidth;      // 소환문 너비(px) — 주황 길 폭 안에 들어가는 크기
@@ -95,7 +109,7 @@ namespace Rok
     }
 
     // 화면 클래스: 규칙(RokRun)을 고정 틱으로 돌리고 그리기만 한다.
-    public sealed class RokGame : MonoBehaviour
+    public sealed partial class RokGame : MonoBehaviour
     {
         const float FieldWidth = 10f; // 전장 그림의 월드 너비
         const float RefW = 1080f;     // 글자 크기 기준 줄 너비
@@ -207,6 +221,7 @@ namespace Rok
             Application.targetFrameRate = 60;
             data = JsonUtility.FromJson<WaveData>(Resources.Load<TextAsset>("WaveData").text);
             layout = JsonUtility.FromJson<LayoutData>(Resources.Load<TextAsset>("Layout").text);
+            ArenaDerive();
             run = new RokRun(data, rng.Next);
 
             SetupCamera();
@@ -219,6 +234,7 @@ namespace Rok
                                           1f / pxToWorld, 0, SpriteMeshType.FullRect, border);
             fieldR.drawMode = SpriteDrawMode.Sliced;
             fieldR.sortingOrder = -3000;
+            SetupArena();
 
             softDot = MakeDot(64, false);
             var circleTex = Resources.Load<Texture2D>(layout.circle);
@@ -559,6 +575,7 @@ namespace Rok
             fieldTopLeft = new Vector2(left, worldH / 2f);
             fieldR.transform.position = new Vector2(left + FieldWidth / 2f, worldH / 2f);
             fieldR.size = new Vector2(FieldWidth, worldH);
+            PlaceArena();
 
             // 오행 오각형: 정보줄 바로 아래 오른쪽. 화면 픽셀(위에서 아래) → 월드
             var pb = layout.pentagonBox;
@@ -586,6 +603,9 @@ namespace Rok
         void Update()
         {
             if (Screen.width != lastW || Screen.height != lastH || Screen.safeArea != lastSafe) Place();
+#if UNITY_EDITOR
+            SyncArena(); // Scene 창에서 손으로 옮긴 전장 조각 반영
+#endif
 
             // 배속은 Time.timeScale로: 틱·연출이 함께 빨라진다.
             Time.timeScale = speed;
@@ -1194,7 +1214,7 @@ namespace Rok
             {
                 int lv = run.seatLevel[i];
                 if (lv <= 0) continue;
-                Vector3 sp = cam.WorldToScreenPoint(FieldToWorld(layout.seats[i * 2], layout.seats[i * 2 + 1] + layout.levelOffset));
+                Vector3 sp = cam.WorldToScreenPoint(FieldToWorld(layout.seats[i * 2], layout.seats[i * 2 + 1] + LevelOffset(i)));
                 var r = new Rect(sp.x - w / 2f, Screen.height - sp.y - h / 2f, w, h);
                 string t = levelText[Mathf.Min(lv, levelText.Length - 1)];
                 levelStyle.normal.textColor = new Color(0f, 0f, 0f, .8f);

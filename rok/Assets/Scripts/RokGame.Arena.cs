@@ -1,0 +1,145 @@
+using System.Text.RegularExpressions;
+using UnityEngine;
+
+namespace Rok
+{
+    // 원형 전장 조각: 원판(가운데 비움) + 가운데 고리(원판 그림을 줄여 그림) + 받침대 12개.
+    // Unity Play 중 Hierarchy의 "전장" 아래 물체를 Scene 창에서 옮기거나 크기를 바꾸면 길·자리·동물·레벨이 바로 따라오고,
+    // 메뉴 rok > 전장 배치 저장 으로 Layout.json에 남긴다(Assets/Editor/ArenaSave.cs).
+    public sealed partial class RokGame
+    {
+        Transform arenaRoot, arenaOuterT, arenaInnerT;
+        readonly Transform[] pedestalT = new Transform[12];
+        readonly float[] pedestalD = new float[12];      // 받침대 그림의 크기 기준(px): 금테 꼭대기 ~ 작은 원 가운데
+        // 마지막으로 놓은 자리(바뀌었는지 보려고)
+        readonly Vector3[] arenaShownPos = new Vector3[15], arenaShownScale = new Vector3[15];
+
+        // 원판 값에서 길·전장 아래끝을 낸다
+        void ArenaDerive()
+        {
+            float s = layout.arenaRadius / layout.arenaRimPx;
+            layout.pathCx = layout.arenaCenter[0];
+            layout.pathCy = layout.arenaCenter[1];
+            layout.pathRx = layout.pathRy = layout.arenaPathPx * s * layout.innerScale;
+            layout.arenaBottom = layout.arenaCenter[1] + layout.arenaBottomPx * s;
+        }
+
+        float LevelOffset(int seat) => layout.levelRatio * layout.pedestalSize * layout.seatSize[seat];
+
+        void SetupArena()
+        {
+            arenaRoot = new GameObject("전장").transform;
+            var tex = Resources.Load<Texture2D>(layout.arenaInner);
+            var pivot = new Vector2(layout.arenaPivot[0] / tex.width, 1f - layout.arenaPivot[1] / tex.height);
+            arenaInnerT = MakeArenaPiece("가운데 고리", tex, pivot, -2950);
+            var outer = Resources.Load<Texture2D>(layout.arenaOuter);
+            arenaOuterT = MakeArenaPiece("원판", outer, pivot, -2940);
+            for (int i = 0; i < 12; i++)
+            {
+                int e = layout.seatElement[i];
+                var t = Resources.Load<Texture2D>(layout.pedestals[e]);
+                var pv = new Vector2(layout.pedestalPivot[e * 2] / t.width, 1f - layout.pedestalPivot[e * 2 + 1] / t.height);
+                pedestalD[i] = layout.pedestalD[e];
+                // 위쪽 자리부터 그려 아래 자리가 앞에 오게
+                float y = -Mathf.Cos(i * Mathf.PI / 6f);
+                pedestalT[i] = MakeArenaPiece("받침대 " + Texts.BranchReadings[i] + "(" + Texts.AnimalNames[i] + ")", t, pv, -2930 + Mathf.RoundToInt((y + 1f) * 5f));
+            }
+        }
+
+        Transform MakeArenaPiece(string name, Texture2D tex, Vector2 pivot, int order)
+        {
+            var r = new GameObject(name).AddComponent<SpriteRenderer>();
+            r.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), pivot, 1f); // 그림 1px = 월드 1
+            r.sortingOrder = order;
+            r.transform.SetParent(arenaRoot, false);
+            return r.transform;
+        }
+
+        // Layout 값 → 물체 자리·크기 (Place에서, 그리고 손으로 옮긴 뒤 정리할 때)
+        void PlaceArena()
+        {
+            if (arenaRoot == null) return;
+            float s = layout.arenaRadius / layout.arenaRimPx * pxToWorld;
+            var c = FieldToWorld(layout.arenaCenter[0], layout.arenaCenter[1]);
+            arenaRoot.SetPositionAndRotation(c, Quaternion.identity);
+            arenaRoot.localScale = Vector3.one;
+            SetPiece(arenaOuterT, c, s);
+            SetPiece(arenaInnerT, c, s * layout.innerScale);
+            for (int i = 0; i < 12; i++)
+                SetPiece(pedestalT[i], FieldToWorld(layout.seats[i * 2], layout.seats[i * 2 + 1]),
+                         layout.pedestalSize * layout.seatSize[i] / pedestalD[i] * pxToWorld);
+            RememberArena();
+        }
+
+        static void SetPiece(Transform t, Vector2 pos, float scale)
+        {
+            t.SetPositionAndRotation(pos, Quaternion.identity); // 돌리지 않는다
+            t.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        void RememberArena()
+        {
+            for (int i = 0; i < 15; i++) { var t = ArenaPiece(i); arenaShownPos[i] = t.position; arenaShownScale[i] = t.lossyScale; }
+        }
+
+        Transform ArenaPiece(int i) => i == 12 ? arenaRoot : i == 13 ? arenaOuterT : i == 14 ? arenaInnerT : pedestalT[i];
+
+        Vector2 WorldToField(Vector3 w) => new Vector2((w.x - fieldTopLeft.x) / pxToWorld, (fieldTopLeft.y - w.y) / pxToWorld);
+
+        // 에디터에서 손으로 옮기거나 키운 것을 Layout 값으로 읽어 온다.
+        // "전장"을 옮기거나 키우면 전부 같이, "원판"만 옮기면 원판·가운데 고리·길만, 받침대는 하나씩.
+        void SyncArena()
+        {
+            if (arenaRoot == null) return;
+            bool changed = false;
+            for (int i = 0; i < 15 && !changed; i++)
+            {
+                var t = ArenaPiece(i);
+                if ((t.position - arenaShownPos[i]).sqrMagnitude > 1e-8f || (t.lossyScale - arenaShownScale[i]).sqrMagnitude > 1e-8f) changed = true;
+            }
+            if (!changed) return;
+            var c = WorldToField(arenaOuterT.position);
+            layout.arenaCenter[0] = c.x; layout.arenaCenter[1] = c.y;
+            float outerS = Mathf.Abs(arenaOuterT.lossyScale.x);
+            layout.arenaRadius = outerS / pxToWorld * layout.arenaRimPx;
+            layout.innerScale = Mathf.Abs(arenaInnerT.lossyScale.x) / outerS;
+            for (int i = 0; i < 12; i++)
+            {
+                var p = WorldToField(pedestalT[i].position);
+                layout.seats[i * 2] = p.x; layout.seats[i * 2 + 1] = p.y;
+                layout.seatSize[i] = Mathf.Abs(pedestalT[i].lossyScale.x) / pxToWorld * pedestalD[i] / layout.pedestalSize;
+            }
+            float oldBottom = layout.arenaBottom;
+            ArenaDerive();
+            for (int i = 0; i < 12; i++) animals[i].flipX = layout.seats[i * 2] < layout.pathCx - 20f;
+            if (Mathf.Abs(oldBottom - layout.arenaBottom) > .5f) Place(); else PlaceArena();
+        }
+
+        // 지금 전장 배치를 Layout.json 글에 넣는다(숫자만 바꾸고 나머지 형식은 그대로). 에디터 저장 메뉴가 부른다.
+        public string ArenaJsonPatch(string json)
+        {
+            json = SetArray(json, "arenaCenter", layout.arenaCenter, 1);
+            json = SetNumber(json, "arenaRadius", layout.arenaRadius, 1);
+            json = SetNumber(json, "innerScale", layout.innerScale, 3);
+            json = SetArray(json, "seats", layout.seats, 0);
+            json = SetArray(json, "seatSize", layout.seatSize, 3);
+            return json;
+        }
+
+        static string Num(float v, int digits) => System.Math.Round(v, digits).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        static string SetNumber(string json, string key, float v, int digits) =>
+            Regex.Replace(json, "(\"" + key + "\":\\s*)[-0-9.eE]+", m => m.Groups[1].Value + Num(v, digits));
+
+        static string SetArray(string json, string key, float[] v, int digits)
+        {
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < v.Length; i++)
+            {
+                if (i > 0) sb.Append(key == "seats" && i % 2 == 0 ? ", " : key == "seats" ? "," : ", ");
+                sb.Append(Num(v[i], digits));
+            }
+            return Regex.Replace(json, "(\"" + key + "\":\\s*)\\[[^\\]]*\\]", m => m.Groups[1].Value + "[" + sb + "]");
+        }
+    }
+}

@@ -18,3 +18,5 @@ Add-Type -Path tools/art/Sheet.cs -ReferencedAssemblies System.Drawing
 ## 원형 전장 만들기 (`arena/`)
 
 `arena/arena.json`의 숫자(전장 가운데·크기, 받침대 거리·크기, 자리마다 옮기기·크기·각도)를 고치고 `arena/make_arena.bat`을 두 번 누르면, `ArtConcepts/2026-12-04_원형전장시안/` 조각으로 `Resources/Art/field/battlefield.png`(1080×1920)를 다시 합성하고 `Layout.json`의 길·자리·전장 아래끝·레벨 글자 위치를 맞춘다. 받침대는 작은 원 세로선 기준 좌우 대칭, 돌리지 않는다.
+
+(2026-12-05) 게임은 이제 전장을 조각으로 그린다(`Resources/Art/field/meadow·arena·arena_outer·pedestal_*`). 배치는 Unity에서 직접 조절하는 것이 기본이고(AGENTS.md 화면 항목), 이 도구가 만드는 `battlefield.png`는 게임에서 쓰지 않는다(한 장짜리 확인용).
