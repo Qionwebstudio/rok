@@ -88,17 +88,24 @@ namespace Rok
 
         // 에디터에서 손으로 옮기거나 키운 것을 Layout 값으로 읽어 온다.
         // "전장"을 옮기거나 키우면 전부 같이, "원판"만 옮기면 원판·가운데 고리·길만, 받침대는 하나씩.
-        void SyncArena()
+        // 저장하지 않은 손 조절이 있는지 (Play를 끌 때 자동 저장용)
+        [System.NonSerialized] public bool arenaDirty;
+
+        // 일시정지 중이라 Update가 안 돌아도 저장 직전에 부른다
+        public void ArenaSyncNow() => SyncArena(true);
+
+        void SyncArena(bool force = false)
         {
             if (arenaRoot == null) return;
-            bool changed = false;
+            bool changed = force;
             for (int i = 0; i < 15 && !changed; i++)
             {
                 var t = ArenaPiece(i);
                 if ((t.position - arenaShownPos[i]).sqrMagnitude > 1e-8f || (t.lossyScale - arenaShownScale[i]).sqrMagnitude > 1e-8f) changed = true;
             }
             if (!changed) return;
-            var c = WorldToField(arenaOuterT.position);
+            if (!force) arenaDirty = true;
+            var c =WorldToField(arenaOuterT.position);
             layout.arenaCenter[0] = c.x; layout.arenaCenter[1] = c.y;
             float outerS = Mathf.Abs(arenaOuterT.lossyScale.x);
             layout.arenaRadius = outerS / pxToWorld * layout.arenaRimPx;
