@@ -32,7 +32,21 @@ namespace Rok
         public float pedestalSize;     // 받침대 크기(전장 px, 크기 기준 D)
         public float[] seatSize;       // 자리마다 크기 배율 × 12
         public float levelRatio;       // 레벨 글자: 큰 원 가운데에서 pedestalSize × 이 비율만큼 아래(작은 원 가운데)
-        // 아래 넷은 원판 값에서 계산한다(ArenaDerive)
+        // 안테나 12개: 자리 방향, 몬스터 길 바깥 테두리에 똑바로 선다. 삼합이 갖춰지면 번개로 이어진다(RokGame.Trine.cs).
+        public bool antennaShow;
+        public string antennaImage;
+        public float[] antennaPivot;   // 그림 속 보석 가운데(px, 왼쪽 위 0,0) — 번개가 이어지는 곳
+        public float antennaHeight;    // 안테나 키(전장 px)
+        public float antennaAngle;     // 자리 방향에서 더 돌린 각도(도)
+        public float antennaRingPx;    // 원판 그림 속 주황 고리 바깥 반지름(px)
+        public float antennaOut;       // 보석을 테두리에서 바깥으로 더 내는 거리(전장 px, - 면 안쪽)
+        // 삼합 번개 연출
+        public string[] trineBolts;    // 번개 그림(번갈아 깜빡임). 양 끝 별이 안테나 보석에 닿는다
+        public float trineBoltSpan;    // 번개 그림 너비 중 양 끝 별 사이 비율
+        public float trineBoltThick;   // 번개 굵기(전장 px)
+        public float trineSeconds, trineFlicker; // 번개가 보이는 시간, 깜빡이는 간격(초)
+        public string trineBurst, trineSpark; // 맞은 몬스터 위 터짐, 안테나 보석 위 불꽃
+        public float trineBurstSize, trineSparkSize, trineBurstSeconds; // 크기(전장 px), 터짐 시간(초)        // 아래 넷은 원판 값에서 계산한다(ArenaDerive)
         [System.NonSerialized] public float arenaBottom;    // 원형 전장 맨 아래(px). 명식판은 이보다 아래에 놓는다.
         [System.NonSerialized] public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 가운데 선(px)
         public float[] seats;          // 12자리 받침대 큰 원 가운데(px) x,y × 12 (子부터 亥까지)
@@ -332,6 +346,7 @@ namespace Rok
             rowCostText = data.rowRerollCost.ToString();
             allCostText = data.allRerollCost.ToString();
             SetupPentagon();
+            SetupTrine();
             Place();
         }
 
@@ -616,6 +631,7 @@ namespace Rok
                 acc -= data.tick;
                 run.Tick(rng.Next);
                 QueueShots();
+                QueueTrine();
                 if (run.spawnedThisTick > 0) pulse = layout.pulseSeconds;
             }
             if (guard >= 20) acc = 0f;
@@ -625,6 +641,7 @@ namespace Rok
             DrawDust(Time.deltaTime);
             DrawAnimals(Time.deltaTime);
             DrawShots(Time.deltaTime);
+            DrawTrine(Time.deltaTime);
             DrawBeads();
             DrawMonsters();
             DrawPentagon(Time.deltaTime);

@@ -74,5 +74,9 @@
     50,
     35,
     15
-  ]
+  ],
+  "trineInterval": 3,
+  "trineDamage": 1,
+  "trineReach": 1.18,
+  "trineWidth": 0.15
 }

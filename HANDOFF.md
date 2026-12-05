@@ -2,10 +2,8 @@
 
 - 날짜: 2026-12-05
 - 작업한 도구: Claude
-- 한 일: **Unity에서 전장 직접 조절**(사용자 요청). 전장을 한 장 그림 대신 조각으로 그림: 초원 `meadow`(9-slice) + 가운데 고리(`arena` 줄여서) + 원판(`arena_outer`) + 받침대 12개(`pedestal_*`, 좌우 대칭). 코드 `RokGame.Arena.cs`(RokGame을 partial로), 저장 메뉴 `Assets/Editor/ArenaSave.cs`. Play 중 Hierarchy "전장" 아래 물체를 Scene 창에서 옮기기/크기 바꾸기 → 길·자리·동물·레벨 글자·명식판 위치가 바로 따라옴 → 메뉴 **Rok > 전장 배치 저장 (Play 중)** → `Layout.json` arenaCenter·arenaRadius·innerScale·seats·seatSize. 회전은 매 프레임 0으로 되돌림. 길·전장 아래끝·레벨 위치는 원판 값에서 계산(Layout의 pathCx…·arenaBottom·levelOffset 없앰). 컴파일 오류 0(에디터·빌드).
-- 이어서: 흙 받침대를 사용자 새 그림으로 교체(`pedestal_earth`, 좌우 대칭·같은 크기 기준, Layout pedestalPivot·pedestalD 흙 값). Unity가 만든 field 그림 `.meta` 커밋.
-- 바로 앞 작업: 전장 합성·받침대 통일, arena.json 도구(이제 게임은 battlefield.png를 안 씀).
-- 다음 할 일 (사용자): Play에서 조절·저장 해 보기. 새 그림·스크립트 `.meta`가 생기면 다음 작업 때 커밋. 안 쓰는 `battlefield.png`·`tools/art/arena/`와 `원형전장시안/`의 지워진 3장은 지울지 알려 주기.
-- 다음 할 일 (Claude): 몬스터 밀도 5-1·해 길이 넘침(길 반지름 바뀜, 사거리·속도 다시 봄), 쏠림/태과 몬스터, 조합(사신·삼합), 합성.
-- 다음 할 일 (Codex, 선택): card_frame 가운데 명암 고르게(늘렸을 때 세로 이음선).
-- 알려진 문제: Unity 화면 미확인(확인용 그림은 게임 조각·같은 계산으로 따로 그린 것). 전장 저장: 일시정지 중 옮긴 것도 저장하도록 저장 직전에 다시 읽음, 저장 안 한 조절은 Play를 끌 때 자동 저장(Console에 "전장 배치 저장(…)" 줄). 사용자가 처음 저장했을 때 Layout.json에 안 남은 원인은 확정 못 함(일시정지 추정). 동물 크기는 seatSize를 따르지 않음. 오각형 칸은 `Sprites/Default` 셰이더 메시라 출시 빌드에서 분홍색이면 Always Included에 넣어야 함. 저장 없음. 29년차부터 그해 몬스터가 다 안 나옴.
+- 한 일: **삼합 번개**(사용자 요청). 안테나 12개(사용자 그림, 자리 방향·길 바깥 테두리·똑바로)와 번개 연출(사용자 번개 시트에서 가로 번개 2개·터짐 2개를 잘라 배경 투명). 규칙 `RokRun.Trine`: 삼합(申子辰·亥卯未·寅午戌·巳酉丑) 세 자리에 동물이 다 있으면 3초마다 세 안테나 번개 삼각형, 선 가까이(길 반지름 0.15) 몬스터 모두 피해 = 세 자리 공격 피해 평균 × 1. 연출 `RokGame.Trine.cs`(번개 그림 번갈아 깜빡임·위아래 뒤집기, 안테나 불꽃, 맞은 몬스터 터짐). 안테나 위치가 바뀌면 판정 거리(trineReach)도 화면 배치로 맞춤. 시뮬: 평균 도달 40→52.6년(전략 0), 클리어 0%(`docs/simulations.md` 7). 컴파일 오류 0. 저장 메뉴 고침(일시정지 중 조절도 읽음, Play 끌 때 자동 저장).
+- 다음 할 일 (사용자): Play에서 삼합을 모아 번개·피해 확인. 새 그림 `.meta` 커밋은 다음 작업 때. 안 쓰는 `battlefield.png`·`tools/art/arena/`, `원형전장시안/`의 지워진 3장은 지울지 알려 주기.
+- 다음 할 일 (Claude): 몬스터 밀도 5-1·해 길이 넘침(삼합 번개 포함해 다시), 쏠림/태과 몬스터, 사신(방합), 합성.
+- 다음 할 일 (Codex, 선택): card_frame 가운데 명암 고르게.
+- 알려진 문제: Unity 화면 미확인(정지 화면 확인용 그림만). 삼합 번개가 강함(+12년). 위쪽 자리 안테나는 받침대 장식과 조금 겹칠 수 있음(`Layout.json` antennaOut·antennaHeight로 조절). 오각형 칸은 `Sprites/Default` 셰이더 메시라 출시 빌드에서 분홍색이면 Always Included에 넣어야 함. 저장 없음. 29년차부터 그해 몬스터가 다 안 나옴.

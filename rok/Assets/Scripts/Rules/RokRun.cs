@@ -55,6 +55,14 @@ namespace Rok
         public int[] resMult2 = { 2, 3, 5 };   public int[] resWeight2 = { 60, 30, 10 };
         public int[] resMult3 = { 3, 5, 10 };  public int[] resWeight3 = { 50, 35, 15 };
         public int[] resMult4 = { 5, 10, 20 }; public int[] resWeight4 = { 50, 35, 15 };
+
+        // 삼합 번개 (지지 삼합은 전통, 번개 효과는 게임이 만든 규칙).
+        // 삼합 세 자리에 모두 동물이 있으면 trineInterval초마다 세 자리 안테나가 번개로 이어져 삼각형을 이루고,
+        // 번개 선에 닿은 길 위 몬스터가 모두 피해를 받는다.
+        public float trineInterval = 3f;   // 번개 간격(초)
+        public float trineDamage = 1f;     // 피해 = 세 자리 한 번 공격 피해 평균 × 이 값
+        public float trineReach = 1.18f;   // 안테나 거리 ÷ 길 반지름 (화면이 실제 배치로 다시 넣는다)
+        public float trineWidth = 0.15f;   // 번개에 맞는 너비(선에서 양옆, 길 반지름 비율)
     }
 
     // 길 위 몬스터 한 마리
@@ -104,12 +112,16 @@ namespace Rok
         public float[] seatCooldown = new float[12];
         public int tickCount;
         public int kills;
+        public float trineCooldown;   // 다음 삼합 번개까지 남은 시간(초)
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
         [NonSerialized] public readonly List<Shot> shots = new List<Shot>(); // 연출용: 이번 틱 공격
         // 연출용: 마지막 소환의 공명 기둥 수와 경험치 배수
         [NonSerialized] public int lastResonance, lastMultiplier = 1, summonSerial;
+        // 연출용: 이번 틱에 번개가 나간 삼합 번호, 번개에 맞은 몬스터 자리(lap)와 처치 여부
+        [NonSerialized] public readonly List<int> trineFired = new List<int>();
+        [NonSerialized] public readonly List<Shot> trineHits = new List<Shot>();
 
         // draw(n): 0~n-1 난수
         public RokRun(WaveData data, Func<int, int> draw)
@@ -329,6 +341,61 @@ namespace Rok
             }
         }
 
+        // 지지 삼합: 申子辰(수), 亥卯未(목), 寅午戌(화), 巳酉丑(금). 자리 번호(子=0 … 亥=11), 원 위에서 정삼각형.
+        public static readonly int[][] Trines = { new[] { 8, 0, 4 }, new[] { 11, 3, 7 }, new[] { 2, 6, 10 }, new[] { 5, 9, 1 } };
+
+        public bool TrineActive(int g)
+        {
+            var t = Trines[g];
+            return seats[t[0]] > 0 && seats[t[1]] > 0 && seats[t[2]] > 0;
+        }
+
+        // 삼합 번개: 하나라도 갖춰져 있으면 간격마다 갖춰진 삼합이 모두 번개를 쏜다. 하나도 없으면 간격을 다시 채운다.
+        void Trine()
+        {
+            bool any = false;
+            for (int g = 0; g < Trines.Length; g++) if (TrineActive(g)) { any = true; break; }
+            if (!any) { trineCooldown = data.trineInterval; return; }
+            trineCooldown -= data.tick;
+            if (trineCooldown > 0f) return;
+            trineCooldown += data.trineInterval;
+            for (int g = 0; g < Trines.Length; g++)
+            {
+                if (!TrineActive(g)) continue;
+                trineFired.Add(g);
+                var t = Trines[g];
+                float dmg = data.trineDamage * (Damage(t[0]) + Damage(t[1]) + Damage(t[2])) / 3f;
+                for (int i = monsters.Count - 1; i >= 0; i--)
+                {
+                    var m = monsters[i];
+                    if (!OnTriangle(m.lap, t)) continue;
+                    m.hp -= dmg;
+                    m.lastHit = tickCount;
+                    bool kill = m.hp <= 0f;
+                    trineHits.Add(new Shot { seat = g, lap = m.lap, kill = kill });
+                    if (kill) { monsters.RemoveAt(i); kills++; }
+                }
+            }
+        }
+
+        // 길 위 lap 지점이 삼합 삼각형(세 안테나를 잇는 선) 가까이 있는지. 길 반지름 = 1, 안테나 = trineReach.
+        bool OnTriangle(float lap, int[] t)
+        {
+            double a = lap * Math.PI * 2;
+            double px = Math.Sin(a), py = Math.Cos(a);
+            for (int k = 0; k < 3; k++)
+            {
+                double a0 = t[k] * Math.PI / 6, a1 = t[(k + 1) % 3] * Math.PI / 6;
+                double x0 = data.trineReach * Math.Sin(a0), y0 = data.trineReach * Math.Cos(a0);
+                double x1 = data.trineReach * Math.Sin(a1), y1 = data.trineReach * Math.Cos(a1);
+                double dx = x1 - x0, dy = y1 - y0;
+                double u = Math.Max(0, Math.Min(1, ((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy)));
+                double ex = x0 + dx * u - px, ey = y0 + dy * u - py;
+                if (ex * ex + ey * ey <= data.trineWidth * data.trineWidth) return true;
+            }
+            return false;
+        }
+
         // 정해진 해가 되면 닫힌 기둥 중 가장 왼쪽을 연다.
         void OpenPillarIfDue(Func<int, int> draw)
         {
@@ -376,6 +443,8 @@ namespace Rok
         {
             spawnedThisTick = 0;
             shots.Clear();
+            trineFired.Clear();
+            trineHits.Clear();
             if (lost || cleared) return;
             tickCount++;
 
@@ -398,6 +467,7 @@ namespace Rok
             }
 
             Attack();
+            Trine();
 
             if (monsters.Count > data.lossCount) { lost = true; return; }
 

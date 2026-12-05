@@ -44,6 +44,44 @@ namespace Rok
                 float y = -Mathf.Cos(i * Mathf.PI / 6f);
                 pedestalT[i] = MakeArenaPiece("받침대 " + Texts.BranchReadings[i] + "(" + Texts.AnimalNames[i] + ")", t, pv, -2930 + Mathf.RoundToInt((y + 1f) * 5f));
             }
+            if (layout.antennaShow)
+            {
+                // 안테나 그림: 똑바로 선 모양. 기준점 = 보석 가운데(번개가 이어지는 곳)
+                var at = Resources.Load<Texture2D>(layout.antennaImage);
+                var sp = Sprite.Create(at, new Rect(0, 0, at.width, at.height),
+                                       new Vector2(layout.antennaPivot[0] / at.width, 1f - layout.antennaPivot[1] / at.height), at.height); // 키 = 월드 1
+                var antRoot = new GameObject("안테나").transform;
+                antRoot.SetParent(arenaRoot, false);
+                for (int i = 0; i < 12; i++)
+                {
+                    var r = new GameObject("안테나 " + Texts.BranchReadings[i]).AddComponent<SpriteRenderer>();
+                    r.sprite = sp; r.sortingOrder = -2915; // 받침대 위, 동물·몬스터 아래
+                    r.transform.SetParent(antRoot, false);
+                    antennaT[i] = r.transform;
+                }
+            }
+        }
+
+        readonly Transform[] antennaT = new Transform[12];
+        readonly Vector2[] antennaPos = new Vector2[12]; // 보석 가운데(월드), 번개가 이어지는 곳
+
+        // 안테나: 자리 방향, 몬스터 길 바깥 테두리. 원판 가운데·크기·가운데 고리 배율을 따라간다.
+        // 규칙의 번개 판정(trineReach = 안테나 거리 ÷ 길 반지름)도 실제 배치로 맞춘다.
+        void PlaceAntennas(float s)
+        {
+            float ringPx = layout.antennaRingPx * s / pxToWorld * layout.innerScale + layout.antennaOut; // 전장 px
+            float pathPx = layout.arenaPathPx * s / pxToWorld * layout.innerScale;
+            data.trineReach = ringPx / pathPx;
+            Vector2 c = arenaOuterT.position;
+            for (int i = 0; i < 12; i++)
+            {
+                float a = (i * 30f + layout.antennaAngle) * Mathf.Deg2Rad;
+                antennaPos[i] = c + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * ringPx * pxToWorld; // 子(위)부터 시계 방향
+                if (antennaT[i] == null) continue;
+                antennaT[i].SetPositionAndRotation(antennaPos[i], Quaternion.identity); // 돌리지 않고 똑바로
+                float h = layout.antennaHeight * pxToWorld;
+                antennaT[i].localScale = new Vector3(h, h, 1f);
+            }
         }
 
         Transform MakeArenaPiece(string name, Texture2D tex, Vector2 pivot, int order)
@@ -68,6 +106,7 @@ namespace Rok
             for (int i = 0; i < 12; i++)
                 SetPiece(pedestalT[i], FieldToWorld(layout.seats[i * 2], layout.seats[i * 2 + 1]),
                          layout.pedestalSize * layout.seatSize[i] / pedestalD[i] * pxToWorld);
+            PlaceAntennas(s);
             RememberArena();
         }
 
