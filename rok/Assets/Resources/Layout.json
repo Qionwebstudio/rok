@@ -75,12 +75,15 @@
   "dustSeconds": 0.8,
   "maxSpeed": 5,
   "pentagon": "Art/ui/five_elements_pentagon",
-  "pentagonBox": [0.78, 0.012, 0.2],
+  "pentagonBox": [0.81, 0.012, 0.17],
   "pentagonCenter": [256, 265],
   "pentagonInner": [254.7, 53.9, 467.3, 208.4, 385.9, 459.0, 123.5, 459.0, 42.1, 208.5],
   "pentagonOuter": [255.6, 11.3, 508.5, 195.0, 411.0, 495.0, 98.9, 495.0, 1.7, 195.8],
   "pentagonFullShare": 0.45,
   "pentagonBackTint": [0.22, 0.2, 0.26, 1],
   "pentagonEase": 6,
+  "pentagonColors": [0.42, 0.8, 0.1,  0.93, 0.3, 0.24,  0.98, 0.76, 0.1,  0.74, 0.77, 0.83,  0.05, 0.7, 0.97],
+  "pentagonHanja": 0.14,
+  "pentagonNumber": 0.12,
   "background": [0.29, 0.55, 0.12]
 }

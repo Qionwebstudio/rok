@@ -84,6 +84,9 @@ namespace Rok
         public float pentagonFullShare; // 이 비율일 때 삼각형이 테두리에 꼭 맞는다. 넘으면 테두리 밖으로 삐져나온다.
         public float[] pentagonBackTint;// 줄어든 칸 뒤로 보이는 바탕 색 r,g,b,a
         public float pentagonEase;      // 크기 변화 속도(클수록 빠름)
+        public float[] pentagonColors;  // 오행 칸 단색 r,g,b × 5 (목·화·토·금·수). 그림 속 아이콘 대신 한자를 얹는다
+        public float pentagonHanja;     // 칸 한자 크기 (오각형 너비 비율)
+        public float pentagonNumber;    // 칸 비율 숫자 크기 (오각형 너비 비율)
         public float[] background;     // 줄 밖 바탕색
     }
 
@@ -159,13 +162,16 @@ namespace Rok
         readonly int[] shownPillars = { -1, -1, -1, -1 };
         string[] branchLabels, openYearText;
         string cellCostText, pillarCostText, rowCostText, allCostText;
-        GUIStyle cardStyle, smallStyle;
+        GUIStyle cardStyle, smallStyle, penStyle;
 
         // 오행 오각형
         SpriteRenderer penBack, penFrame;
         readonly SpriteRenderer[] penWedges = new SpriteRenderer[5];
         readonly float[] penShown = new float[5];
         float penWorldW;
+        readonly Vector2[] penLabel = new Vector2[5]; // 칸 가운데(무게중심) — 그림 가운데 점에서, 그림 너비 비율(아래 +)
+        Vector2 penScreenC; float penScreenW;         // 오각형 가운데 점(화면 px, 위에서 아래)과 너비
+        string[] percentText;                         // "0%"~"100%" 미리 만들어 둔다
 
         Sprite[] enemySprites;
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
@@ -324,15 +330,27 @@ namespace Rok
                 backV[i + 1] = inner[i];
                 backT[i * 3] = 0; backT[i * 3 + 1] = (ushort)(i + 1); backT[i * 3 + 2] = (ushort)((i + 1) % 5 + 1);
             }
+            // 오행 칸: 그림 속 아이콘을 쓰지 않고 단색 삼각형으로 칠한다(위에 한자·비율을 얹는다)
+            var white = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+            var wp = new Color32[16];
+            for (int i = 0; i < 16; i++) wp[i] = new Color32(255, 255, 255, 255);
+            white.SetPixels32(wp); white.Apply();
             var bt = layout.pentagonBackTint;
-            penBack = MakePoly("PentagonBack", tex, c, backV, backT, 3000);
+            penBack = MakePoly("PentagonBack", white, c, backV, backT, 3000, tex.width, tex.height); // 바탕도 단색(아이콘이 비치지 않게)
             penBack.color = new Color(bt[0], bt[1], bt[2], bt[3]);
 
+            // 오행 칸 색 (위에 한자·비율을 얹는다)
+            var pc = layout.pentagonColors;
             for (int e = 0; e < 5; e++)
             {
-                penWedges[e] = MakePoly("Pentagon" + e, tex, c, new[] { c, inner[e], inner[(e + 1) % 5] }, new ushort[] { 0, 1, 2 }, 3001);
+                var a = inner[e]; var b = inner[(e + 1) % 5];
+                penWedges[e] = MakePoly("Pentagon" + e, white, c, new[] { c, a, b }, new ushort[] { 0, 1, 2 }, 3001, tex.width, tex.height);
+                penWedges[e].color = new Color(pc[e * 3], pc[e * 3 + 1], pc[e * 3 + 2]);
                 penShown[e] = PentagonScale(e);
+                penLabel[e] = ((c + a + b) / 3f - c) / tex.width;
             }
+            percentText = new string[101];
+            for (int i = 0; i <= 100; i++) percentText[i] = i + "%";
 
             // 테두리: 바깥·안쪽 꼭짓점 사이 사다리꼴 5개
             var frameV = new Vector2[10];
@@ -349,12 +367,15 @@ namespace Rok
         }
 
         // 그림의 일부(다각형)만 그리는 스프라이트. 좌표는 그림 픽셀(왼쪽 위 0,0), 기준점 = pivotPx, 월드 너비 1.
-        static SpriteRenderer MakePoly(string name, Texture2D tex, Vector2 pivotPx, Vector2[] px, ushort[] tris, int order)
+        // logicalW/H를 주면 좌표를 그 크기 기준으로 보고 tex(작은 단색 그림)에 맞춰 줄인다.
+        static SpriteRenderer MakePoly(string name, Texture2D tex, Vector2 pivotPx, Vector2[] px, ushort[] tris, int order, float logicalW = 0f, float logicalH = 0f)
         {
             float w = tex.width, h = tex.height;
-            var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(pivotPx.x / w, 1f - pivotPx.y / h), w, 0, SpriteMeshType.FullRect);
+            float lw = logicalW > 0f ? logicalW : w, lh = logicalH > 0f ? logicalH : h;
+            float kx = w / lw, ky = h / lh;
+            var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(pivotPx.x / lw, 1f - pivotPx.y / lh), w, 0, SpriteMeshType.FullRect);
             var v = new Vector2[px.Length];
-            for (int i = 0; i < px.Length; i++) v[i] = new Vector2(Mathf.Clamp(px[i].x, 0f, w), Mathf.Clamp(h - px[i].y, 0f, h));
+            for (int i = 0; i < px.Length; i++) v[i] = new Vector2(Mathf.Clamp(px[i].x * kx, 0f, w), Mathf.Clamp((lh - px[i].y) * ky, 0f, h));
             sp.OverrideGeometry(v, tris);
             var r = new GameObject(name).AddComponent<SpriteRenderer>();
             r.sprite = sp;
@@ -470,6 +491,7 @@ namespace Rok
             float sy = hudRect.yMax + pb[1] * colW + layout.pentagonCenter[1] / tex.height * boxW;
             var at = new Vector2((sx - Screen.width / 2f) / ppw, (Screen.height / 2f - sy) / ppw);
             penWorldW = boxW / ppw;
+            penScreenC = new Vector2(sx, sy); penScreenW = boxW;
             penBack.transform.position = penFrame.transform.position = at;
             penBack.transform.localScale = penFrame.transform.localScale = Vector3.one * penWorldW;
             for (int e = 0; e < 5; e++)
@@ -797,6 +819,7 @@ namespace Rok
             hudStyle.normal.textColor = old;
 
             DrawLevels(s);
+            DrawPentagonLabels();
             DrawPopup(s);
             DrawBoard(s);
 
@@ -1050,6 +1073,34 @@ namespace Rok
             if (GUI.Button(r, GUIContent.none, GUIStyle.none) && can) run.RerollCell(c, row, rng.Next);
         }
 
+        // 오행 오각형 칸마다 한자와 비율(%). 칸 크기가 줄어도 글자는 원래 칸 가운데에 두고, 굵은 검은 테두리로 잘 보이게 한다.
+        void DrawPentagonLabels()
+        {
+            float w = penScreenW;
+            int hs = Mathf.RoundToInt(w * layout.pentagonHanja), ns = Mathf.RoundToInt(w * layout.pentagonNumber);
+            float o = Mathf.Max(1f, w * .008f);
+            for (int e = 0; e < 5; e++)
+            {
+                var p = penScreenC + penLabel[e] * w;
+                int pct = Mathf.Clamp(Mathf.FloorToInt(run.ElementShare(e) * 100f + .5f), 0, 100);
+                penStyle.fontSize = hs;
+                Outlined(new Rect(p.x - w * .15f, p.y - hs * 1.05f, w * .3f, hs * 1.2f), Texts.ElementHanja[e], o);
+                penStyle.fontSize = ns;
+                Outlined(new Rect(p.x - w * .15f, p.y - ns * .05f, w * .3f, ns * 1.2f), percentText[pct], o);
+            }
+        }
+
+        // 검은 테두리(8방향) + 흰 글자
+        void Outlined(Rect r, string text, float o)
+        {
+            penStyle.normal.textColor = new Color(0f, 0f, 0f, .9f);
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    if (dx != 0 || dy != 0) GUI.Label(new Rect(r.x + dx * o, r.y + dy * o, r.width, r.height), text, penStyle);
+            penStyle.normal.textColor = Color.white;
+            GUI.Label(r, text, penStyle);
+        }
+
         // 자리마다 받침대 앞에 레벨
         void DrawLevels(float s)
         {
@@ -1103,6 +1154,7 @@ namespace Rok
             buttonStyle = new GUIStyle(GUI.skin.button) { fontStyle = FontStyle.Bold };
             cardStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter };
             smallStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Overflow };
+            penStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Overflow };
             levelStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter };
             popupStyle = new GUIStyle(hudStyle) { alignment = TextAnchor.MiddleCenter };
         }
