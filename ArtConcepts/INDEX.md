@@ -11,3 +11,4 @@
 - `2026-12-04_오행오각형/` · Codex 시안 · `시안-오행오각형-균등.png` · 최종본 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`
 - `2026-12-04_오행오각형/시안-오행오각형-중심꼭짓점.png` · Codex 수정 시안 · 중심점에서 다섯 꼭짓점에 선 연결 · 최종본 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`
 - `2026-12-04_오행오각형/미리보기-오행오각형-비율면적-20·쏠림·태과.png` · Claude 확인용 · 게임과 같은 꼭짓점 좌표로 그린 비율별 모습(모두 20% / 목 35% / 목 45% = 테두리에 꼭 맞음). 바탕 어둡게 + 오행 삼각형(가운데 점 기준 넓이 ∝ 비율) + 테두리 · 최종본 그대로 `rok/Assets/Resources/Art/ui/five_elements_pentagon.png`(좌표는 `Layout.json` pentagon*)
+- `2026-12-05_유니티화면확인/` · 사용자 제공 · Unity 에디터 스크린샷(플레이 전 Game 창, 1080:1920) · 최종본 없음
