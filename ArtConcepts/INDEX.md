@@ -20,3 +20,4 @@
 - `2026-12-05_전장합성/` (추가) · Claude · 받침대 통일: `조각-받침대-좌우대칭-나무·불·흙·쇠·물.png`(작은 원 가운데 세로선 기준 왼쪽 절반을 뒤집어 붙임), `합성-원형전장-1080x1920-받침대좌우대칭·같은크기.png`(금테 꼭대기~작은 원 가운데 길이를 모두 128px로 같게, 30° 같은 간격, 돌리지 않음), `합성도구-Compose-받침대대칭.cs`, 확인용 `미리보기-합성전장-받침대대칭-동물·길·레벨·구슬.png` · 최종본 `rok/Assets/Resources/Art/field/battlefield.png`
 - `2026-12-05_전장합성/` (추가) · Claude · 전장 20px 위로(양옆 빈칸 없애기), 조절 도구 `tools/art/arena/`(arena.json + make_arena.bat)로 다시 만듦, 확인용 `미리보기-합성전장-20px위로-동물·길·레벨·구슬.png`
 - `2026-12-05_전장합성/` (추가) · Claude · 게임이 전장을 조각으로 그리게 바꿈: 최종본 `Resources/Art/field/meadow.png`(초원 1080×1920)·`arena.png`(원판)·`arena_outer.png`(가운데 비운 원판)·`pedestal_wood·fire·earth·metal·water.png`(좌우 대칭, 긴 변 512), 확인용 `미리보기-게임조각으로-같은계산-레벨점.png`(빨간 점 = 레벨 글자 자리)
+- `2026-12-05_전장합성/` (추가) · 사용자 제공 `원본-흙받침대-새그림-사용자제공.png`(흙 받침대 교체) · Claude `조각-받침대-흙-새그림-좌우대칭.png` · 최종본 `Resources/Art/field/pedestal_earth.png`

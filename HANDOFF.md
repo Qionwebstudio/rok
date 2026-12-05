@@ -3,6 +3,7 @@
 - 날짜: 2026-12-05
 - 작업한 도구: Claude
 - 한 일: **Unity에서 전장 직접 조절**(사용자 요청). 전장을 한 장 그림 대신 조각으로 그림: 초원 `meadow`(9-slice) + 가운데 고리(`arena` 줄여서) + 원판(`arena_outer`) + 받침대 12개(`pedestal_*`, 좌우 대칭). 코드 `RokGame.Arena.cs`(RokGame을 partial로), 저장 메뉴 `Assets/Editor/ArenaSave.cs`. Play 중 Hierarchy "전장" 아래 물체를 Scene 창에서 옮기기/크기 바꾸기 → 길·자리·동물·레벨 글자·명식판 위치가 바로 따라옴 → 메뉴 **Rok > 전장 배치 저장 (Play 중)** → `Layout.json` arenaCenter·arenaRadius·innerScale·seats·seatSize. 회전은 매 프레임 0으로 되돌림. 길·전장 아래끝·레벨 위치는 원판 값에서 계산(Layout의 pathCx…·arenaBottom·levelOffset 없앰). 컴파일 오류 0(에디터·빌드).
+- 이어서: 흙 받침대를 사용자 새 그림으로 교체(`pedestal_earth`, 좌우 대칭·같은 크기 기준, Layout pedestalPivot·pedestalD 흙 값). Unity가 만든 field 그림 `.meta` 커밋.
 - 바로 앞 작업: 전장 합성·받침대 통일, arena.json 도구(이제 게임은 battlefield.png를 안 씀).
 - 다음 할 일 (사용자): Play에서 조절·저장 해 보기. 새 그림·스크립트 `.meta`가 생기면 다음 작업 때 커밋. 안 쓰는 `battlefield.png`·`tools/art/arena/`와 `원형전장시안/`의 지워진 3장은 지울지 알려 주기.
 - 다음 할 일 (Claude): 몬스터 밀도 5-1·해 길이 넘침(길 반지름 바뀜, 사거리·속도 다시 봄), 쏠림/태과 몬스터, 조합(사신·삼합), 합성.
