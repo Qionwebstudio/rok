@@ -23,6 +23,10 @@ namespace Rok
         public float arenaBottom;      // 원형 전장 맨 아래(px). 명식판은 이보다 아래에 놓는다.
         public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 가운데 선 타원(px)
         public float[] seats;          // 12자리 받침대 윗면 가운데(px) x,y × 12 (子부터 亥까지)
+        public string[] animals;       // 12지 동물 그림 (子부터 亥까지). 모두 왼쪽을 보는 그림
+        public float animalHeight;     // 동물 키(px, 전장 그림 기준)
+        public float animalFoot;       // 발끝을 받침대 윗면 가운데보다 아래로 내리는 거리(px)
+        public float animalPop;        // 소환될 때 통통 튀는 시간(초)
         public float circleWidth;      // 소환문 너비(px) — 주황 길 폭 안에 들어가는 크기
         public float monsterHeight;    // 몬스터 키(px)
         public float monsterFoot;      // 발끝을 길 중심보다 아래로 내리는 정도 (몬스터 키 비율)
@@ -111,6 +115,11 @@ namespace Rok
         // 구슬 염주 (자리마다 beadMax개 미리 만들어 둔다)
         SpriteRenderer[] beads;
 
+        // 자리마다 동물 1마리 (소환된 수가 1 이상이면 보인다). 가운데 길을 보도록 왼쪽 자리는 좌우를 뒤집는다.
+        readonly SpriteRenderer[] animals = new SpriteRenderer[12];
+        readonly int[] shownSeats = new int[12];
+        readonly float[] popT = new float[12];
+
         // 화면 배치 (픽셀, 위에서 아래)
         float colX, colW;
         Rect hudRect, boardRect, speedRect;
@@ -186,6 +195,17 @@ namespace Rok
                 beads[i].sprite = beadSprite;
                 beads[i].transform.localScale = Vector3.one * beadScale;
                 beads[i].enabled = false;
+            }
+
+            float animalH = layout.animalHeight * pxToWorld;
+            for (int i = 0; i < 12; i++)
+            {
+                var t = Resources.Load<Texture2D>(layout.animals[i]);
+                var r = new GameObject("Animal").AddComponent<SpriteRenderer>();
+                r.sprite = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, 0f), t.height / animalH);
+                r.flipX = layout.seats[i * 2] < layout.pathCx - 20f; // 왼쪽 자리 → 오른쪽(가운데)을 보게
+                r.enabled = false;
+                animals[i] = r;
             }
 
             enemySprites = new Sprite[layout.enemies.Length];
@@ -407,6 +427,7 @@ namespace Rok
             UpdateGate(Time.deltaTime);
             DrawGate();
             DrawDust(Time.deltaTime);
+            DrawAnimals(Time.deltaTime);
             DrawBeads();
             DrawMonsters();
             DrawPentagon(Time.deltaTime);
@@ -527,6 +548,26 @@ namespace Rok
                 t.position = (Vector2)t.position + dustVel[i] * dt;
                 t.localScale = new Vector3(size, size * .8f, 1f);
                 dust[i].color = c;
+            }
+        }
+
+        // 동물: 그 자리에 소환된 수가 1 이상이면 받침대 위에 선다. 새로 소환되면 통통 튄다.
+        void DrawAnimals(float dt)
+        {
+            for (int s = 0; s < 12; s++)
+            {
+                var r = animals[s];
+                int n = run.seats[s];
+                if (n > shownSeats[s]) popT[s] = layout.animalPop;
+                shownSeats[s] = n;
+                if (n <= 0) { if (r.enabled) r.enabled = false; continue; }
+                r.enabled = true;
+                float k = 0f;
+                if (popT[s] > 0f) { popT[s] -= dt; k = Mathf.Sin(Mathf.Clamp01(popT[s] / layout.animalPop) * Mathf.PI); }
+                Vector2 foot = FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1] + layout.animalFoot);
+                r.transform.position = foot;
+                r.transform.localScale = new Vector3(1f - .15f * k, 1f + .3f * k, 1f); // 위로 늘었다 돌아옴
+                r.sortingOrder = -(int)(foot.y * 100f);
             }
         }
 
