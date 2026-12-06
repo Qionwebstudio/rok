@@ -14,19 +14,27 @@ namespace Rok
         readonly SpriteRenderer[] trineBurstR = new SpriteRenderer[TrineBurstPool];
         readonly float[] trineBurstT = new float[TrineBurstPool];
         int trineBurstNext;
-        Sprite[] boltSprites;
+        readonly SpriteRenderer[] trineCoreR = new SpriteRenderer[12]; // 번개 흰 심지(빛 위에 겹침)
+        Sprite[] boltSprites, boltCoreSprites;
         float boltAspect; // 번개 그림 높이 ÷ 너비
 
         void SetupTrine()
         {
+            // 번개 = 흰 빛(두 자리 오행 색을 합쳐 물들임) + 흰 심지
             boltSprites = new Sprite[layout.trineBolts.Length];
+            boltCoreSprites = new Sprite[layout.trineBolts.Length];
             for (int i = 0; i < boltSprites.Length; i++)
             {
                 var t = Resources.Load<Texture2D>(layout.trineBolts[i]);
-                boltSprites[i] = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, .5f), t.width); // 너비 = 월드 1
+                boltSprites[i] = FxSprite(layout.trineBolts[i]);
+                boltCoreSprites[i] = FxSprite(layout.trineBoltCores[i]);
                 boltAspect = (float)t.height / t.width;
             }
-            for (int i = 0; i < trineBeam.Length; i++) trineBeam[i] = MakeFx("TrineBolt", boltSprites[0], 2990);
+            for (int i = 0; i < trineBeam.Length; i++)
+            {
+                trineBeam[i] = MakeFx("TrineBolt", boltSprites[0], 2990);
+                trineCoreR[i] = MakeFx("TrineBoltCore", boltCoreSprites[0], 2991);
+            }
             var spark = FxSprite(layout.trineSpark);
             for (int i = 0; i < 12; i++) { trineSparkR[i] = MakeFx("TrineSpark", spark, 2992); trineSparkT[i] = -1f; }
             var burst = FxSprite(layout.trineBurst);
@@ -82,16 +90,27 @@ namespace Rok
                 for (int k = 0; k < 3; k++)
                 {
                     var r = trineBeam[g * 3 + k];
-                    r.enabled = on;
+                    var core = trineCoreR[g * 3 + k];
+                    r.enabled = core.enabled = on;
                     if (!on) continue;
-                    Vector2 a = antennaPos[seats[k]], b = antennaPos[seats[(k + 1) % 3]];
+                    int s0 = seats[k], s1 = seats[(k + 1) % 3];
+                    Vector2 a = antennaPos[s0], b = antennaPos[s1];
                     Vector2 d = b - a;
                     // 깜빡임: 그림 2장을 번갈아, 그다음엔 위아래를 뒤집어 매번 다른 모양처럼
-                    r.sprite = boltSprites[(frame + k) % boltSprites.Length];
+                    int f = (frame + k) % boltSprites.Length;
+                    r.sprite = boltSprites[f];
+                    core.sprite = boltCoreSprites[f];
                     float flip = ((frame + k) / boltSprites.Length) % 2 == 0 ? 1f : -1f;
                     r.transform.SetPositionAndRotation((a + b) * .5f, Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg));
                     r.transform.localScale = new Vector3(d.magnitude / layout.trineBoltSpan, flip * thick / boltAspect, 1f);
-                    r.color = new Color(1f, 1f, 1f, alpha);
+                    core.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation);
+                    core.transform.localScale = r.transform.localScale;
+                    // 빛 색 = 이어지는 두 자리(받침대) 오행 색을 합친 색, 조금 밝게
+                    var mix = (elementColor[layout.seatElement[s0]] + elementColor[layout.seatElement[s1]]) * .5f;
+                    mix = Color.Lerp(mix, Color.white, layout.trineTintWhite);
+                    mix.a = alpha;
+                    r.color = mix;
+                    core.color = new Color(1f, 1f, 1f, alpha);
                 }
             }
             // 안테나 보석 위 불꽃: 번개와 같이 커졌다 사라짐

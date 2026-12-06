@@ -41,7 +41,9 @@ namespace Rok
         public float antennaRingPx;    // 원판 그림 속 주황 고리 바깥 반지름(px)
         public float antennaOut;       // 보석을 테두리에서 바깥으로 더 내는 거리(전장 px, - 면 안쪽)
         // 삼합 번개 연출
-        public string[] trineBolts;    // 번개 그림(번갈아 깜빡임). 양 끝 별이 안테나 보석에 닿는다
+        public string[] trineBolts;    // 번개 흰 빛 그림(번갈아 깜빡임, 두 자리 오행 색을 합쳐 물들임). 양 끝 별이 안테나 보석에 닿는다
+        public string[] trineBoltCores; // 번개 흰 심지 그림(trineBolts와 짝, 물들이지 않음)
+        public float trineTintWhite;   // 번개 빛 색을 흰색 쪽으로 밝히는 비율(0 = 오행 색 그대로)
         public float trineBoltSpan;    // 번개 그림 너비 중 양 끝 별 사이 비율
         public float trineBoltThick;   // 번개 굵기(전장 px)
         public float trineSeconds, trineFlicker; // 번개가 보이는 시간, 깜빡이는 간격(초)
