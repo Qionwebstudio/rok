@@ -19,11 +19,12 @@ namespace Rok
         public float lapSeconds = 20f;     // 몬스터가 원형 길을 한 바퀴 도는 시간(초)
         public int kinds = 4;              // 몬스터 종류 수 (해마다 돌아가며 나옴)
         public int startPillars = 2;       // 처음 열린 명식 기둥 수 (최대 4, 왼쪽부터 차례로 열림)
-        public int summonsPerYear = 1;     // 한 해에 소환할 수 있는 횟수
-        // 엽전 (임시 숫자: simulations.md 3번 A안 m≈0.2, 한 판 리롤 약 40번)
-        public int startCoins = 5;         // 시작 엽전
+        // 엽전 (임시 숫자: simulations.md 8번). 소환 횟수 제한 없이 엽전이 모이면 언제든 소환한다.
+        public int summonCost = 30;        // 소환 1번 비용
+        public int startCoins = 30;        // 시작 엽전 (첫 소환 1번)
         public int incomeBase = 1;         // 해마다 들어오는 엽전
         public int incomeStepYears = 10;   // 이 햇수마다 수입 +1
+        public int killCoins = 1;          // 몬스터 1마리 잡을 때마다 엽전
         // 리롤 4종 (넓을수록 비싸다). 칸·줄은 60갑자 음양 짝을 지키며 지금과 다른 글자로 바꾼다.
         public int cellRerollCost = 4;     // 칸 하나(천간 또는 지지)
         public int rerollCost = 5;         // 기둥 하나(천간·지지 함께, 60갑자 그대로)
@@ -102,7 +103,6 @@ namespace Rok
         public int[] pillars = { -1, -1, -1, -1 };
         // 12자리(子=0 … 亥=11)에 소환된 동물 수. 한 마리 = 구슬 하나.
         public int[] seats = new int[12];
-        public int summonsLeft;   // 올해 남은 소환 횟수
         public int coins;         // 엽전
         // 소환한 오행 수 (0 목, 1 화, 2 토, 3 금, 4 수). 소환한 기둥마다 천간 1 + 지지 1을 센다.
         public int[] elements = new int[5];
@@ -129,7 +129,6 @@ namespace Rok
             this.data = data;
             int open = Math.Min(data.startPillars, pillars.Length);
             for (int i = 0; i < open; i++) pillars[i] = draw(60);
-            summonsLeft = data.summonsPerYear;
             coins = data.startCoins;
         }
 
@@ -220,15 +219,16 @@ namespace Rok
         // 양(甲丙戊庚壬 / 子寅辰午申戌)이면 true
         public static bool IsYang(int sexagenary) => sexagenary % 2 == 0;
 
-        public bool CanSummon => Playing && summonsLeft > 0;
+        public bool CanSummon => Playing && coins >= data.summonCost;
 
-        // 소환: 열린 기둥마다 지지 동물 1마리를 그 자리에 놓고, 다음 소환에 쓸 명식을 새로 뽑는다.
+        // 소환: 엽전을 내고 열린 기둥마다 지지 동물 1마리를 그 자리에 놓은 뒤, 명식을 자동으로 새로 뽑는다(무료 전체 리롤).
         // (지지 = 어느 자리에 들어가는지. 확률은 60갑자 그대로)
         // 오행은 실제 사주처럼 천간·지지 글자를 모두 센다. 공명(천간·지지 같은 오행)이면 그 오행에 2가 쌓인다.
         // 공명 기둥이 2개 이상이면 확률에 따라 경험치 배수가 붙는다(게임이 만든 규칙).
         public bool Summon(Func<int, int> draw)
         {
             if (!CanSummon) return false;
+            coins -= data.summonCost;
             int res = 0;
             for (int i = 0; i < pillars.Length; i++)
                 if (pillars[i] >= 0 && IsResonant(pillars[i])) res++;
@@ -248,7 +248,6 @@ namespace Rok
             lastResonance = res;
             lastMultiplier = mult;
             summonSerial++;
-            summonsLeft--;
             return true;
         }
 
@@ -337,8 +336,15 @@ namespace Rok
                 target.lastHit = tickCount;
                 bool kill = target.hp <= 0f;
                 shots.Add(new Shot { seat = s, lap = target.lap, kill = kill });
-                if (kill) { monsters.Remove(target); kills++; }
+                if (kill) { monsters.Remove(target); Killed(); }
             }
+        }
+
+        // 몬스터를 잡으면 엽전
+        void Killed()
+        {
+            kills++;
+            coins += data.killCoins;
         }
 
         // 지지 삼합: 申子辰(수), 亥卯未(목), 寅午戌(화), 巳酉丑(금). 자리 번호(子=0 … 亥=11), 원 위에서 정삼각형.
@@ -373,7 +379,7 @@ namespace Rok
                     m.lastHit = tickCount;
                     bool kill = m.hp <= 0f;
                     trineHits.Add(new Shot { seat = g, lap = m.lap, kill = kill });
-                    if (kill) { monsters.RemoveAt(i); kills++; }
+                    if (kill) { monsters.RemoveAt(i); Killed(); }
                 }
             }
         }
@@ -476,7 +482,6 @@ namespace Rok
                 if (year >= data.years) { cleared = true; return; }
                 year++;
                 waveTime = 0f;
-                summonsLeft = data.summonsPerYear;
                 coins += Income(year);
                 OpenPillarIfDue(draw);
                 spawned = 0;

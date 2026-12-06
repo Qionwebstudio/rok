@@ -29,29 +29,31 @@ static class Program
             int guard = 0;
             while (!run.lost && !run.cleared && guard++ < 2000000)
             {
-                if (run.CanSummon)
+                // 엽전이 모이면 바로 소환. 리롤은 소환 비용을 남기고 남는 엽전으로만 한다.
+                while (run.CanSummon)
                 {
+                    int keep = data.summonCost;
                     if (strategy == 1)
                     {
                         // 공명이 아닌 기둥은 엽전이 있으면 기둥 리롤
                         for (int i = 0; i < 4; i++)
-                            while (run.IsOpen(i) && !RokRun.IsResonant(run.pillars[i]) && run.CanReroll(i)) run.Reroll(i, draw);
+                            while (run.IsOpen(i) && !RokRun.IsResonant(run.pillars[i]) && run.coins >= data.rerollCost + keep) run.Reroll(i, draw);
                     }
                     else if (strategy == 2)
                     {
                         // 공명이 아닌 기둥은 천간 칸만 리롤 (지지 = 자리는 그대로)
                         for (int i = 0; i < 4; i++)
-                            while (run.IsOpen(i) && !RokRun.IsResonant(run.pillars[i]) && run.CanRerollCell(i)) run.RerollCell(i, 0, draw);
+                            while (run.IsOpen(i) && !RokRun.IsResonant(run.pillars[i]) && run.coins >= data.cellRerollCost + keep) run.RerollCell(i, 0, draw);
                     }
                     else if (strategy == 3)
                     {
                         // 공명 기둥이 절반 미만이면 천간 줄 리롤
-                        while (run.CanRerollRow && Resonant(run) * 2 < Open(run)) run.RerollRow(0, draw);
+                        while (run.coins >= data.rowRerollCost + keep && Resonant(run) * 2 < Open(run)) run.RerollRow(0, draw);
                     }
                     else if (strategy == 4)
                     {
                         // 공명 기둥이 2개 미만이면 전체 리롤
-                        while (run.CanRerollAll && Resonant(run) < 2) run.RerollAll(draw);
+                        while (run.coins >= data.allRerollCost + keep && Resonant(run) < 2) run.RerollAll(draw);
                     }
                     run.Summon(draw);
                     summons++; multSum += run.lastMultiplier; if (run.lastMultiplier > 1) jackpots++;
@@ -65,7 +67,7 @@ static class Program
         }
         Console.WriteLine($"전략 {strategy} · {games}판 · 클리어 {100.0 * clear / games:F1}% · 평균 도달 {1.0 * yearSum / games:F1}년");
         Console.WriteLine($"끝났을 때 자리 평균 레벨 {lvSum / games / 12:F1} · 단계 수(판당) 새끼 {1.0*stageCount[0]/games:F1} 성체 {1.0*stageCount[1]/games:F1} 왕 {1.0*stageCount[2]/games:F1} 영수 {1.0*stageCount[3]/games:F1}");
-        Console.WriteLine($"소환 평균 배수 {1.0 * multSum / summons:F2} · 배수 붙은 소환 {100.0 * jackpots / summons:F1}%");
+        Console.WriteLine($"판당 소환 {1.0 * summons / games:F1}번 · 소환 평균 배수 {1.0 * multSum / summons:F2} · 배수 붙은 소환 {100.0 * jackpots / summons:F1}%");
         string h = ""; for (int i = 1; i <= 60; i += 5) { int c = 0; for (int k = i; k < i + 5 && k <= 60; k++) c += yearHist[k]; h += $"{i}~{i+4}:{c} "; }
         Console.WriteLine("끝난 해 분포 " + h);
     }

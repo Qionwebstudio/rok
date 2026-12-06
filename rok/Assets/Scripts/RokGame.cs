@@ -193,7 +193,7 @@ namespace Rok
         readonly float[] flashT = new float[8];
         readonly int[] shownPillars = { -1, -1, -1, -1 };
         string[] branchLabels, openYearText;
-        string cellCostText, pillarCostText, rowCostText, allCostText;
+        string cellCostText, pillarCostText, rowCostText, allCostText, summonCostText;
         GUIStyle cardStyle, smallStyle, penStyle;
 
         // 오행 오각형
@@ -345,6 +345,7 @@ namespace Rok
             pillarCostText = data.rerollCost.ToString();
             rowCostText = data.rowRerollCost.ToString();
             allCostText = data.allRerollCost.ToString();
+            summonCostText = data.summonCost.ToString();
             SetupPentagon();
             SetupTrine();
             Place();
@@ -1081,11 +1082,16 @@ namespace Rok
             if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, stemY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, iconRowTex)) run.RerollRow(0, rng.Next);
             if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, branchY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, iconRowTex)) run.RerollRow(1, rng.Next);
 
-            // 소환 버튼: 올해 소환을 다 썼으면 흐리게
+            // 소환 버튼: 엽전이 모자라면 흐리게. 오른쪽 아래에 비용. 누르면 소환 뒤 명식이 자동으로 새로 뽑힌다.
             bool can = run.CanSummon;
             if (!can) GUI.color = Dim;
             GUI.DrawTexture(summonRect, summonTex, ScaleMode.ScaleToFit);
             GUI.color = Color.white;
+            smallStyle.fontSize = Mathf.RoundToInt(40 * s);
+            smallStyle.alignment = TextAnchor.MiddleCenter;
+            float sc = 48 * s;
+            Shadowed(new Rect(summonRect.xMax - sc * .9f, summonRect.yMax - sc * .9f, sc, sc), summonCostText, smallStyle, can ? Gold : Dim, 2f * s);
+            smallStyle.fontSize = Mathf.RoundToInt(34 * s);
             if (GUI.Button(summonRect, GUIContent.none, GUIStyle.none) && can) run.Summon(rng.Next);
         }
 
