@@ -19,8 +19,8 @@
   "rerollCost": 3,
   "rerollCostStep": 2,
   "pillarOpenYears": [
-    11,
-    31
+    20,
+    40
   ],
   "monsterHp": 30,
   "monsterHpGrowth": 1.11,

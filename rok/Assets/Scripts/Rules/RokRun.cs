@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 // 규칙 클래스: UnityEngine을 참조하지 않는다. 게임 상태와 규칙은 모두 여기에 둔다.
@@ -30,7 +30,7 @@ namespace Rok
         public int freeRerolls = 2;
         public int rerollCost = 3;         // 첫 유료 리롤
         public int rerollCostStep = 2;     // 유료 리롤 한 번 더 할 때마다 늘어나는 비용
-        public int[] pillarOpenYears = { 11, 31 }; // 이 해가 시작될 때 다음 기둥이 열린다 (왼쪽부터 차례로)
+        public int[] pillarOpenYears = { 20, 40 }; // 이 해가 시작될 때 다음 기둥이 열린다 (왼쪽부터 차례로)
 
         // 몬스터 체력 (임시: simulations.md 5번)
         public float monsterHp = 30f;      // 1년차 체력
@@ -172,13 +172,26 @@ namespace Rok
             rerolls++;
         }
 
-        // 기둥 리롤: 기둥 하나를 다시 뽑는다 (60갑자 그대로).
+        // 기둥 리롤: 기둥 하나를 다시 뽑는다. 천간은 다른 오행, 지지는 다른 동물(같은 토라도 다른 토 동물)만 나온다.
         public bool Reroll(int i, Func<int, int> draw)
         {
             if (!CanReroll(i)) return false;
             PayReroll();
-            pillars[i] = draw(60);
+            pillars[i] = Redraw(pillars[i], draw);
             return true;
+        }
+
+        // 지금 기둥과 천간 오행도, 지지 동물도 다른 60갑자 중에서 고르게 뽑는다 (2026-12-07 사용자 요청).
+        // 같은 음양 천간 5개는 오행이 모두 달라 "다른 천간 = 다른 오행"이다. 후보는 60개 중 40개.
+        public static int Redraw(int old, Func<int, int> draw)
+        {
+            if (old < 0) return draw(60);
+            int count = 0;
+            for (int n = 0; n < 60; n++) if (StemElement(n) != StemElement(old) && n % 12 != old % 12) count++;
+            int k = draw(count);
+            for (int n = 0; n < 60; n++)
+                if (StemElement(n) != StemElement(old) && n % 12 != old % 12 && k-- == 0) return n;
+            return draw(60);
         }
 
         // 칸 리롤: row 0 = 천간, 1 = 지지. 다른 칸은 그대로 두고, 음양이 같은 다른 글자로 바꾼다.
@@ -199,16 +212,17 @@ namespace Rok
             return true;
         }
 
-        // 전체 리롤: 열린 기둥을 모두 다시 뽑는다 (60갑자 그대로).
+        // 전체 리롤: 열린 기둥을 모두 다시 뽑는다 (기둥마다 기둥 리롤과 같이 다른 오행·다른 동물).
         public bool RerollAll(Func<int, int> draw)
         {
             if (!CanRerollAll) return false;
             PayReroll();
-            for (int i = 0; i < pillars.Length; i++) if (IsOpen(i)) pillars[i] = draw(60);
+            for (int i = 0; i < pillars.Length; i++) if (IsOpen(i)) pillars[i] = Redraw(pillars[i], draw);
             return true;
         }
 
         // 천간은 5개, 지지는 6개 중 음양이 같은 글자만 짝이 된다. 지금 글자를 뺀 나머지에서 고른다.
+        // (같은 음양 천간 5개는 오행이 모두 달라 천간 칸 리롤은 늘 다른 오행, 지지 칸 리롤은 늘 다른 동물)
         void ChangeCell(int i, int row, Func<int, int> draw)
         {
             int v = pillars[i], stem = v % 10, branch = v % 12, parity = v % 2;
@@ -301,7 +315,7 @@ namespace Rok
                 }
                 elements[StemElement(v)]++;
                 elements[BranchElement(v)]++;
-                pillars[i] = draw(60);
+                pillars[i] = Redraw(v, draw); // 자동 리롤도 다른 오행·다른 동물
             }
             summonSerial++;
             return true;
