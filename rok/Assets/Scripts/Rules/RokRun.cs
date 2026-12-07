@@ -47,9 +47,9 @@ namespace Rok
         // 레벨·경험치 (자리마다). 소환할 때 그 지지 자리에 경험치가 쌓인다.
         public int expPerAnimal = 10;       // 동물 1마리 소환 경험치
         public int expNeedBase = 5;         // 레벨 1→2에 필요한 경험치
-        public int expNeedStep = 5;         // 레벨마다 늘어나는 필요 경험치
+        public int expNeedStep = 1;         // 레벨마다 늘어나는 필요 경험치
         public int maxLevel = 20;
-        public int[] stageLevels = { 1, 5, 10, 15 }; // 이 레벨부터 새끼·성체·왕·영수
+        public int[] stageLevels = { 1, 5, 13, 20 }; // 이 레벨부터 새끼·성체·왕·영수
 
         // 공명 경험치 배수: 한 번 소환할 때 공명 기둥(천간·지지 같은 오행)이 2·3·4개면 확률에 따라 배수.
         // resMultN[i]가 나올 확률 = resWeightN[i] / 합. 공명 0~1개는 ×1.
