@@ -56,6 +56,12 @@ namespace Rok
             return r;
         }
 
+        float StageThick(int seat)
+        {
+            var k = layout.trineStageThick;
+            return k[Mathf.Clamp(run.Stage(seat), 0, k.Length - 1)];
+        }
+
         // 이번 틱 번개 기록을 연출로 바꾼다
         void QueueTrine()
         {
@@ -102,7 +108,9 @@ namespace Rok
                     core.sprite = boltCoreSprites[f];
                     float flip = ((frame + k) / boltSprites.Length) % 2 == 0 ? 1f : -1f;
                     r.transform.SetPositionAndRotation((a + b) * .5f, Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg));
-                    r.transform.localScale = new Vector3(d.magnitude / layout.trineBoltSpan, flip * thick / boltAspect, 1f);
+                    // 굵기: 이어지는 두 동물의 단계 배수 평균 (왕–성체 선은 성체–성체 선보다 굵다)
+                    float w = thick * (StageThick(s0) + StageThick(s1)) * .5f;
+                    r.transform.localScale = new Vector3(d.magnitude / layout.trineBoltSpan, flip * w / boltAspect, 1f);
                     core.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation);
                     core.transform.localScale = r.transform.localScale;
                     // 빛 색 = 이어지는 두 자리(받침대) 오행 색을 합친 색, 조금 밝게

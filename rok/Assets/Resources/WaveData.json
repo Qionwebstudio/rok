@@ -15,16 +15,15 @@
   "incomeBase": 1,
   "incomeStepYears": 10,
   "killCoins": 1,
-  "cellRerollCost": 4,
-  "rerollCost": 5,
-  "rowRerollCost": 6,
-  "allRerollCost": 8,
+  "freeRerolls": 2,
+  "rerollCost": 3,
+  "rerollCostStep": 2,
   "pillarOpenYears": [
     11,
     31
   ],
   "monsterHp": 30,
-  "monsterHpGrowth": 1.11,
+  "monsterHpGrowth": 1.115,
   "attackInterval": 0.8,
   "attackRange": 0.11,
   "baseDamage": 10,
@@ -76,8 +75,14 @@
     35,
     15
   ],
+  "trineMinStage": 1,
   "trineInterval": 3,
   "trineDamage": 1,
   "trineReach": 1.18,
-  "trineWidth": 0.15
+  "trineWidth": 0.15,
+  "guardianCenterStage": 2,
+  "guardianSideStage": 1,
+  "guardianInterval": 2,
+  "guardianRange": 0.125,
+  "guardianDamage": 0.3
 }

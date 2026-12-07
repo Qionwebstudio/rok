@@ -25,11 +25,11 @@ namespace Rok
         public int incomeBase = 1;         // 해마다 들어오는 엽전
         public int incomeStepYears = 10;   // 이 햇수마다 수입 +1
         public int killCoins = 1;          // 몬스터 1마리 잡을 때마다 엽전
-        // 리롤 4종 (넓을수록 비싸다). 칸·줄은 60갑자 음양 짝을 지키며 지금과 다른 글자로 바꾼다.
-        public int cellRerollCost = 4;     // 칸 하나(천간 또는 지지)
-        public int rerollCost = 5;         // 기둥 하나(천간·지지 함께, 60갑자 그대로)
-        public int rowRerollCost = 6;      // 줄 하나(열린 기둥의 천간 전부 또는 지지 전부)
-        public int allRerollCost = 8;      // 열린 기둥 전부
+        // 리롤 4종(칸·기둥·줄·전체)은 비용이 모두 같다(2026-12-07 사용자 요청). 칸·줄은 60갑자 음양 짝을 지키며 지금과 다른 글자로 바꾼다.
+        // 소환할 때마다 처음 freeRerolls번은 무료, 그다음부터 rerollCost + rerollCostStep × (유료로 한 번 수)로 점점 비싸진다.
+        public int freeRerolls = 2;
+        public int rerollCost = 3;         // 첫 유료 리롤
+        public int rerollCostStep = 2;     // 유료 리롤 한 번 더 할 때마다 늘어나는 비용
         public int[] pillarOpenYears = { 11, 31 }; // 이 해가 시작될 때 다음 기둥이 열린다 (왼쪽부터 차례로)
 
         // 몬스터 체력 (임시: simulations.md 5번)
@@ -58,12 +58,22 @@ namespace Rok
         public int[] resMult4 = { 5, 10, 20 }; public int[] resWeight4 = { 50, 35, 15 };
 
         // 삼합 번개 (지지 삼합은 전통, 번개 효과는 게임이 만든 규칙).
-        // 삼합 세 자리에 모두 동물이 있으면 trineInterval초마다 세 자리 안테나가 번개로 이어져 삼각형을 이루고,
-        // 번개 선에 닿은 길 위 몬스터가 모두 피해를 받는다.
+        // 삼합 세 자리 동물이 모두 trineMinStage 단계 이상이면, 그 삼합이 갖춰진 때부터 trineInterval초마다(삼합마다 따로)
+        // 세 자리 안테나가 번개로 이어져 삼각형을 이루고, 번개 선에 닿은 길 위 몬스터가 모두 피해를 받는다.
+        public int trineMinStage = 1;      // 1 = 성체부터
         public float trineInterval = 3f;   // 번개 간격(초)
         public float trineDamage = 1f;     // 피해 = 세 자리 한 번 공격 피해 평균 × 이 값
         public float trineReach = 1.18f;   // 안테나 거리 ÷ 길 반지름 (화면이 실제 배치로 다시 넣는다)
         public float trineWidth = 0.15f;   // 번개에 맞는 너비(선에서 양옆, 길 반지름 비율)
+
+        // 신수 (지지 방합은 전통, 신수 소환·공격은 게임이 만든 규칙).
+        // 방합 가운데 자리가 guardianCenterStage(왕) 이상, 양옆 두 자리가 guardianSideStage(성체) 이상이면 신수가 나온다.
+        // 신수는 자기 방위의 길(가운데 자리 각도에서 앞뒤 guardianRange)을 지나는 몬스터를 guardianInterval초마다 모두 친다.
+        public int guardianCenterStage = 2;
+        public int guardianSideStage = 1;
+        public float guardianInterval = 2f;
+        public float guardianRange = 0.125f;   // 길 한 바퀴 비율 (세 자리 몫 = 0.125)
+        public float guardianDamage = 0.3f;    // 피해 = 가운데 자리 한 번 공격 피해 × 이 값
     }
 
     // 길 위 몬스터 한 마리
@@ -104,6 +114,7 @@ namespace Rok
         // 12자리(子=0 … 亥=11)에 소환된 동물 수. 한 마리 = 구슬 하나.
         public int[] seats = new int[12];
         public int coins;         // 엽전
+        public int rerolls;       // 마지막 소환 뒤 한 리롤 수 (무료 포함)
         // 소환한 오행 수 (0 목, 1 화, 2 토, 3 금, 4 수). 소환한 기둥마다 천간 1 + 지지 1을 센다.
         public int[] elements = new int[5];
         // 자리마다 레벨(0 = 동물 없음)과 다음 레벨까지 모은 경험치
@@ -112,7 +123,9 @@ namespace Rok
         public float[] seatCooldown = new float[12];
         public int tickCount;
         public int kills;
-        public float trineCooldown;   // 다음 삼합 번개까지 남은 시간(초)
+        public float[] trineCooldown = { -1f, -1f, -1f, -1f };    // 삼합마다 다음 번개까지 남은 시간(초), -1 = 안 갖춰짐
+        public bool[] guardians = new bool[4];                    // 방합마다 신수가 나왔는지 (북 현무·동 청룡·남 주작·서 백호)
+        public float[] guardianCooldown = new float[4];
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
@@ -122,6 +135,11 @@ namespace Rok
         // 연출용: 이번 틱에 번개가 나간 삼합 번호, 번개에 맞은 몬스터 자리(lap)와 처치 여부
         [NonSerialized] public readonly List<int> trineFired = new List<int>();
         [NonSerialized] public readonly List<Shot> trineHits = new List<Shot>();
+        // 연출용: 마지막 소환에서 기둥마다 동물이 들어간 자리(-1 = 닫힌 기둥)
+        [NonSerialized] public readonly int[] lastSummonSeats = { -1, -1, -1, -1 };
+        // 연출용: 이번 틱에 공격한 신수 번호, 신수에 맞은 몬스터(seat = 신수 번호)
+        [NonSerialized] public readonly List<int> guardianFired = new List<int>();
+        [NonSerialized] public readonly List<Shot> guardianHits = new List<Shot>();
 
         // draw(n): 0~n-1 난수
         public RokRun(WaveData data, Func<int, int> draw)
@@ -137,16 +155,26 @@ namespace Rok
 
         bool Playing => !lost && !cleared;
         public bool IsOpen(int i) => i >= 0 && i < pillars.Length && pillars[i] >= 0;
-        public bool CanReroll(int i) => Playing && IsOpen(i) && coins >= data.rerollCost;
-        public bool CanRerollCell(int i) => Playing && IsOpen(i) && coins >= data.cellRerollCost;
-        public bool CanRerollRow => Playing && IsOpen(0) && coins >= data.rowRerollCost;
-        public bool CanRerollAll => Playing && IsOpen(0) && coins >= data.allRerollCost;
+        // 다음 리롤 비용 (무료 남았으면 0). 어느 리롤이든 같다.
+        public int RerollCost => rerolls < data.freeRerolls ? 0 : data.rerollCost + data.rerollCostStep * (rerolls - data.freeRerolls);
+        public int FreeRerollsLeft => Math.Max(0, data.freeRerolls - rerolls);
+        bool CanPayReroll => Playing && coins >= RerollCost;
+        public bool CanReroll(int i) => CanPayReroll && IsOpen(i);
+        public bool CanRerollCell(int i) => CanPayReroll && IsOpen(i);
+        public bool CanRerollRow => CanPayReroll && IsOpen(0);
+        public bool CanRerollAll => CanPayReroll && IsOpen(0);
 
-        // 기둥 리롤: 기둥 하나를 엽전을 내고 다시 뽑는다 (60갑자 그대로).
+        void PayReroll()
+        {
+            coins -= RerollCost;
+            rerolls++;
+        }
+
+        // 기둥 리롤: 기둥 하나를 다시 뽑는다 (60갑자 그대로).
         public bool Reroll(int i, Func<int, int> draw)
         {
             if (!CanReroll(i)) return false;
-            coins -= data.rerollCost;
+            PayReroll();
             pillars[i] = draw(60);
             return true;
         }
@@ -155,7 +183,7 @@ namespace Rok
         public bool RerollCell(int i, int row, Func<int, int> draw)
         {
             if (!CanRerollCell(i)) return false;
-            coins -= data.cellRerollCost;
+            PayReroll();
             ChangeCell(i, row, draw);
             return true;
         }
@@ -164,7 +192,7 @@ namespace Rok
         public bool RerollRow(int row, Func<int, int> draw)
         {
             if (!CanRerollRow) return false;
-            coins -= data.rowRerollCost;
+            PayReroll();
             for (int i = 0; i < pillars.Length; i++) if (IsOpen(i)) ChangeCell(i, row, draw);
             return true;
         }
@@ -173,7 +201,7 @@ namespace Rok
         public bool RerollAll(Func<int, int> draw)
         {
             if (!CanRerollAll) return false;
-            coins -= data.allRerollCost;
+            PayReroll();
             for (int i = 0; i < pillars.Length; i++) if (IsOpen(i)) pillars[i] = draw(60);
             return true;
         }
@@ -229,6 +257,7 @@ namespace Rok
         {
             if (!CanSummon) return false;
             coins -= data.summonCost;
+            rerolls = 0; // 새 명식: 무료 리롤 다시 2번
             int res = 0;
             for (int i = 0; i < pillars.Length; i++)
                 if (pillars[i] >= 0 && IsResonant(pillars[i])) res++;
@@ -236,6 +265,7 @@ namespace Rok
             for (int i = 0; i < pillars.Length; i++)
             {
                 int v = pillars[i];
+                lastSummonSeats[i] = v < 0 ? -1 : v % 12;
                 if (v < 0) continue;
                 int s = v % 12;
                 seats[s]++;
@@ -350,24 +380,24 @@ namespace Rok
         // 지지 삼합: 申子辰(수), 亥卯未(목), 寅午戌(화), 巳酉丑(금). 자리 번호(子=0 … 亥=11), 원 위에서 정삼각형.
         public static readonly int[][] Trines = { new[] { 8, 0, 4 }, new[] { 11, 3, 7 }, new[] { 2, 6, 10 }, new[] { 5, 9, 1 } };
 
+        // 삼합 세 자리 동물이 모두 trineMinStage(성체) 이상
         public bool TrineActive(int g)
         {
             var t = Trines[g];
-            return seats[t[0]] > 0 && seats[t[1]] > 0 && seats[t[2]] > 0;
+            int m = data.trineMinStage;
+            return Stage(t[0]) >= m && Stage(t[1]) >= m && Stage(t[2]) >= m;
         }
 
-        // 삼합 번개: 하나라도 갖춰져 있으면 간격마다 갖춰진 삼합이 모두 번개를 쏜다. 하나도 없으면 간격을 다시 채운다.
+        // 삼합 번개: 삼합마다 따로, 갖춰진 때부터 간격마다 번개를 쏜다. 갖춰지지 않으면 시계를 끈다(-1).
         void Trine()
         {
-            bool any = false;
-            for (int g = 0; g < Trines.Length; g++) if (TrineActive(g)) { any = true; break; }
-            if (!any) { trineCooldown = data.trineInterval; return; }
-            trineCooldown -= data.tick;
-            if (trineCooldown > 0f) return;
-            trineCooldown += data.trineInterval;
             for (int g = 0; g < Trines.Length; g++)
             {
-                if (!TrineActive(g)) continue;
+                if (!TrineActive(g)) { trineCooldown[g] = -1f; continue; }
+                if (trineCooldown[g] < 0f) { trineCooldown[g] = data.trineInterval; continue; } // 방금 갖춰짐
+                trineCooldown[g] -= data.tick;
+                if (trineCooldown[g] > 1e-4f) continue;
+                trineCooldown[g] += data.trineInterval;
                 trineFired.Add(g);
                 var t = Trines[g];
                 float dmg = data.trineDamage * (Damage(t[0]) + Damage(t[1]) + Damage(t[2])) / 3f;
@@ -381,6 +411,48 @@ namespace Rok
                     trineHits.Add(new Shot { seat = g, lap = m.lap, kill = kill });
                     if (kill) { monsters.RemoveAt(i); Killed(); }
                 }
+            }
+        }
+
+        // 지지 방합과 신수: 북 亥子丑 현무, 동 寅卯辰 청룡, 남 巳午未 주작, 서 申酉戌 백호. 가운데(1번)가 왕, 양옆이 성체 이상.
+        public static readonly int[][] Directions = { new[] { 11, 0, 1 }, new[] { 2, 3, 4 }, new[] { 5, 6, 7 }, new[] { 8, 9, 10 } };
+
+        public bool GuardianReady(int g)
+        {
+            var d = Directions[g];
+            return Stage(d[1]) >= data.guardianCenterStage && Stage(d[0]) >= data.guardianSideStage && Stage(d[2]) >= data.guardianSideStage;
+        }
+
+        // 신수: 조건이 처음 갖춰지면 나와서(단계는 내려가지 않아 계속 남는다) 자기 방위 길의 몬스터를 간격마다 모두 친다.
+        void Guardians()
+        {
+            for (int g = 0; g < 4; g++)
+            {
+                if (!guardians[g])
+                {
+                    if (!GuardianReady(g)) continue;
+                    guardians[g] = true;
+                    guardianCooldown[g] = data.guardianInterval;
+                    continue;
+                }
+                guardianCooldown[g] -= data.tick;
+                if (guardianCooldown[g] > 1e-4f) continue;
+                guardianCooldown[g] += data.guardianInterval;
+                var d = Directions[g];
+                float at = d[1] / 12f, dmg = data.guardianDamage * Damage(d[1]);
+                bool any = false;
+                for (int i = monsters.Count - 1; i >= 0; i--)
+                {
+                    var m = monsters[i];
+                    if (LapDistance(m.lap, at) > data.guardianRange) continue;
+                    any = true;
+                    m.hp -= dmg;
+                    m.lastHit = tickCount;
+                    bool kill = m.hp <= 0f;
+                    guardianHits.Add(new Shot { seat = g, lap = m.lap, kill = kill });
+                    if (kill) { monsters.RemoveAt(i); Killed(); }
+                }
+                if (any) guardianFired.Add(g);
             }
         }
 
@@ -451,6 +523,8 @@ namespace Rok
             shots.Clear();
             trineFired.Clear();
             trineHits.Clear();
+            guardianFired.Clear();
+            guardianHits.Clear();
             if (lost || cleared) return;
             tickCount++;
 
@@ -474,6 +548,7 @@ namespace Rok
 
             Attack();
             Trine();
+            Guardians();
 
             if (monsters.Count > data.lossCount) { lost = true; return; }
 

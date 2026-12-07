@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -45,7 +45,17 @@ namespace Rok
         public string[] trineBoltCores; // 번개 흰 심지 그림(trineBolts와 짝, 물들이지 않음)
         public float trineTintWhite;   // 번개 빛 색을 흰색 쪽으로 밝히는 비율(0 = 오행 색 그대로)
         public float trineBoltSpan;    // 번개 그림 너비 중 양 끝 별 사이 비율
-        public float trineBoltThick;   // 번개 굵기(전장 px)
+        public float trineBoltThick;   // 번개 굵기(전장 px, 성체 기준)
+        // 소환 경험치 구슬: 기둥마다 구슬 수, 나는 시간(초), 구슬 사이 간격(초), 구슬 반지름(기준 화면 px)
+        public int expOrbs;
+        public float expSeconds, expStagger, expOrbSize;
+        public float evolveSeconds;    // 진화 연출 시간(초)
+        // 신수(북 현무·동 청룡·남 주작·서 백호): 그림, 가운데 고리 안 위치(길 반지름 비율), 키(전장 px), 좌우 뒤집기, 오행 색 번호
+        public string[] guardianImages;
+        public float guardianRing, guardianHeight, guardianAppearSeconds, guardianWaveSeconds;
+        public bool[] guardianFlip;
+        public int[] guardianElement;
+        public float[] trineStageThick; // 단계(새끼·성체·왕·영수)별 굵기 배수. 선 굵기 = 양 끝 동물 배수 평균
         public float trineSeconds, trineFlicker; // 번개가 보이는 시간, 깜빡이는 간격(초)
         public string trineBurst, trineSpark; // 맞은 몬스터 위 터짐, 안테나 보석 위 불꽃
         public float trineBurstSize, trineSparkSize, trineBurstSeconds; // 크기(전장 px), 터짐 시간(초)        // 아래 넷은 원판 값에서 계산한다(ArenaDerive)
@@ -195,7 +205,8 @@ namespace Rok
         readonly float[] flashT = new float[8];
         readonly int[] shownPillars = { -1, -1, -1, -1 };
         string[] branchLabels, openYearText;
-        string cellCostText, pillarCostText, rowCostText, allCostText, summonCostText;
+        string rerollCostText, summonCostText;   // 리롤 비용은 4종 모두 같고 리롤할 때마다 바뀐다
+        int shownRerollCost = -1;
         GUIStyle cardStyle, smallStyle, penStyle;
 
         // 오행 오각형
@@ -343,13 +354,11 @@ namespace Rok
                 var ys = data.pillarOpenYears;
                 openYearText[i] = ys != null && k >= 0 && k < ys.Length ? string.Format(Texts.OpenYearFormat, ys[k]) : "";
             }
-            cellCostText = data.cellRerollCost.ToString();
-            pillarCostText = data.rerollCost.ToString();
-            rowCostText = data.rowRerollCost.ToString();
-            allCostText = data.allRerollCost.ToString();
             summonCostText = data.summonCost.ToString();
             SetupPentagon();
             SetupTrine();
+            SetupFx();
+            SetupGuardians();
             Place();
         }
 
@@ -635,9 +644,11 @@ namespace Rok
                 run.Tick(rng.Next);
                 QueueShots();
                 QueueTrine();
+                QueueGuardians();
                 if (run.spawnedThisTick > 0) pulse = layout.pulseSeconds;
             }
             if (guard >= 20) acc = 0f;
+            QueueSummonFx(); // 소환 버튼은 OnGUI에서 눌리므로 틱과 따로 본다
 
             UpdateGate(Time.deltaTime);
             DrawGate();
@@ -645,6 +656,9 @@ namespace Rok
             DrawAnimals(Time.deltaTime);
             DrawShots(Time.deltaTime);
             DrawTrine(Time.deltaTime);
+            DrawGuardians(Time.deltaTime);
+            UpdateOrbs(Time.deltaTime);
+            DrawEvolve(Time.deltaTime);
             DrawBeads();
             DrawMonsters();
             DrawPentagon(Time.deltaTime);
@@ -777,7 +791,10 @@ namespace Rok
                 var r = animals[s];
                 int n = run.seats[s];
                 int st = run.Stage(s);
+                // 경험치 구슬이 닿을 때까지 지난 모습 그대로
+                if (seatHold[s] > 0f) { seatHold[s] -= dt; n = shownSeats[s]; st = shownStage[s]; }
                 if (n > shownSeats[s] || st != shownStage[s]) popT[s] = layout.animalPop;
+                if (st > shownStage[s] && shownStage[s] >= 0) StartEvolve(s);
                 shownSeats[s] = n;
                 if (st != shownStage[s]) { shownStage[s] = st; if (st >= 0) r.sprite = animalSprites[s, Mathf.Min(st, 3)]; }
                 if (n <= 0 || st < 0) { if (r.enabled) r.enabled = false; continue; }
@@ -853,7 +870,7 @@ namespace Rok
             float spin = Time.time * layout.beadSpin * Mathf.PI * 2f;
             for (int s = 0; s < 12; s++)
             {
-                int n = Mathf.Min(run.seats[s], max);
+                int n = Mathf.Min(shownSeats[s], max); // 경험치 구슬이 닿은 뒤 늘어난다
                 Vector2 c = FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1]);
                 for (int k = 0; k < max; k++)
                 {
@@ -912,6 +929,7 @@ namespace Rok
             }
             if (shownCount != run.monsters.Count) { shownCount = run.monsters.Count; countText = string.Format(Texts.MonsterFormat, shownCount, data.lossCount); }
             if (shownCoins != run.coins) { shownCoins = run.coins; coinText = string.Format(Texts.CoinFormat, run.coins); }
+            if (shownRerollCost != run.RerollCost) { shownRerollCost = run.RerollCost; rerollCostText = shownRerollCost == 0 ? Texts.Free : shownRerollCost.ToString(); }
             if (shownSpeed != speed) { shownSpeed = speed; speedText = string.Format(Texts.SpeedFormat, speed); }
 
             // 정보줄: 풀밭 위에서도 읽히게 뒤에 어두운 띠
@@ -934,6 +952,7 @@ namespace Rok
             DrawPentagonLabels();
             DrawPopup(s);
             DrawBoard(s);
+            DrawOrbs(s);
 
             // 배속 (누를 때마다 1→2→…→최대→1)
             if (GUI.Button(speedRect, speedText, buttonStyle)) speed = speed % Mathf.Max(1, layout.maxSpeed) + 1;
@@ -1053,7 +1072,8 @@ namespace Rok
                 }
 
                 DrawCard(new Rect(x, stemY, cardW, cardH), c, 0, s);
-                DrawCard(new Rect(x, branchY, cardW, cardH), c, 1, s);
+                branchCardRect[c] = new Rect(x, branchY, cardW, cardH);
+                DrawCard(branchCardRect[c], c, 1, s);
 
                 if (!open) continue;
 
@@ -1072,17 +1092,17 @@ namespace Rok
                 // 기둥 리롤 ↕
                 float ph = rerollH * .8f, pw = ph * rerollTex.width / rerollTex.height;
                 var pr = new Rect(x + (cardW - pw) / 2f, rerollY + (rerollH - ph) / 2f, pw, ph);
-                if (RerollButton(pr, run.CanReroll(c), pillarCostText, s, null)) run.Reroll(c, rng.Next);
+                if (RerollButton(pr, run.CanReroll(c), rerollCostText, s, null)) run.Reroll(c, rng.Next);
             }
 
             // 오른쪽 줄
             float rx = boardRect.xMax - pad - layout.boardRightW * u, rw2 = layout.boardRightW * u;
             Shadowed(new Rect(rx, nameY, rw2, layout.boardNameH * u), Texts.Board, smallStyle, Gold, 2f * s);
             float ib = Mathf.Min(rw2 * .8f, badgeH * 1.1f);
-            if (RerollButton(new Rect(rx + (rw2 - ib) / 2f, badgeY + (badgeH - ib) / 2f, ib, ib), run.CanRerollAll, allCostText, s, iconAllTex)) run.RerollAll(rng.Next);
+            if (RerollButton(new Rect(rx + (rw2 - ib) / 2f, badgeY + (badgeH - ib) / 2f, ib, ib), run.CanRerollAll, rerollCostText, s, iconAllTex)) run.RerollAll(rng.Next);
             float ir = Mathf.Min(rw2 * .8f, cardH * .6f);
-            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, stemY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, iconRowTex)) run.RerollRow(0, rng.Next);
-            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, branchY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rowCostText, s, iconRowTex)) run.RerollRow(1, rng.Next);
+            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, stemY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rerollCostText, s, iconRowTex)) run.RerollRow(0, rng.Next);
+            if (RerollButton(new Rect(rx + (rw2 - ir) / 2f, branchY + (cardH - ir) / 2f, ir, ir), run.CanRerollRow, rerollCostText, s, iconRowTex)) run.RerollRow(1, rng.Next);
 
             // 소환 버튼: 엽전이 모자라면 흐리게. 오른쪽 아래에 비용. 누르면 소환 뒤 명식이 자동으로 새로 뽑힌다.
             bool can = run.CanSummon;
@@ -1184,7 +1204,7 @@ namespace Rok
             GUI.color = Color.white;
             smallStyle.fontSize = Mathf.RoundToInt(is2 * .7f);
             smallStyle.alignment = TextAnchor.MiddleRight;
-            Shadowed(new Rect(ir.x - is2, ir.y, is2 * .95f, is2), cellCostText, smallStyle, can ? new Color(1f, 1f, 1f, .85f) : Dim, 1.5f * s);
+            Shadowed(new Rect(ir.x - is2, ir.y, is2 * .95f, is2), rerollCostText, smallStyle, can ? new Color(1f, 1f, 1f, .85f) : Dim, 1.5f * s);
             smallStyle.fontSize = Mathf.RoundToInt(34 * s);
 
             if (GUI.Button(r, GUIContent.none, GUIStyle.none) && can) run.RerollCell(c, row, rng.Next);
