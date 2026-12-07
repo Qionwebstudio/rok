@@ -137,6 +137,8 @@ namespace Rok
         [NonSerialized] public readonly List<Shot> trineHits = new List<Shot>();
         // 연출용: 마지막 소환에서 기둥마다 동물이 들어간 자리(-1 = 닫힌 기둥)
         [NonSerialized] public readonly int[] lastSummonSeats = { -1, -1, -1, -1 };
+        [NonSerialized] public readonly int[] lastSummonExp = new int[4]; // 기둥마다 들어간 경험치(새로 온 동물은 0)
+        [NonSerialized] readonly int[] summonMult = new int[4];
         // 연출용: 이번 틱에 공격한 신수 번호, 신수에 맞은 몬스터(seat = 신수 번호)
         [NonSerialized] public readonly List<int> guardianFired = new List<int>();
         [NonSerialized] public readonly List<Shot> guardianHits = new List<Shot>();
@@ -252,31 +254,55 @@ namespace Rok
         // 소환: 엽전을 내고 열린 기둥마다 지지 동물 1마리를 그 자리에 놓은 뒤, 명식을 자동으로 새로 뽑는다(무료 전체 리롤).
         // (지지 = 어느 자리에 들어가는지. 확률은 60갑자 그대로)
         // 오행은 실제 사주처럼 천간·지지 글자를 모두 센다. 공명(천간·지지 같은 오행)이면 그 오행에 2가 쌓인다.
-        // 공명 기둥이 2개 이상이면 확률에 따라 경험치 배수가 붙는다(게임이 만든 규칙).
+        // 동물 단계(게임이 만든 규칙, 2026-12-07 사용자 결정):
+        //  - 빈 자리에 처음 오는 동물은 공명이 아니면 새끼 Lv1, 공명이면 성체 첫 레벨(stageLevels[1] = Lv5)로 온다.
+        //  - 이미 동물이 있는 자리면 경험치가 쌓이고, 공명이면 적어도 성체 첫 레벨까지 오른다.
+        //  - 경험치 배수는 **같은 공명 기둥**(같은 동물·같은 공명 = 같은 60갑자)이 2개 이상 겹칠 때만, 그 기둥들에만 붙는다.
+        //    서로 다른 공명 기둥이 따로 나오면 배수 없이 성체로만 온다.
         public bool Summon(Func<int, int> draw)
         {
             if (!CanSummon) return false;
             coins -= data.summonCost;
             rerolls = 0; // 새 명식: 무료 리롤 다시 2번
-            int res = 0;
+            lastResonance = 0; lastMultiplier = 1;
+            int[] mult = summonMult;
+            for (int i = 0; i < pillars.Length; i++) mult[i] = 1;
             for (int i = 0; i < pillars.Length; i++)
-                if (pillars[i] >= 0 && IsResonant(pillars[i])) res++;
-            int mult = ResonanceMultiplier(res, draw);
+            {
+                int v = pillars[i];
+                if (v < 0 || !IsResonant(v) || mult[i] != 1) continue;
+                int same = 0;
+                for (int j = i; j < pillars.Length; j++) if (pillars[j] == v) same++;
+                if (same < 2) continue;
+                int m = ResonanceMultiplier(same, draw);
+                for (int j = i; j < pillars.Length; j++) if (pillars[j] == v) mult[j] = m;
+                if (m > lastMultiplier) { lastResonance = same; lastMultiplier = m; } // 알림은 가장 큰 배수
+            }
+            int adultLevel = data.stageLevels.Length > 1 ? data.stageLevels[1] : 1;
             for (int i = 0; i < pillars.Length; i++)
             {
                 int v = pillars[i];
                 lastSummonSeats[i] = v < 0 ? -1 : v % 12;
+                lastSummonExp[i] = 0;
                 if (v < 0) continue;
                 int s = v % 12;
+                bool res = IsResonant(v);
                 seats[s]++;
-                if (seatLevel[s] == 0) seatLevel[s] = 1;
-                AddExp(s, data.expPerAnimal * mult);
+                if (seatLevel[s] == 0)
+                {
+                    seatLevel[s] = res ? adultLevel : 1; // 새로 온 동물
+                    seatExp[s] = 0;
+                }
+                else
+                {
+                    if (res && seatLevel[s] < adultLevel) { seatLevel[s] = adultLevel; seatExp[s] = 0; }
+                    lastSummonExp[i] = data.expPerAnimal * mult[i];
+                    AddExp(s, lastSummonExp[i]);
+                }
                 elements[StemElement(v)]++;
                 elements[BranchElement(v)]++;
                 pillars[i] = draw(60);
             }
-            lastResonance = res;
-            lastMultiplier = mult;
             summonSerial++;
             return true;
         }

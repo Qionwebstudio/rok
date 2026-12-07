@@ -12,6 +12,9 @@ namespace Rok
         public const string Cleared = "육십갑자 완주";
         public const string Retry = "다시";
         public const string LevelFormat = "Lv{0}";
+        public static readonly string[] StageNames = { "새끼", "성체", "왕", "영수" };
+        public const string ExpGainFormat = "+{0}";         // 경험치 구슬이 닿을 때 동물 위에 뜨는 글자
+        public const string ExpGainMultFormat = "+{0} ×{1}"; // 같은 공명 겹침 배수가 붙었을 때
         public const string ResonanceFormat = "공명 {0} · 경험치 ×{1}";
         public const string SpeedFormat = "×{0}";   // 배속
 

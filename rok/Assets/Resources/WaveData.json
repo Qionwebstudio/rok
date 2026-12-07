@@ -23,7 +23,7 @@
     31
   ],
   "monsterHp": 30,
-  "monsterHpGrowth": 1.115,
+  "monsterHpGrowth": 1.11,
   "attackInterval": 0.8,
   "attackRange": 0.11,
   "baseDamage": 10,
@@ -41,7 +41,7 @@
   "maxLevel": 20,
   "stageLevels": [
     1,
-    4,
+    5,
     8,
     13
   ],

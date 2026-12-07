@@ -49,6 +49,10 @@ namespace Rok
         // 소환 경험치 구슬: 기둥마다 구슬 수, 나는 시간(초), 구슬 사이 간격(초), 구슬 반지름(기준 화면 px)
         public int expOrbs;
         public float expSeconds, expStagger, expOrbSize;
+        public float expTrail;          // 구슬 꼬리 길이(초 단위로 뒤따름)
+        public float expCardFlash;      // 소환 순간 지지 카드 번쩍임 시간(초)
+        public float expImpactSeconds;  // 구슬이 닿았을 때 빛·고리·글자 시간(초)
+        public float expTextSize;       // 닿았을 때 뜨는 글자 크기(기준 화면 px)
         public float evolveSeconds;    // 진화 연출 시간(초)
         // 신수(북 현무·동 청룡·남 주작·서 백호): 그림, 가운데 고리 안 위치(길 반지름 비율), 키(전장 px), 좌우 뒤집기, 오행 색 번호
         public string[] guardianImages;
