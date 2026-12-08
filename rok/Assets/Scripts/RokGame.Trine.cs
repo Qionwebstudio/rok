@@ -99,6 +99,7 @@ namespace Rok
             for (int i = 0; i < shots.Count; i++)
             {
                 var sh = shots[i];
+                if (!LinkShown(sh.link)) continue; // 동물이 아직 안 나타났으면 공격 연출 없음
                 linkFxT[sh.link] = 0f;
                 linkFxTarget[sh.link] = sh.target;
                 if (RokRun.LinkKind(sh.link) == RokRun.KindClash) continue; // 충은 부딪힐 때 터진다

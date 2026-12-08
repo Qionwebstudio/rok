@@ -76,6 +76,13 @@ namespace Rok
             t.localScale = new Vector3(d.magnitude, width, 1f);
         }
 
+        // 연결된 동물이 모두 화면에 나타났는지 (등장 연출 전이면 공격 연출도 숨긴다)
+        bool LinkShown(int g)
+        {
+            foreach (var s in RokRun.Links[g]) if (shownStage[s] < 0) return false;
+            return true;
+        }
+
         Color LinkColor(int g) => linkPalette[Mathf.Clamp(linkColor[g], 0, linkPalette.Length - 1)];
 
         int FreeLinkColor()
@@ -115,6 +122,8 @@ namespace Rok
                     var r = linkLine[g * 3 + k];
                     if (!run.linkOn[g] || k >= segs) { if (r.enabled) r.enabled = false; continue; }
                     int a = m[k], b = m[(k + 1) % m.Length];
+                    // 양 끝 동물이 화면에 나타나기(구슬이 닿아 등장 연출) 전에는 선을 그리지 않는다
+                    if (shownStage[a] < 0 || shownStage[b] < 0) { if (r.enabled) r.enabled = false; continue; }
                     Vector2 ca = SeatCenter(a), cb = SeatCenter(b);
                     r.enabled = true;
                     PlaceLine(r.transform, EdgeToward(a, cb), EdgeToward(b, ca), w * (ready ? 1f : .6f));
