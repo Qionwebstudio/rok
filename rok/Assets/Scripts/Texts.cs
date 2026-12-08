@@ -4,7 +4,19 @@ namespace Rok
     public static class Texts
     {
         public const string YearFormat = "{0}년 {1}/{2} · {3}초";   // 甲子년 1/60 · 30초(다음 해까지)
-        public const string MonsterFormat = "몬스터 {0}/{1}";
+        public const string MonsterFormat = "몬스터 {0}/{1}  ♥{2}"; // ♥ = 라이프
+        // 연결
+        public static readonly string[] LinkKinds = { "삼합", "충", "육합" };
+        public static readonly string[] AllLinks = { "모두\n삼합", "모두\n충", "모두\n육합" };
+        // 가운데
+        public const string Bounty = "현상금";
+        public const string Boss = "보스";
+        public const string SecondsSuffix = "초";
+        public const string BountyRewardFormat = "현상금 +{0}";
+        public const string BossDown = "보스 처치";
+        public const string LifeLossFormat = "♥ -{0}";
+        public const string OpenCostFormat = "열기\n{0}";   // 닫힌 기둥 여는 엽전
+        public const string Locked = "잠김";
         public const string CoinFormat = "엽전 {0}";
         public const string Free = "무료";      // 리롤 비용 자리: 소환마다 처음 2번
         public static readonly string[] GuardianNames = { "현무", "청룡", "주작", "백호" }; // 북·동·남·서

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 // 규칙 클래스: UnityEngine을 참조하지 않는다. 게임 상태와 규칙은 모두 여기에 둔다.
@@ -30,15 +30,20 @@ namespace Rok
         public int freeRerolls = 2;
         public int rerollCost = 3;         // 첫 유료 리롤
         public int rerollCostStep = 2;     // 유료 리롤 한 번 더 할 때마다 늘어나는 비용
-        public int[] pillarOpenYears = { 20, 40 }; // 이 해가 시작될 때 다음 기둥이 열린다 (왼쪽부터 차례로)
+        // 3·4번째 기둥은 엽전으로 연다 (2026-12-09 사용자 결정: 싸지 않게, 빨리 여는 것도 실력). 왼쪽부터 차례로.
+        public int[] pillarCosts = { 200, 500 };
+
+        // 라이프 (2026-12-09 사용자 결정): 0이면 패배.
+        public int startLife = 15;
+        public float overflowLifeSeconds = 1f; // 길 위 몬스터가 lossCount를 넘는 동안 이 간격마다 라이프 1
 
         // 몬스터 체력 (임시: simulations.md 5번)
-        public float monsterHp = 30f;      // 1년차 체력
-        public float monsterHpGrowth = 1.13f; // 해마다 곱해지는 배수
+        public float monsterHp = 9f;      // 1년차 체력
+        public float monsterHpGrowth = 1.1f; // 해마다 곱해지는 배수
 
         // 동물 공격 (게임이 만든 규칙). 자리마다 동물 1마리가 대표로 공격한다.
         public float attackInterval = 0.8f; // 공격 간격(초)
-        public float attackRange = 0.11f;   // 사거리(길 한 바퀴 비율). 자리 각도에서 앞뒤로 이만큼
+        public float attackRange = 0.042f;  // 사거리(길 한 바퀴 비율). 자리 각도에서 앞뒤로 이만큼 (0.042 = 자리 하나 폭, 눈앞만)
         public float baseDamage = 10f;
         public float countBonus = 0.1f;     // 그 자리 동물 1마리 늘 때마다 +10%
         public float levelBonus = 0.15f;    // 레벨 1 오를 때마다 +15%
@@ -57,16 +62,40 @@ namespace Rok
         public int[] resMult3 = { 3, 5, 10 };  public int[] resWeight3 = { 50, 35, 15 };
         public int[] resMult4 = { 5, 10, 20 }; public int[] resWeight4 = { 50, 35, 15 };
 
-        // 삼합 번개 (지지 삼합은 전통, 번개 효과는 게임이 만든 규칙).
-        // 삼합 세 자리 동물이 모두 trineMinStage 단계 이상이면, 그 삼합이 갖춰진 때부터 trineInterval초마다(삼합마다 따로)
-        // 세 자리 안테나가 번개로 이어져 삼각형을 이루고, 번개 선에 닿은 길 위 몬스터가 모두 피해를 받는다.
-        public int trineMinStage = 1;      // 1 = 성체부터
-        public float trineInterval = 3f;   // 번개 간격(초)
-        public float trineDamage = 1f;     // 피해 = 세 자리 한 번 공격 피해 평균 × 이 값
-        public float trineReach = 1.18f;   // 안테나 거리 ÷ 길 반지름 (화면이 실제 배치로 다시 넣는다)
-        public float trineWidth = 0.15f;   // 번개에 맞는 너비(선에서 양옆, 길 반지름 비율)
+        // 연결: 삼합·충·육합 (지지 관계는 전통, 연결·공격 대상은 게임이 만든 규칙, 2026-12-09 사용자 결정).
+        // 플레이어가 동물끼리 잇고, 한 동물은 연결 하나만. 연결마다 따로 이어진 때부터 linkInterval초마다 쏜다.
+        // 삼합·육합 → 회색 칸 고급 몬스터, 충 → 가운데 보스. 피해 = 연결된 동물 한 번 공격 피해 합 × 배수.
+        public float linkInterval = 3f;
+        public int trineMinStage = 1;      // 삼합: 세 마리 모두 이 단계 이상 (1 = 성체)
+        public int clashMinStage = 0;      // 충·육합: 0 = 새끼부터
+        public int harmonyMinStage = 0;
+        public float trineDamage = 1f, clashDamage = 1f, harmonyDamage = 1f;
+        public int startLinks = -1;        // 시작 연결: -1 없음(사용자 결정: 플레이어가 드래그해야만 이어진다), 0 모두 삼합, 1 모두 충, 2 모두 육합
 
-        // 신수 (지지 방합은 전통, 신수 소환·공격은 게임이 만든 규칙).
+        // 고급 몬스터 (회색 8칸, 움직이지 않음). eliteStartYear부터 해마다 1 + (해-시작)/eliteStepYears 마리가 빈 칸에 랜덤하게.
+        // 종류: 0 치유(eliteHealInterval초마다 길 위 몬스터 체력을 최대의 eliteHealPct만큼), 1 수호(길 위 몬스터가 받는 피해 -eliteArmor씩),
+        // 2 저주(그 칸 방향 eliteCurseAngle도 안의 동물 공격 간격 +eliteCurse씩). 여럿이면 더하고 상한이 있다.
+        public int eliteStartYear = 20;
+        public int eliteStepYears = 10;
+        public float eliteHpMult = 5f;    // 체력 = 그해 일반 몬스터 체력 × 이 값
+        public int eliteCoins = 10;        // 잡으면 엽전
+        public float eliteHealInterval = 3f, eliteHealPct = 0.05f;
+        public float eliteArmor = 0.2f, eliteArmorMax = 0.6f;
+        public float eliteCurse = 0.5f, eliteCurseMax = 1.5f, eliteCurseAngle = 45f;
+
+        // 보스 (가운데 음양 문양): bossEvery년마다 보스, 그 사이 bountyOffset년에 현상금 보스(중간 보스, 잡으면 엽전).
+        // 충으로만 칠 수 있다. 제한시간 안에 못 잡으면 라이프가 깎인다(n번째 보스 → bossLifeLoss[n]).
+        public int bossEvery = 10, bountyOffset = 5;
+        // 체력: n번째 보스 → bossHp[n]. 첫 현상금 보스·첫 보스는 약한 충 하나(새끼 둘)로도 잡히게(사용자 요청).
+        public float[] bossHp = { 260f, 2000f, 4000f, 7000f, 11000f, 16000f };
+        public float[] bountyHp = { 200f, 1000f, 2500f, 5000f, 8000f, 12000f };
+        public float bossSeconds = 45f, bountySeconds = 40f; // 제한시간(초)
+        public int[] bossLifeLoss = { 3, 4, 5, 6, 7, 8 };
+        public int[] bountyLifeLoss = { 3, 3, 3, 4, 4, 5 };
+        public int bountyCoinsBase = 30, bountyCoinsPerYear = 2; // 현상금 = 기본 + 해 × 이 값
+
+        // 신수 (지지 방합은 전통, 신수 소환·공격은 게임이 만든 규칙). 2026-12-09 회색 칸을 고급 몬스터가 쓰게 되어 꺼 둠.
+        public bool guardianOn = false;
         // 방합 가운데 자리가 guardianCenterStage(왕) 이상, 양옆 두 자리가 guardianSideStage(성체) 이상이면 신수가 나온다.
         // 신수는 자기 방위의 길(가운데 자리 각도에서 앞뒤 guardianRange)을 지나는 몬스터를 guardianInterval초마다 모두 친다.
         public int guardianCenterStage = 2;
@@ -83,8 +112,15 @@ namespace Rok
         public int id;
         public int kind;
         public float lap; // 길 맨 위(子 앞, 0)에서 시계 방향으로 진행한 비율, 0~1
-        public float hp;
+        public float hp, maxHp;
         public int lastHit = -100; // 마지막으로 맞은 틱 (연출용)
+    }
+
+    // 연출용 연결 공격 기록: 어느 연결(link)이 무엇(target: 회색 칸 0~7, 8 = 가운데 보스)을 쳤는지
+    public struct LinkShot
+    {
+        public int link, target;
+        public bool kill;
     }
 
     // 연출용 공격 기록: 어느 자리가 길 어디(lap)의 몬스터를 쳤는지
@@ -123,18 +159,30 @@ namespace Rok
         public float[] seatCooldown = new float[12];
         public int tickCount;
         public int kills;
-        public float[] trineCooldown = { -1f, -1f, -1f, -1f };    // 삼합마다 다음 번개까지 남은 시간(초), -1 = 안 갖춰짐
         public bool[] guardians = new bool[4];                    // 방합마다 신수가 나왔는지 (북 현무·동 청룡·남 주작·서 백호)
         public float[] guardianCooldown = new float[4];
+        public int life;                                          // 라이프 (0이면 패배)
+        public float overflowTime;                                // 몬스터가 넘친 채로 지난 시간
+        // 연결 16개(Links 순서)가 켜졌는지, 다음 공격까지 남은 시간(-1 = 안 갖춰짐)
+        public bool[] linkOn = new bool[16];
+        public float[] linkCooldown = { -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f, -1f };
+        // 회색 8칸 고급 몬스터 (위에서 시계 방향 45도마다, -1 = 빈 칸)
+        public int[] eliteKind = { -1, -1, -1, -1, -1, -1, -1, -1 };
+        public float[] eliteHp = new float[8], eliteMaxHp = new float[8], eliteTimer = new float[8];
+        // 가운데 보스: -1 없음, 0 현상금 보스, 1 보스. bossTier = 몇 번째(0부터), bossTime = 남은 제한시간
+        public int bossKind = -1, bossTier;
+        public float bossHp, bossMaxHp, bossTime;
+        public bool yearEventDone;                                // 이번 해 고급 몬스터·보스가 나왔는지
 
         [NonSerialized] public WaveData data;
         [NonSerialized] public int spawnedThisTick; // 연출용: 이번 틱에 마법진에서 나온 수
         [NonSerialized] public readonly List<Shot> shots = new List<Shot>(); // 연출용: 이번 틱 공격
         // 연출용: 마지막 소환의 공명 기둥 수와 경험치 배수
         [NonSerialized] public int lastResonance, lastMultiplier = 1, summonSerial;
-        // 연출용: 이번 틱에 번개가 나간 삼합 번호, 번개에 맞은 몬스터 자리(lap)와 처치 여부
-        [NonSerialized] public readonly List<int> trineFired = new List<int>();
-        [NonSerialized] public readonly List<Shot> trineHits = new List<Shot>();
+        // 연출용: 이번 틱 연결 공격, 치유한 고급 몬스터 칸, 보스 결과(0 없음, 1 잡음, 2 시간 초과)와 깎인 라이프
+        [NonSerialized] public readonly List<LinkShot> linkShots = new List<LinkShot>();
+        [NonSerialized] public readonly List<int> eliteHeals = new List<int>();
+        [NonSerialized] public int bossResult, lifeLost, bossCoins;
         // 연출용: 마지막 소환에서 기둥마다 동물이 들어간 자리(-1 = 닫힌 기둥)
         [NonSerialized] public readonly int[] lastSummonSeats = { -1, -1, -1, -1 };
         [NonSerialized] public readonly int[] lastSummonExp = new int[4]; // 기둥마다 들어간 경험치(새로 온 동물은 0)
@@ -150,6 +198,33 @@ namespace Rok
             int open = Math.Min(data.startPillars, pillars.Length);
             for (int i = 0; i < open; i++) pillars[i] = draw(60);
             coins = data.startCoins;
+            life = data.startLife;
+            if (data.startLinks >= 0) SetAllLinks(data.startLinks);
+        }
+
+        // 다음에 열 기둥(가장 왼쪽 닫힌 기둥, -1 = 모두 열림)과 그 비용
+        public int NextPillar
+        {
+            get { for (int i = 0; i < pillars.Length; i++) if (pillars[i] < 0) return i; return -1; }
+        }
+        public int PillarCost
+        {
+            get
+            {
+                int k = NextPillar - data.startPillars;
+                var c = data.pillarCosts;
+                return NextPillar < 0 || c == null || c.Length == 0 ? 0 : c[Math.Max(0, Math.Min(k, c.Length - 1))];
+            }
+        }
+        public bool CanOpenPillar => Playing && NextPillar >= 0 && coins >= PillarCost;
+
+        // 기둥 열기: 엽전을 내고 가장 왼쪽 닫힌 기둥을 연다.
+        public bool OpenPillar(Func<int, int> draw)
+        {
+            if (!CanOpenPillar) return false;
+            coins -= PillarCost;
+            pillars[NextPillar] = draw(60);
+            return true;
         }
 
         // 해가 바뀔 때 들어오는 엽전
@@ -387,6 +462,9 @@ namespace Rok
         void Attack()
         {
             float dt = data.tick;
+            // 고급 몬스터 수호(받는 피해 감소)·저주(공격 간격 증가)
+            int armor = EliteCount(1);
+            float dmgMul = 1f - Math.Min(data.eliteArmorMax, data.eliteArmor * armor);
             for (int s = 0; s < 12; s++)
             {
                 if (seats[s] <= 0) continue;
@@ -400,9 +478,9 @@ namespace Rok
                     if (target == null || m.id < target.id) target = m; // 먼저 나온 몬스터 먼저
                 }
                 if (target == null) continue;
-                seatCooldown[s] += data.attackInterval;
+                seatCooldown[s] += data.attackInterval * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
                 if (seatCooldown[s] < 0f) seatCooldown[s] = 0f;
-                target.hp -= Damage(s);
+                target.hp -= Damage(s) * dmgMul;
                 target.lastHit = tickCount;
                 bool kill = target.hp <= 0f;
                 shots.Add(new Shot { seat = s, lap = target.lap, kill = kill });
@@ -417,39 +495,212 @@ namespace Rok
             coins += data.killCoins;
         }
 
-        // 지지 삼합: 申子辰(수), 亥卯未(목), 寅午戌(화), 巳酉丑(금). 자리 번호(子=0 … 亥=11), 원 위에서 정삼각형.
-        public static readonly int[][] Trines = { new[] { 8, 0, 4 }, new[] { 11, 3, 7 }, new[] { 2, 6, 10 }, new[] { 5, 9, 1 } };
-
-        // 삼합 세 자리 동물이 모두 trineMinStage(성체) 이상
-        public bool TrineActive(int g)
+        // 연결 16개: 0~3 삼합(申子辰 수·亥卯未 목·寅午戌 화·巳酉丑 금), 4~9 충(子午·丑未·寅申·卯酉·辰戌·巳亥),
+        // 10~15 육합(子丑·寅亥·卯戌·辰酉·巳申·午未). 자리 번호(子=0 … 亥=11). 어떤 두 자리든 함께 든 연결은 많아야 하나다.
+        public static readonly int[][] Links =
         {
-            var t = Trines[g];
-            int m = data.trineMinStage;
-            return Stage(t[0]) >= m && Stage(t[1]) >= m && Stage(t[2]) >= m;
+            new[] { 8, 0, 4 }, new[] { 11, 3, 7 }, new[] { 2, 6, 10 }, new[] { 5, 9, 1 },
+            new[] { 0, 6 }, new[] { 1, 7 }, new[] { 2, 8 }, new[] { 3, 9 }, new[] { 4, 10 }, new[] { 5, 11 },
+            new[] { 0, 1 }, new[] { 2, 11 }, new[] { 3, 10 }, new[] { 4, 9 }, new[] { 5, 8 }, new[] { 6, 7 },
+        };
+        public const int KindTrine = 0, KindClash = 1, KindHarmony = 2;
+        public static int LinkKind(int g) => g < 4 ? KindTrine : g < 10 ? KindClash : KindHarmony;
+
+        // 두 자리가 함께 든 연결 (없으면 -1)
+        public static int PairLink(int a, int b)
+        {
+            if (a == b) return -1;
+            for (int g = 0; g < Links.Length; g++)
+            {
+                bool hasA = false, hasB = false;
+                foreach (var s in Links[g]) { if (s == a) hasA = true; if (s == b) hasB = true; }
+                if (hasA && hasB) return g;
+            }
+            return -1;
         }
 
-        // 삼합 번개: 삼합마다 따로, 갖춰진 때부터 간격마다 번개를 쏜다. 갖춰지지 않으면 시계를 끈다(-1).
-        void Trine()
+        // 그 자리가 든 켜진 연결 (없으면 -1)
+        public int LinkOf(int seat)
         {
-            for (int g = 0; g < Trines.Length; g++)
+            for (int g = 0; g < Links.Length; g++)
+                if (linkOn[g]) foreach (var s in Links[g]) if (s == seat) return g;
+            return -1;
+        }
+
+        // 연결 켜기: 같은 동물이 든 다른 연결은 끈다(한 동물은 연결 하나만). 새 연결은 이은 때부터 간격을 센다.
+        public bool SetLink(int g)
+        {
+            if (!Playing || g < 0 || g >= Links.Length) return false;
+            if (linkOn[g]) return true;
+            foreach (var s in Links[g])
             {
-                if (!TrineActive(g)) { trineCooldown[g] = -1f; continue; }
-                if (trineCooldown[g] < 0f) { trineCooldown[g] = data.trineInterval; continue; } // 방금 갖춰짐
-                trineCooldown[g] -= data.tick;
-                if (trineCooldown[g] > 1e-4f) continue;
-                trineCooldown[g] += data.trineInterval;
-                trineFired.Add(g);
-                var t = Trines[g];
-                float dmg = data.trineDamage * (Damage(t[0]) + Damage(t[1]) + Damage(t[2])) / 3f;
-                for (int i = monsters.Count - 1; i >= 0; i--)
+                int old = LinkOf(s);
+                if (old >= 0) { linkOn[old] = false; linkCooldown[old] = -1f; }
+            }
+            linkOn[g] = true;
+            linkCooldown[g] = -1f;
+            return true;
+        }
+
+        // 모두 삼합 / 모두 충 / 모두 육합. 이미 켜진 같은 연결은 간격을 이어 간다.
+        public void SetAllLinks(int kind)
+        {
+            for (int g = 0; g < Links.Length; g++)
+            {
+                bool want = LinkKind(g) == kind;
+                if (linkOn[g] == want) continue;
+                linkOn[g] = want;
+                linkCooldown[g] = -1f;
+            }
+        }
+
+        // 연결된 동물이 모두 있고 단계 조건(삼합 성체 이상)을 넘는지
+        public bool LinkReady(int g)
+        {
+            int kind = LinkKind(g);
+            int min = kind == KindTrine ? data.trineMinStage : kind == KindClash ? data.clashMinStage : data.harmonyMinStage;
+            foreach (var s in Links[g]) if (seats[s] <= 0 || Stage(s) < min) return false;
+            return true;
+        }
+
+        public bool LinkActive(int g) => linkOn[g] && LinkReady(g);
+
+        // 연결 공격: 연결마다 따로, 갖춰진 때부터 간격마다. 삼합·육합 → 가까운 고급 몬스터, 충 → 가운데 보스.
+        // 칠 대상이 없으면 쏘지 않고 기다린다(대상이 나오면 바로).
+        void LinkAttacks()
+        {
+            for (int g = 0; g < Links.Length; g++)
+            {
+                if (!LinkActive(g)) { linkCooldown[g] = -1f; continue; }
+                if (linkCooldown[g] < -.5f) { linkCooldown[g] = data.linkInterval; continue; } // 방금 갖춰짐
+                linkCooldown[g] -= data.tick;
+                if (linkCooldown[g] > 1e-4f) continue;
+                int kind = LinkKind(g);
+                int target = kind == KindClash ? (bossKind >= 0 ? 8 : -1) : EliteTarget(g);
+                if (target < 0) { linkCooldown[g] = 0f; continue; }
+                linkCooldown[g] += data.linkInterval;
+                float sum = 0f;
+                foreach (var s in Links[g]) sum += Damage(s);
+                float dmg = sum * (kind == KindTrine ? data.trineDamage : kind == KindClash ? data.clashDamage : data.harmonyDamage);
+                bool kill;
+                if (target == 8)
+                {
+                    bossHp -= dmg;
+                    kill = bossHp <= 0f;
+                    if (kill)
+                    {
+                        if (bossKind == 0) { bossCoins = data.bountyCoinsBase + data.bountyCoinsPerYear * year; coins += bossCoins; }
+                        bossKind = -1; bossResult = 1;
+                    }
+                }
+                else
+                {
+                    eliteHp[target] -= dmg;
+                    kill = eliteHp[target] <= 0f;
+                    if (kill) { eliteKind[target] = -1; coins += data.eliteCoins; }
+                }
+                linkShots.Add(new LinkShot { link = g, target = target, kill = kill });
+            }
+        }
+
+        // 연결된 자리 방향과 가장 가까운 고급 몬스터 칸 (-1 = 없음). 칸 k는 위에서 시계 방향 45도 × k, 자리 s는 30도 × s.
+        int EliteTarget(int g)
+        {
+            int best = -1; float bestD = float.MaxValue;
+            for (int k = 0; k < 8; k++)
+            {
+                if (eliteKind[k] < 0) continue;
+                foreach (var s in Links[g])
+                {
+                    float d = Math.Abs(k * 45f - s * 30f) % 360f;
+                    if (d > 180f) d = 360f - d;
+                    if (d < bestD) { bestD = d; best = k; }
+                }
+            }
+            return best;
+        }
+
+        // 자리 s에 걸린 저주 수: 저주 고급 몬스터 칸 방향에서 eliteCurseAngle도 안
+        public int CurseCount(int s)
+        {
+            int n = 0;
+            for (int k = 0; k < 8; k++)
+            {
+                if (eliteKind[k] != 2) continue;
+                float d = Math.Abs(k * 45f - s * 30f) % 360f;
+                if (d > 180f) d = 360f - d;
+                if (d <= data.eliteCurseAngle + .01f) n++;
+            }
+            return n;
+        }
+
+        public int EliteCount(int kind)
+        {
+            int n = 0;
+            for (int k = 0; k < 8; k++) if (eliteKind[k] == kind) n++;
+            return n;
+        }
+
+        // 해마다 firstDelay가 지나면 고급 몬스터와 보스가 나온다.
+        void YearEvents(Func<int, int> draw)
+        {
+            if (data.eliteStartYear > 0 && year >= data.eliteStartYear)
+            {
+                int n = 1 + (year - data.eliteStartYear) / Math.Max(1, data.eliteStepYears);
+                for (int i = 0; i < n; i++)
+                {
+                    int empty = 0;
+                    for (int k = 0; k < 8; k++) if (eliteKind[k] < 0) empty++;
+                    if (empty == 0) break;
+                    int pick = draw(empty);
+                    for (int k = 0; k < 8; k++)
+                    {
+                        if (eliteKind[k] >= 0 || pick-- > 0) continue;
+                        eliteKind[k] = draw(3);
+                        eliteHp[k] = eliteMaxHp[k] = MonsterHp(year) * data.eliteHpMult;
+                        eliteTimer[k] = data.eliteHealInterval;
+                        break;
+                    }
+                }
+            }
+            if (bossKind < 0 && data.bossEvery > 0)
+            {
+                int kind = year % data.bossEvery == 0 ? 1 : year % data.bossEvery == data.bountyOffset ? 0 : -1;
+                if (kind >= 0)
+                {
+                    bossKind = kind;
+                    bossTier = kind == 1 ? year / data.bossEvery - 1 : year / data.bossEvery;
+                    var hps = kind == 1 ? data.bossHp : data.bountyHp;
+                    bossHp = bossMaxHp = hps[Math.Max(0, Math.Min(bossTier, hps.Length - 1))];
+                    bossTime = kind == 1 ? data.bossSeconds : data.bountySeconds;
+                }
+            }
+        }
+
+        // 보스 제한시간이 다 되면 라이프가 깎이고 보스는 사라진다.
+        public int BossLifeLoss
+        {
+            get
+            {
+                var a = bossKind == 1 ? data.bossLifeLoss : data.bountyLifeLoss;
+                return a == null || a.Length == 0 ? 3 : a[Math.Max(0, Math.Min(bossTier, a.Length - 1))];
+            }
+        }
+
+        // 치유 고급 몬스터: 간격마다 길 위 몬스터 체력을 채운다.
+        void EliteHeal()
+        {
+            for (int k = 0; k < 8; k++)
+            {
+                if (eliteKind[k] != 0) continue;
+                eliteTimer[k] -= data.tick;
+                if (eliteTimer[k] > 1e-4f) continue;
+                eliteTimer[k] += data.eliteHealInterval;
+                eliteHeals.Add(k);
+                for (int i = 0; i < monsters.Count; i++)
                 {
                     var m = monsters[i];
-                    if (!OnTriangle(m.lap, t)) continue;
-                    m.hp -= dmg;
-                    m.lastHit = tickCount;
-                    bool kill = m.hp <= 0f;
-                    trineHits.Add(new Shot { seat = g, lap = m.lap, kill = kill });
-                    if (kill) { monsters.RemoveAt(i); Killed(); }
+                    m.hp = Math.Min(m.maxHp, m.hp + m.maxHp * data.eliteHealPct);
                 }
             }
         }
@@ -496,36 +747,6 @@ namespace Rok
             }
         }
 
-        // 길 위 lap 지점이 삼합 삼각형(세 안테나를 잇는 선) 가까이 있는지. 길 반지름 = 1, 안테나 = trineReach.
-        bool OnTriangle(float lap, int[] t)
-        {
-            double a = lap * Math.PI * 2;
-            double px = Math.Sin(a), py = Math.Cos(a);
-            for (int k = 0; k < 3; k++)
-            {
-                double a0 = t[k] * Math.PI / 6, a1 = t[(k + 1) % 3] * Math.PI / 6;
-                double x0 = data.trineReach * Math.Sin(a0), y0 = data.trineReach * Math.Cos(a0);
-                double x1 = data.trineReach * Math.Sin(a1), y1 = data.trineReach * Math.Cos(a1);
-                double dx = x1 - x0, dy = y1 - y0;
-                double u = Math.Max(0, Math.Min(1, ((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy)));
-                double ex = x0 + dx * u - px, ey = y0 + dy * u - py;
-                if (ex * ex + ey * ey <= data.trineWidth * data.trineWidth) return true;
-            }
-            return false;
-        }
-
-        // 정해진 해가 되면 닫힌 기둥 중 가장 왼쪽을 연다.
-        void OpenPillarIfDue(Func<int, int> draw)
-        {
-            if (data.pillarOpenYears == null) return;
-            for (int k = 0; k < data.pillarOpenYears.Length; k++)
-            {
-                if (data.pillarOpenYears[k] != year) continue;
-                for (int i = 0; i < pillars.Length; i++)
-                    if (pillars[i] < 0) { pillars[i] = draw(60); break; }
-            }
-        }
-
         // 소환문 위치(길 비율): 1년차는 子 앞(맨 위), 해마다 시계 방향으로 한 자리(1/12)씩 옮긴다.
         public static float GateLap(int year) => ((year - 1) % 12) / 12f;
 
@@ -561,8 +782,9 @@ namespace Rok
         {
             spawnedThisTick = 0;
             shots.Clear();
-            trineFired.Clear();
-            trineHits.Clear();
+            linkShots.Clear();
+            eliteHeals.Clear();
+            bossResult = lifeLost = 0;
             guardianFired.Clear();
             guardianHits.Clear();
             if (lost || cleared) return;
@@ -581,25 +803,42 @@ namespace Rok
 
             while (spawned < WaveCount && waveTime >= data.firstDelay + spawned * data.spawnInterval)
             {
-                monsters.Add(new Monster { id = nextId++, kind = (year - 1) % data.kinds, lap = GateLap(year), hp = MonsterHp(year) });
+                float hp = MonsterHp(year);
+                monsters.Add(new Monster { id = nextId++, kind = (year - 1) % data.kinds, lap = GateLap(year), hp = hp, maxHp = hp });
                 spawned++;
                 spawnedThisTick++;
             }
+            if (!yearEventDone && waveTime >= data.firstDelay) { yearEventDone = true; YearEvents(draw); }
 
             Attack();
-            Trine();
-            Guardians();
+            LinkAttacks();
+            EliteHeal();
+            if (data.guardianOn) Guardians();
 
-            if (monsters.Count > data.lossCount) { lost = true; return; }
+            // 보스 제한시간
+            if (bossKind >= 0)
+            {
+                bossTime -= dt;
+                if (bossTime <= 0f) { lifeLost += BossLifeLoss; bossKind = -1; bossResult = 2; }
+            }
+            // 몬스터가 넘치면 간격마다 라이프 1
+            if (monsters.Count > data.lossCount)
+            {
+                overflowTime += dt;
+                while (overflowTime >= data.overflowLifeSeconds) { overflowTime -= data.overflowLifeSeconds; lifeLost++; }
+            }
+            else overflowTime = 0f;
+            if (lifeLost > 0) { life = Math.Max(0, life - lifeLost); if (life <= 0) { lost = true; return; } }
 
             if (waveTime >= data.waveSeconds)
             {
-                if (year >= data.years) { cleared = true; return; }
+                // 마지막 해는 가운데 보스가 끝나야(잡거나 시간이 다 되어야) 완주
+                if (year >= data.years) { if (bossKind < 0) cleared = true; return; }
                 year++;
                 waveTime = 0f;
                 coins += Income(year);
-                OpenPillarIfDue(draw);
                 spawned = 0;
+                yearEventDone = false;
             }
         }
     }

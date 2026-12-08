@@ -74,7 +74,6 @@ namespace Rok
         {
             float ringPx = layout.antennaRingPx * s / pxToWorld * layout.innerScale + layout.antennaOut; // 전장 px
             float pathPx = layout.arenaPathPx * s / pxToWorld * layout.innerScale;
-            data.trineReach = ringPx / pathPx;
             Vector2 c = FieldToWorld(layout.pathCx, layout.pathCy); // 길 고리 가운데
             for (int i = 0; i < 12; i++)
             {

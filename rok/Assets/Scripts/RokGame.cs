@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -63,7 +63,19 @@ namespace Rok
         public float[] trineStageThick; // 단계(새끼·성체·왕·영수)별 굵기 배수. 선 굵기 = 양 끝 동물 배수 평균
         public float trineSeconds, trineFlicker; // 번개가 보이는 시간, 깜빡이는 간격(초)
         public string trineBurst, trineSpark; // 맞은 몬스터 위 터짐, 안테나 보석 위 불꽃
-        public float trineBurstSize, trineSparkSize, trineBurstSeconds; // 크기(전장 px), 터짐 시간(초)        // 아래 넷은 원판 값에서 계산한다(ArenaDerive)
+        public float trineBurstSize, trineSparkSize, trineBurstSeconds; // 크기(전장 px), 터짐 시간(초)
+        // 연결 선·받침대 빛 (RokGame.Links.cs)
+        public float linkEdge;         // 받침대 큰 원 반지름 = pedestalSize × seatSize × 이 값 (선이 나가는 끝자락)
+        public float linkLineWidth, linkLineAlpha, linkDimAlpha; // 선 굵기(전장 px), 진하기, 아직 못 쓰는 연결 진하기
+        public float[] linkPalette;    // 연결마다 다른 색 r,g,b × n (연결된 동물끼리 같은 색)
+        public float linkGlowSeconds;  // 이을 때 받침대 밑에서 솟는 빛기둥 시간(초)
+        // 충 임팩트: 전체 시간, 가운데까지 가는 시간, 번개 굵기 배수, 임팩트 크기(전장 px)·시간, 화면 흔들림(전장 px)·시간
+        public float clashSeconds, clashTravel, clashThick, clashImpactSize, clashImpactSeconds, clashShake, clashShakeSeconds;
+        // 고급 몬스터(회색 칸)·보스(가운데): 위치(길 반지름 비율), 키(전장 px), 종류 색(치유·수호·저주 r,g,b), 그림 번호(enemies)
+        public float eliteRing, eliteHeight, eliteWaveSeconds, bossHeight, bossAppearSeconds;
+        public float[] eliteColors;
+        public int[] eliteEnemy, bossEnemy; // 고급 몬스터 치유·수호·저주 / 현상금 보스·보스
+        // 아래 넷은 원판 값에서 계산한다(ArenaDerive)
         [System.NonSerialized] public float arenaBottom;    // 원형 전장 맨 아래(px). 명식판은 이보다 아래에 놓는다.
         [System.NonSerialized] public float pathCx, pathCy, pathRx, pathRy; // 몬스터 길(주황 고리) 가운데 선(px)
         public float[] seats;          // 12자리 받침대 큰 원 가운데(px) x,y × 12 (子부터 亥까지)
@@ -238,7 +250,7 @@ namespace Rok
         readonly Texture2D[] goldTex = new Texture2D[12];
 
         // 문자열은 바뀔 때만 다시 만든다.
-        int shownYear = -1, shownCount = -1, shownLeft = -1, shownSpeed = -1, shownCoins = -1;
+        int shownYear = -1, shownCount = -1, shownLeft = -1, shownSpeed = -1, shownCoins = -1, shownLife = -1;
         string yearText, countText, speedText, coinText;
         GUIStyle hudStyle, bigStyle, buttonStyle;
 
@@ -352,18 +364,20 @@ namespace Rok
             for (int i = 0; i < 12; i++) goldTex[i] = Resources.Load<Texture2D>(layout.goldAnimal + layout.animalNames[i]);
             branchLabels = new string[12];
             for (int i = 0; i < 12; i++) branchLabels[i] = string.Format(Texts.BranchLabelFormat, Texts.BranchReadings[i], Texts.AnimalNames[i]);
-            openYearText = new string[4];
+            openYearText = new string[4]; // 닫힌 기둥에 쓰는 여는 비용
             for (int i = 0; i < 4; i++)
             {
                 int k = i - data.startPillars;
-                var ys = data.pillarOpenYears;
-                openYearText[i] = ys != null && k >= 0 && k < ys.Length ? string.Format(Texts.OpenYearFormat, ys[k]) : "";
+                var cs = data.pillarCosts;
+                openYearText[i] = cs != null && k >= 0 && k < cs.Length ? string.Format(Texts.OpenCostFormat, cs[k]) : "";
             }
             summonCostText = data.summonCost.ToString();
             SetupPentagon();
             SetupTrine();
             SetupFx();
             SetupGuardians();
+            SetupLinks();
+            SetupCenter();
             Place();
         }
 
@@ -649,6 +663,7 @@ namespace Rok
                 run.Tick(rng.Next);
                 QueueShots();
                 QueueTrine();
+                QueueCenter();
                 QueueGuardians();
                 if (run.spawnedThisTick > 0) pulse = layout.pulseSeconds;
             }
@@ -664,6 +679,8 @@ namespace Rok
             DrawGuardians(Time.deltaTime);
             UpdateOrbs(Time.deltaTime);
             DrawEvolve(Time.deltaTime);
+            UpdateLinks(Time.deltaTime);
+            DrawCenter(Time.deltaTime);
             DrawBeads();
             DrawMonsters();
             DrawPentagon(Time.deltaTime);
@@ -804,6 +821,7 @@ namespace Rok
                 if (st != shownStage[s]) { shownStage[s] = st; if (st >= 0) r.sprite = animalSprites[s, Mathf.Min(st, 3)]; }
                 if (n <= 0 || st < 0) { if (r.enabled) r.enabled = false; continue; }
                 r.enabled = true;
+                r.color = run.CurseCount(s) > 0 ? CurseTint : Color.white; // 저주: 어둡게 (진화 연출이 있으면 그쪽이 덮는다)
                 float k = 0f;
                 if (popT[s] > 0f) { popT[s] -= dt; k = Mathf.Sin(Mathf.Clamp01(popT[s] / layout.animalPop) * Mathf.PI); }
                 Vector2 foot = FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1] + layout.animalFoot);
@@ -925,6 +943,7 @@ namespace Rok
             hudStyle.fontSize = Mathf.RoundToInt(42 * s);
             bigStyle.fontSize = Mathf.RoundToInt(110 * s);
             buttonStyle.fontSize = Mathf.RoundToInt(48 * s);
+            HandleDrag(); // 동물끼리 끌어 잇기 (버튼보다 먼저 손가락을 받는다)
 
             int left = Mathf.CeilToInt(run.YearLeft);
             if (shownYear != run.year || shownLeft != left)
@@ -932,7 +951,11 @@ namespace Rok
                 shownYear = run.year; shownLeft = left;
                 yearText = string.Format(Texts.YearFormat, RokRun.YearName(run.year), run.year, data.years, left);
             }
-            if (shownCount != run.monsters.Count) { shownCount = run.monsters.Count; countText = string.Format(Texts.MonsterFormat, shownCount, data.lossCount); }
+            if (shownCount != run.monsters.Count || shownLife != run.life)
+            {
+                shownCount = run.monsters.Count; shownLife = run.life;
+                countText = string.Format(Texts.MonsterFormat, shownCount, data.lossCount, run.life);
+            }
             if (shownCoins != run.coins) { shownCoins = run.coins; coinText = string.Format(Texts.CoinFormat, run.coins); }
             if (shownRerollCost != run.RerollCost) { shownRerollCost = run.RerollCost; rerollCostText = shownRerollCost == 0 ? Texts.Free : shownRerollCost.ToString(); }
             if (shownSpeed != speed) { shownSpeed = speed; speedText = string.Format(Texts.SpeedFormat, speed); }
@@ -945,7 +968,7 @@ namespace Rok
             float pad = 24 * s;
             var bar = new Rect(hudRect.x + pad, hudRect.y, hudRect.width - pad * 2, hudRect.height);
             hudStyle.alignment = TextAnchor.MiddleLeft; GUI.Label(bar, yearText, hudStyle);
-            bool danger = run.monsters.Count > data.lossCount * 3 / 4;
+            bool danger = run.monsters.Count > data.lossCount * 3 / 4 || run.life <= 5;
             var old = hudStyle.normal.textColor;
             if (danger) hudStyle.normal.textColor = new Color(1f, .45f, .4f);
             hudStyle.alignment = TextAnchor.MiddleCenter; GUI.Label(new Rect(bar.x + bar.width * .2f, bar.y, bar.width * .6f, bar.height), countText, hudStyle);
@@ -954,10 +977,13 @@ namespace Rok
             hudStyle.normal.textColor = old;
 
             DrawLevels(s);
+            DrawCenterBars(s);
             DrawPentagonLabels();
             DrawPopup(s);
             DrawBoard(s);
+            DrawLinkButtons(s);
             DrawOrbs(s);
+            DrawDragGuide(s);
 
             // 배속 (누를 때마다 1→2→…→최대→1)
             if (GUI.Button(speedRect, speedText, buttonStyle)) speed = speed % Mathf.Max(1, layout.maxSpeed) + 1;
@@ -1146,11 +1172,17 @@ namespace Rok
             {
                 Box(r, new Color(.12f, .12f, .15f, .9f), new Color(.12f, .12f, .15f, .9f), t);
                 Slice9(r, cardTex, layout.cardSlice, new Color(.5f, .5f, .55f, layout.cardFrameAlpha));
+                // 닫힌 기둥: 가장 왼쪽 기둥만 엽전으로 연다 (천간 칸에 비용, 두 칸 어디를 눌러도 열기)
+                bool next = c == run.NextPillar, canOpen = next && run.CanOpenPillar;
                 if (row == 0)
                 {
                     smallStyle.alignment = TextAnchor.MiddleCenter;
-                    Shadowed(r, openYearText[c], smallStyle, Dim, 2f * s);
+                    smallStyle.fontSize = Mathf.RoundToInt(r.height * .2f);
+                    Shadowed(r, next ? openYearText[c] : Texts.Locked, smallStyle, canOpen ? Gold : Dim, 2f * s);
+                    smallStyle.fontSize = Mathf.RoundToInt(34 * s);
                 }
+                if (canOpen) Slice9(r, goldFrameTex, layout.goldSlice, new Color(1f, 1f, 1f, .5f + .5f * Mathf.Sin(Time.unscaledTime * 4f)));
+                if (GUI.Button(r, GUIContent.none, GUIStyle.none) && canOpen) run.OpenPillar(rng.Next);
                 return;
             }
 
@@ -1318,7 +1350,8 @@ namespace Rok
             run = new RokRun(data, rng.Next);
             acc = 0f;
             gate = Gate.Hidden; gateYear = -1; SetGateVisible(false);
-            shownYear = shownCount = shownLeft = shownCoins = -1;
+            shownYear = shownCount = shownLeft = shownCoins = shownLife = -1;
+            cam.transform.position = new Vector3(0, 0, -10);
         }
     }
 }
