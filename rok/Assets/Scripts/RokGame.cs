@@ -982,6 +982,7 @@ namespace Rok
             DrawPopup(s);
             DrawBoard(s);
             DrawLinkButtons(s);
+            DrawBountyButton(s);
             DrawOrbs(s);
             DrawDragGuide(s);
 

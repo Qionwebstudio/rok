@@ -33,6 +33,8 @@ static class Program
             {
                 // 기둥: 모으는 전략이면 다음 기둥 비용을 먼저 모은다
                 if (pillarMode == 1 && run.CanOpenPillar) { run.OpenPillar(draw); if (run.NextPillar == 3) { pillar3 += run.year; p3n++; } else { pillar4 += run.year; p4n++; } }
+                // 현상금 보스: 부를 수 있게 되면 바로 부른다 (예전 자동 등장과 같은 때)
+                run.SummonBounty();
                 // 연결 바꾸기
                 Links(run);
                 // 엽전이 모이면 바로 소환. 리롤은 소환 비용을 남기고 남는 엽전으로만 한다.

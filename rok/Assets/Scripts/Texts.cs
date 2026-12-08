@@ -10,6 +10,7 @@ namespace Rok
         public static readonly string[] AllLinks = { "모두\n삼합", "모두\n충", "모두\n육합" };
         // 가운데
         public const string Bounty = "현상금";
+        public const string BountyButtonFormat = "현상금\n{0}";  // 현상금 보스 부르기 버튼: 부를 수 있는 수
         public const string Boss = "보스";
         public const string SecondsSuffix = "초";
         public const string BountyRewardFormat = "현상금 +{0}";

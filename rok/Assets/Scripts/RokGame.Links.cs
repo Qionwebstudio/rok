@@ -330,5 +330,25 @@ namespace Rok
             }
             smallStyle.fontSize = Mathf.RoundToInt(34 * s);
         }
+
+        // 현상금 보스 부르기 버튼: 소환 버튼 오른쪽. 부를 수 있으면 금빛, 아니면 흐리게. 글자 = 부를 수 있는 수.
+        int bountyTextCount = -1;
+        string bountyText;
+        void DrawBountyButton(float s)
+        {
+            float left = summonRect.xMax + 16f * s, right = colX + colW - layout.boardPad * colW;
+            float h = Mathf.Min(summonRect.height * .8f, Mathf.Max((right - left) * .5f, layout.minTouch * colW));
+            float w = Mathf.Min(right - left, h * 1.3f);
+            var r = new Rect(left + (right - left - w) / 2f, summonRect.center.y - h / 2f, w, h);
+            int ready = run.BountyReady;
+            if (ready != bountyTextCount) { bountyTextCount = ready; bountyText = string.Format(Texts.BountyButtonFormat, ready); }
+            bool can = run.CanSummonBounty;
+            Box(r, Color.Lerp(CardDark, Gold, can ? .55f : .15f), can ? Color.white : Dim, (can ? 5f : 3f) * s);
+            smallStyle.fontSize = Mathf.RoundToInt(Mathf.Min(h * .3f, w * .26f));
+            smallStyle.alignment = TextAnchor.MiddleCenter;
+            Shadowed(r, bountyText, smallStyle, can ? Color.white : Dim, 2f * s);
+            smallStyle.fontSize = Mathf.RoundToInt(34 * s);
+            if (GUI.Button(r, GUIContent.none, GUIStyle.none)) run.SummonBounty();
+        }
     }
 }

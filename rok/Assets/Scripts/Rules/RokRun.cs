@@ -83,7 +83,9 @@ namespace Rok
         public float eliteArmor = 0.2f, eliteArmorMax = 0.6f;
         public float eliteCurse = 0.5f, eliteCurseMax = 1.5f, eliteCurseAngle = 45f;
 
-        // 보스 (가운데 음양 문양): bossEvery년마다 보스, 그 사이 bountyOffset년에 현상금 보스(중간 보스, 잡으면 엽전).
+        // 보스 (가운데 음양 문양): bossEvery년마다 보스가 자동으로 나온다(가운데에 현상금 보스가 있으면 끝난 뒤).
+        // 현상금 보스(중간 보스, 잡으면 엽전)는 플레이어가 버튼으로 부른다(2026-12-09 사용자 요청):
+        // bountyOffset년, bountyOffset + bossEvery년…마다 한 번씩 부를 수 있게 되고, 안 부른 것은 쌓인다.
         // 충으로만 칠 수 있다. 제한시간 안에 못 잡으면 라이프가 깎인다(n번째 보스 → bossLifeLoss[n]).
         public int bossEvery = 10, bountyOffset = 5;
         // 체력: n번째 보스 → bossHp[n]. 첫 현상금 보스·첫 보스는 약한 충 하나(새끼 둘)로도 잡히게(사용자 요청).
@@ -172,6 +174,8 @@ namespace Rok
         // 가운데 보스: -1 없음, 0 현상금 보스, 1 보스. bossTier = 몇 번째(0부터), bossTime = 남은 제한시간
         public int bossKind = -1, bossTier;
         public float bossHp, bossMaxHp, bossTime;
+        public int bountyUsed;                                    // 지금까지 부른 현상금 보스 수
+        public int bossPendingTier = -1;                          // 가운데가 비기를 기다리는 보스(몇 번째, -1 = 없음)
         public bool yearEventDone;                                // 이번 해 고급 몬스터·보스가 나왔는지
 
         [NonSerialized] public WaveData data;
@@ -663,18 +667,38 @@ namespace Rok
                     }
                 }
             }
-            if (bossKind < 0 && data.bossEvery > 0)
+            // 보스는 자동: 가운데가 비어 있으면 바로, 현상금 보스가 있으면 끝난 뒤 나온다(Tick).
+            if (data.bossEvery > 0 && year % data.bossEvery == 0) bossPendingTier = year / data.bossEvery - 1;
+        }
+
+        void StartBoss(int kind, int tier)
+        {
+            bossKind = kind;
+            bossTier = tier;
+            var hps = kind == 1 ? data.bossHp : data.bountyHp;
+            bossHp = bossMaxHp = hps[Math.Max(0, Math.Min(tier, hps.Length - 1))];
+            bossTime = kind == 1 ? data.bossSeconds : data.bountySeconds;
+        }
+
+        // 지금까지 부를 수 있게 된 현상금 보스 수 - 부른 수
+        public int BountyReady
+        {
+            get
             {
-                int kind = year % data.bossEvery == 0 ? 1 : year % data.bossEvery == data.bountyOffset ? 0 : -1;
-                if (kind >= 0)
-                {
-                    bossKind = kind;
-                    bossTier = kind == 1 ? year / data.bossEvery - 1 : year / data.bossEvery;
-                    var hps = kind == 1 ? data.bossHp : data.bountyHp;
-                    bossHp = bossMaxHp = hps[Math.Max(0, Math.Min(bossTier, hps.Length - 1))];
-                    bossTime = kind == 1 ? data.bossSeconds : data.bountySeconds;
-                }
+                if (data.bossEvery <= 0 || year < data.bountyOffset) return 0;
+                return (year - data.bountyOffset) / data.bossEvery + 1 - bountyUsed;
             }
+        }
+
+        // 가운데가 비어 있고(기다리는 보스도 없고) 부를 현상금 보스가 있으면 부를 수 있다.
+        public bool CanSummonBounty => !lost && !cleared && bossKind < 0 && bossPendingTier < 0 && BountyReady > 0;
+
+        // 현상금 보스 부르기 (버튼)
+        public bool SummonBounty()
+        {
+            if (!CanSummonBounty) return false;
+            StartBoss(0, bountyUsed++);
+            return true;
         }
 
         // 보스 제한시간이 다 되면 라이프가 깎이고 보스는 사라진다.
@@ -809,6 +833,7 @@ namespace Rok
                 spawnedThisTick++;
             }
             if (!yearEventDone && waveTime >= data.firstDelay) { yearEventDone = true; YearEvents(draw); }
+            if (bossPendingTier >= 0 && bossKind < 0) { StartBoss(1, bossPendingTier); bossPendingTier = -1; }
 
             Attack();
             LinkAttacks();
@@ -833,7 +858,7 @@ namespace Rok
             if (waveTime >= data.waveSeconds)
             {
                 // 마지막 해는 가운데 보스가 끝나야(잡거나 시간이 다 되어야) 완주
-                if (year >= data.years) { if (bossKind < 0) cleared = true; return; }
+                if (year >= data.years) { if (bossKind < 0 && bossPendingTier < 0) cleared = true; return; }
                 year++;
                 waveTime = 0f;
                 coins += Income(year);
