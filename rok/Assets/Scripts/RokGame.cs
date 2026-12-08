@@ -21,6 +21,7 @@ namespace Rok
         // 원형 전장 조각 (RokGame.Arena.cs). 원판 그림을 두 번 그린다: 가운데 고리(줄여서) 위에 가운데 비운 원판.
         public string arenaInner, arenaOuter; // 원판 그림, 가운데를 비운 원판 그림
         public float[] arenaPivot;     // 원판 그림 속 가운데(px, 왼쪽 위 0,0)
+        public float[] arenaPathCenter; // 원판 그림 속 길 고리 가운데(px). 없으면 arenaPivot
         public float arenaRimPx, arenaPathPx, arenaBottomPx; // 원판 그림 속 가장자리·길 가운데 반지름, 가운데~아래 장식 끝(px)
         public float[] arenaCenter;    // 전장 가운데(전장 px)
         public float arenaRadius;      // 원판 가장자리 반지름(전장 px)

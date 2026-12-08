@@ -18,8 +18,11 @@ namespace Rok
         void ArenaDerive()
         {
             float s = layout.arenaRadius / layout.arenaRimPx;
-            layout.pathCx = layout.arenaCenter[0];
-            layout.pathCy = layout.arenaCenter[1];
+            // 길 고리 가운데가 그림 기준점(바깥 테두리 가운데)과 어긋난 그림이면 그만큼 옮긴다 (가운데 고리 배율을 따라감)
+            var pc = layout.arenaPathCenter != null && layout.arenaPathCenter.Length == 2 ? layout.arenaPathCenter : layout.arenaPivot;
+            float k = s * layout.innerScale;
+            layout.pathCx = layout.arenaCenter[0] + (pc[0] - layout.arenaPivot[0]) * k;
+            layout.pathCy = layout.arenaCenter[1] + (pc[1] - layout.arenaPivot[1]) * k;
             layout.pathRx = layout.pathRy = layout.arenaPathPx * s * layout.innerScale;
             layout.arenaBottom = layout.arenaCenter[1] + layout.arenaBottomPx * s;
         }
@@ -72,7 +75,7 @@ namespace Rok
             float ringPx = layout.antennaRingPx * s / pxToWorld * layout.innerScale + layout.antennaOut; // 전장 px
             float pathPx = layout.arenaPathPx * s / pxToWorld * layout.innerScale;
             data.trineReach = ringPx / pathPx;
-            Vector2 c = arenaOuterT.position;
+            Vector2 c = FieldToWorld(layout.pathCx, layout.pathCy); // 길 고리 가운데
             for (int i = 0; i < 12; i++)
             {
                 float a = (i * 30f + layout.antennaAngle) * Mathf.Deg2Rad;
