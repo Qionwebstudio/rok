@@ -70,6 +70,9 @@ namespace Rok
         public int clashMinStage = 0;      // 충·육합: 0 = 새끼부터
         public int harmonyMinStage = 0;
         public float trineDamage = 1f, clashDamage = 1f, harmonyDamage = 1f;
+        // 정면 보너스(2026-12-09): 삼합·육합이 친 고급 몬스터 칸이 연결 동물 자리에서 이 각도 이내면 피해 배수.
+        // 못 치는 연결은 만들지 않고(거리 제한 없음), 고급 몬스터가 나온 쪽에 맞는 연결로 바꿀 이유만 준다.
+        public float linkFacingAngle = 15f, linkFacingBonus = 1.2f;
         public int startLinks = -1;        // 시작 연결: -1 없음(사용자 결정: 플레이어가 드래그해야만 이어진다), 0 모두 삼합, 1 모두 충, 2 모두 육합
 
         // 고급 몬스터 (회색 8칸, 움직이지 않음). eliteStartYear부터 해마다 1 + (해-시작)/eliteStepYears 마리가 빈 칸에 랜덤하게.
@@ -614,6 +617,8 @@ namespace Rok
                 float sum = 0f;
                 foreach (var s in Links[g]) sum += Damage(s);
                 float dmg = sum * (kind == KindTrine ? data.trineDamage : kind == KindClash ? data.clashDamage : data.harmonyDamage);
+                // 정면 보너스: 고급 몬스터가 연결 동물 바로 앞쪽 칸(linkFacingAngle도 이내)이면 피해 ×linkFacingBonus
+                if (target < 8 && SlotAngle(g, target) <= data.linkFacingAngle + .01f) dmg *= data.linkFacingBonus;
                 bool kill;
                 if (target == 8)
                 {
@@ -638,19 +643,29 @@ namespace Rok
             }
         }
 
-        // 연결된 자리 방향과 가장 가까운 고급 몬스터 칸 (-1 = 없음). 칸 k는 위에서 시계 방향 45도 × k, 자리 s는 30도 × s.
+        // 연결된 자리 방향과 가장 가까운 고급 몬스터 칸 (-1 = 없음). 거리 제한은 없다(어느 칸이든 친다).
         int EliteTarget(int g)
         {
             int best = -1; float bestD = float.MaxValue;
             for (int k = 0; k < 8; k++)
             {
                 if (eliteKind[k] < 0) continue;
-                foreach (var s in Links[g])
-                {
-                    float d = Math.Abs(k * 45f - s * 30f) % 360f;
-                    if (d > 180f) d = 360f - d;
-                    if (d < bestD) { bestD = d; best = k; }
-                }
+                float d = SlotAngle(g, k);
+                if (d < bestD) { bestD = d; best = k; }
+            }
+            return best;
+        }
+
+        // 연결 g의 동물 자리 중 회색 칸 k와 가장 가까운 각도(0~180). 칸 k는 위에서 시계 방향 45도 × k, 자리 s는 30도 × s.
+        // 삼합은 정면 칸 1개(0도)와 대각선 칸 2개(15도), 육합은 그런 칸이 2개다.
+        public static float SlotAngle(int g, int k)
+        {
+            float best = 180f;
+            foreach (var s in Links[g])
+            {
+                float d = Math.Abs(k * 45f - s * 30f) % 360f;
+                if (d > 180f) d = 360f - d;
+                if (d < best) best = d;
             }
             return best;
         }

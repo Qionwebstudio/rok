@@ -81,6 +81,8 @@
   "trineDamage": 1,
   "clashDamage": 1,
   "harmonyDamage": 1,
+  "linkFacingAngle": 15,
+  "linkFacingBonus": 1.2,
   "startLinks": -1,
   "eliteStartYear": 20,
   "eliteStepYears": 10,
