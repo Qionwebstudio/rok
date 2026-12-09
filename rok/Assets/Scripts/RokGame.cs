@@ -66,7 +66,7 @@ namespace Rok
         public float trineBurstSize, trineSparkSize, trineBurstSeconds; // 크기(전장 px), 터짐 시간(초)
         // 연결 선·받침대 빛 (RokGame.Links.cs)
         public float linkEdge;         // 받침대 큰 원 반지름 = pedestalSize × seatSize × 이 값 (선이 나가는 끝자락)
-        public float linkLineWidth, linkLineAlpha, linkDimAlpha; // 선 굵기(전장 px), 진하기, 아직 못 쓰는 연결 진하기
+        public float linkLineAlpha, linkDimAlpha; // 받침대 테두리 불 진하기, 아직 못 쓰는 연결 진하기
         public float[] linkPalette;    // 연결마다 다른 색 r,g,b × n (연결된 동물끼리 같은 색)
         public float linkGlowSeconds;  // 이을 때 받침대 밑에서 솟는 빛기둥 시간(초)
         // 충 임팩트: 전체 시간, 가운데까지 가는 시간, 번개 굵기 배수, 임팩트 크기(전장 px)·시간, 화면 흔들림(전장 px)·시간

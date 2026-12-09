@@ -2,18 +2,16 @@ using UnityEngine;
 
 namespace Rok
 {
-    // 연결(삼합·충·육합) 화면: 켜진 연결 선, 연결된 받침대 빛, 드래그로 잇기, 모두 바꾸기 버튼. 규칙은 RokRun(SetLink·SetAllLinks).
-    // - 선은 받침대 가운데끼리를 잇는 방향으로, 받침대 끝자락에서 끝자락까지.
+    // 연결(삼합·충·육합) 화면: 연결된 받침대 빛, 드래그로 잇기, 모두 바꾸기 버튼. 규칙은 RokRun(SetLink·SetAllLinks).
+    // - 동물끼리 잇는 선은 그리지 않는다(2026-12-09 사용자 요청). 연결은 받침대 테두리에 같은 색 불로만 보인다.
     // - 연결된 동물은 연결마다 같은 색으로 받침대 밑에서 위로 빛기둥이 솟았다가(짜잔) 받침대 둘레 빛으로 남는다.
     // - 드래그: 동물에서 동물로 끈다. 관계가 있는 짝에 닿으면 테두리, 삼합은 두 마리를 이으면 세 번째까지 가이드. 놓을 때 다 이었으면 연결.
     public sealed partial class RokGame
     {
         readonly int[] linkColor = new int[16];              // 연결마다 팔레트 색 번호 (-1 = 꺼짐)
         readonly bool[] linkShown = new bool[16];
-        readonly SpriteRenderer[] linkLine = new SpriteRenderer[48]; // 연결 16 × 선 3
-        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12];
+        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatRim = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12];
         readonly float[] seatLightT = new float[12];         // 빛기둥 연출 시간 (-1 = 끝)
-        Sprite lineSprite;
         Color[] linkPalette;
 
         // 드래그
@@ -26,11 +24,10 @@ namespace Rok
 
         void SetupLinks()
         {
-            lineSprite = MakeLineSprite();
-            for (int i = 0; i < linkLine.Length; i++) linkLine[i] = MakeFx("LinkLine", lineSprite, -2890);
             for (int s = 0; s < 12; s++)
             {
                 seatHalo[s] = MakeFx("SeatHalo", softDot, -2936);   // 받침대 뒤: 둘레로 빛이 번진다
+                seatRim[s] = MakeFx("SeatRim", ringSprite, -2890);  // 받침대 테두리: 같은 색 불 고리
                 seatColumn[s] = MakeFx("SeatLight", softDot, 2980); // 동물 위: 솟는 빛기둥
                 seatLightT[s] = -1f;
             }
@@ -38,23 +35,6 @@ namespace Rok
             linkPalette = new Color[p.Length / 3];
             for (int i = 0; i < linkPalette.Length; i++) linkPalette[i] = new Color(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
             for (int g = 0; g < 16; g++) linkColor[g] = -1;
-        }
-
-        // 가로로 늘려 쓰는 선 그림: 1×1 월드, 위아래 가장자리가 부드럽다
-        static Sprite MakeLineSprite()
-        {
-            const int n = 32;
-            var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            var px = new Color32[n * n];
-            for (int y = 0; y < n; y++)
-            {
-                float d = Mathf.Abs(y - (n - 1) / 2f) / ((n - 1) / 2f);
-                byte a = (byte)(Mathf.Clamp01((1f - d) * 2.2f) * 255f);
-                for (int x = 0; x < n; x++) px[y * n + x] = new Color32(255, 255, 255, a);
-            }
-            t.SetPixels32(px);
-            t.Apply();
-            return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(.5f, .5f), n);
         }
 
         Vector2 SeatCenter(int s) => FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1]);
@@ -67,13 +47,6 @@ namespace Rok
         {
             var c = SeatCenter(a);
             return c + (to - c).normalized * SeatEdge(a);
-        }
-
-        static void PlaceLine(Transform t, Vector2 a, Vector2 b, float width)
-        {
-            var d = b - a;
-            t.SetPositionAndRotation((a + b) * .5f, Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg));
-            t.localScale = new Vector3(d.magnitude, width, 1f);
         }
 
         // 연결된 동물이 모두 화면에 나타났는지 (등장 연출 전이면 공격 연출도 숨긴다)
@@ -111,33 +84,12 @@ namespace Rok
                 linkShown[g] = on;
             }
 
-            float w = layout.linkLineWidth * pxToWorld, pulse = .85f + .15f * Mathf.Sin(Time.time * 3f);
-            for (int g = 0; g < 16; g++)
-            {
-                var m = RokRun.Links[g];
-                int segs = m.Length == 3 ? 3 : 1;
-                bool ready = run.LinkReady(g);
-                for (int k = 0; k < 3; k++)
-                {
-                    var r = linkLine[g * 3 + k];
-                    if (!run.linkOn[g] || k >= segs) { if (r.enabled) r.enabled = false; continue; }
-                    int a = m[k], b = m[(k + 1) % m.Length];
-                    // 양 끝 동물이 화면에 나타나기(구슬이 닿아 등장 연출) 전에는 선을 그리지 않는다
-                    if (shownStage[a] < 0 || shownStage[b] < 0) { if (r.enabled) r.enabled = false; continue; }
-                    Vector2 ca = SeatCenter(a), cb = SeatCenter(b);
-                    r.enabled = true;
-                    PlaceLine(r.transform, EdgeToward(a, cb), EdgeToward(b, ca), w * (ready ? 1f : .6f));
-                    var c = LinkColor(g);
-                    c.a = ready ? layout.linkLineAlpha * pulse : layout.linkDimAlpha; // 아직 못 쓰는 연결(동물 없음·단계 부족)은 흐리게
-                    r.color = c;
-                }
-            }
-
+            float pulse = .85f + .15f * Mathf.Sin(Time.time * 3f);
             for (int s = 0; s < 12; s++)
             {
                 int g = run.LinkOf(s);
-                var halo = seatHalo[s]; var col = seatColumn[s];
-                if (g < 0) { halo.enabled = col.enabled = false; seatLightT[s] = -1f; continue; }
+                var halo = seatHalo[s]; var col = seatColumn[s]; var rim = seatRim[s];
+                if (g < 0) { halo.enabled = col.enabled = rim.enabled = false; seatLightT[s] = -1f; continue; }
                 var c = LinkColor(g);
                 bool ready = run.LinkReady(g);
                 float edge = SeatEdge(s);
@@ -169,6 +121,14 @@ namespace Rok
                 halo.transform.localScale = new Vector3(hs, hs * .85f, 1f);
                 c.a = (ready ? .7f + .2f * Mathf.Sin(Time.time * 3f + s) : .28f) + .3f * burst;
                 halo.color = c;
+                // 받침대 테두리 불: 같은 색 고리 (고리 그림은 지름의 82% 자리에 선이 있다)
+                rim.enabled = true;
+                rim.transform.position = center;
+                float rs = edge * 2f / .82f * (1f + .08f * burst);
+                rim.transform.localScale = new Vector3(rs, rs * .85f, 1f);
+                var rc = LinkColor(g);
+                rc.a = ready ? layout.linkLineAlpha * pulse : layout.linkDimAlpha; // 아직 못 쓰는 연결(동물 없음·단계 부족)은 흐리게
+                rim.color = rc;
             }
         }
 
