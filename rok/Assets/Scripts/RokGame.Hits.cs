@@ -1,0 +1,169 @@
+using UnityEngine;
+
+namespace Rok
+{
+    // 타격감: 데미지 숫자, 보스가 맞을 때 움찔(흔들림·찌그러짐), 체력 막대가 깎인 만큼 하얗게 남았다 따라 줄어드는 꼬리.
+    // 숫자는 Layout.json hit*, 움찔은 bossKick*, 꼬리는 hpTrail*. 에디터 Play 중 Layout.json을 저장하면 바로 반영된다(LayoutHotReload).
+    public sealed partial class RokGame
+    {
+        const int HitPool = 48;
+        readonly float[] hitT = new float[HitPool];        // -1 = 빈 칸, 음수가 아닌 값 = 뜬 뒤 지난 시간
+        readonly float[] hitWait = new float[HitPool];     // 뜨기 전 기다림(충 번개가 닿을 때까지)
+        readonly int[] hitTarget = new int[HitPool];       // 8 보스, 9 현상금 보스, 0~7 고급 몬스터
+        readonly float[] hitValue = new float[HitPool];
+        readonly float[] hitX = new float[HitPool];        // 옆으로 흩어짐(-1~1)
+        readonly bool[] hitKill = new bool[HitPool];
+        readonly Color[] hitColor = new Color[HitPool];
+        readonly Vector2[] hitAt = new Vector2[HitPool];   // 뜬 자리(뜰 때 정함, 그 뒤로는 그 자리에서 솟음)
+        readonly string[] hitText = new string[HitPool];
+        int hitNext, hitSerial;
+        float bossKickT = -1f, bountyKickT = -1f;
+        float bossTrail = 1f, bountyTrail = 1f, bossTrailWait, bountyTrailWait;
+
+        void InitHits() { for (int i = 0; i < HitPool; i++) hitT[i] = -1f; }
+
+        void AddHit(int target, float value, bool kill, Color c, float wait)
+        {
+            if (value <= 0f) return;
+            int k = hitNext; hitNext = (hitNext + 1) % HitPool;
+            hitT[k] = 0f; hitWait[k] = wait; hitTarget[k] = target; hitValue[k] = value; hitKill[k] = kill; hitColor[k] = c;
+            hitX[k] = ((hitSerial++ * 7) % 9 - 4) / 4f;
+            hitText[k] = Mathf.Max(1, Mathf.RoundToInt(value)).ToString();
+            if (wait <= 0f) HitLand(k);
+        }
+
+        // 숫자가 뜨는 순간(번개가 닿는 순간): 자리를 정하고 보스를 움찔하게
+        void HitLand(int k)
+        {
+            hitAt[k] = TargetPos(hitTarget[k]);
+            if (hitTarget[k] == 8) { bossKickT = 0f; bossHitT = 0f; }
+            else if (hitTarget[k] == 9) { bountyKickT = 0f; bountyHitT = 0f; }
+        }
+
+        // 이번 틱 기록 → 숫자. 보스·현상금 보스·고급 몬스터만(일반 몬스터는 숫자가 너무 많아 뺀다).
+        void QueueHits()
+        {
+            var ls = run.linkShots;
+            for (int i = 0; i < ls.Count; i++)
+            {
+                var sh = ls[i];
+                if (sh.target < 0 || !LinkShown(sh.link)) continue;
+                int kind = RokRun.LinkKind(sh.link);
+                float wait = kind == RokRun.KindClash ? layout.clashTravel : 0f; // 충은 번개가 닿을 때
+                AddHit(sh.target, sh.dmg, sh.kill, KindColors[kind], wait);
+            }
+            var shots = run.shots;
+            for (int i = 0; i < shots.Count; i++)
+                if (shots[i].bounty) AddHit(9, shots[i].dmg, shots[i].kill, Color.white, 0f);
+        }
+
+        void UpdateHits(float dt)
+        {
+            for (int k = 0; k < HitPool; k++)
+            {
+                if (hitT[k] < 0f) continue;
+                if (hitWait[k] > 0f) { hitWait[k] -= dt; if (hitWait[k] <= 0f) HitLand(k); continue; }
+                hitT[k] += dt;
+                if (hitT[k] >= layout.hitSeconds) hitT[k] = -1f;
+            }
+            if (bossKickT >= 0f) { bossKickT += dt; if (bossKickT >= layout.bossKickSeconds) bossKickT = -1f; }
+            if (bountyKickT >= 0f) { bountyKickT += dt; if (bountyKickT >= layout.bossKickSeconds) bountyKickT = -1f; }
+            Trail(ref bossTrail, ref bossTrailWait, run.bossKind >= 0 ? run.bossHp / Mathf.Max(1f, run.bossMaxHp) : 1f, dt);
+            Trail(ref bountyTrail, ref bountyTrailWait, run.bountyOn ? run.bountyHp / Mathf.Max(1f, run.bountyMaxHp) : 1f, dt);
+        }
+
+        // 체력 꼬리: 깎이면 hpTrailDelay초 머물렀다가 hpTrailSpeed(전체 비율/초)로 따라 내려온다
+        void Trail(ref float trail, ref float wait, float hp, float dt)
+        {
+            hp = Mathf.Clamp01(hp);
+            if (hp >= trail) { trail = hp; wait = layout.hpTrailDelay; return; }
+            if (wait > 0f) { wait -= dt; return; }
+            trail = Mathf.Max(hp, trail - layout.hpTrailSpeed * dt);
+        }
+
+        // 보스 움찔: 맞은 순간 옆으로 튕겼다 돌아오고(흔들림), 납작해졌다 돌아온다(찌그러짐)
+        Vector2 KickOffset(float t, float heightWorld)
+        {
+            if (t < 0f) return Vector2.zero;
+            float q = t / Mathf.Max(.01f, layout.bossKickSeconds);
+            float amp = layout.bossKick * pxToWorld * (1f - q) * (1f - q);
+            return new Vector2(Mathf.Sin(q * Mathf.PI * 6f) * amp, 0f);
+        }
+
+        Vector3 KickScale(float t)
+        {
+            if (t < 0f) return Vector3.one;
+            float q = t / Mathf.Max(.01f, layout.bossKickSeconds);
+            float s = layout.bossKickSquash * Mathf.Sin(q * Mathf.PI) ;
+            return new Vector3(1f + s, 1f - s, 1f);
+        }
+
+        // OnGUI: 데미지 숫자. 처음 hitPopSeconds 동안 크게 튀어나왔다가 줄고, 위로 솟으며 끝에서 흐려진다.
+        void DrawHits(float s)
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            var st = popupStyle;
+            var old = st.normal.textColor;
+            for (int k = 0; k < HitPool; k++)
+            {
+                if (hitT[k] < 0f || hitWait[k] > 0f) continue;
+                float t = hitT[k], q = t / Mathf.Max(.01f, layout.hitSeconds);
+                bool boss = hitTarget[k] >= 8;
+                float size = (boss ? layout.hitBossSize : layout.hitSize) * (hitKill[k] ? layout.hitKillScale : 1f);
+                float pop = t < layout.hitPopSeconds ? Mathf.Lerp(layout.hitPop, 1f, t / Mathf.Max(.01f, layout.hitPopSeconds)) : 1f;
+                st.fontSize = Mathf.Max(1, Mathf.RoundToInt(size * pop * s));
+                var p = GuiPos(hitAt[k]);
+                float rise = layout.hitRise * s * (1f - (1f - q) * (1f - q)); // 처음 빠르게, 끝에서 느리게
+                p += new Vector2(hitX[k] * layout.hitSpread * s, -rise - layout.hitOffsetY * s);
+                float fadeFrom = 1f - layout.hitFade;
+                float a = q < fadeFrom ? 1f : 1f - (q - fadeFrom) / Mathf.Max(.01f, layout.hitFade);
+                var r = new Rect(p.x - 200f * s, p.y - 50f * s, 400f * s, 100f * s);
+                var c = hitColor[k];
+                // 테두리: 어두운 글자를 사방으로 겹쳐 그린다
+                float o = Mathf.Max(1f, layout.hitOutline * s);
+                st.normal.textColor = new Color(0f, 0f, 0f, .85f * a);
+                GUI.Label(new Rect(r.x - o, r.y, r.width, r.height), hitText[k], st);
+                GUI.Label(new Rect(r.x + o, r.y, r.width, r.height), hitText[k], st);
+                GUI.Label(new Rect(r.x, r.y - o, r.width, r.height), hitText[k], st);
+                GUI.Label(new Rect(r.x, r.y + o, r.width, r.height), hitText[k], st);
+                // 처음 hitPopSeconds 동안은 하얗게 번쩍였다가 제 색으로
+                float w = t < layout.hitPopSeconds ? 1f - t / Mathf.Max(.01f, layout.hitPopSeconds) : 0f;
+                st.normal.textColor = new Color(Mathf.Lerp(c.r, 1f, w), Mathf.Lerp(c.g, 1f, w), Mathf.Lerp(c.b, 1f, w), a);
+                GUI.Label(r, hitText[k], st);
+            }
+            st.normal.textColor = old;
+        }
+
+        // 체력 막대 + 꼬리(깎인 만큼 하얗게 남았다 따라 줄어듦)
+        static void HpBarTrail(Rect r, float f, float trail, Color c)
+        {
+            GUI.color = new Color(0f, 0f, 0f, .7f);
+            GUI.DrawTexture(new Rect(r.x - 2f, r.y - 2f, r.width + 4f, r.height + 4f), Texture2D.whiteTexture);
+            GUI.color = new Color(1f, .95f, .85f, .9f);
+            GUI.DrawTexture(new Rect(r.x, r.y, r.width * Mathf.Clamp01(trail), r.height), Texture2D.whiteTexture);
+            GUI.color = c;
+            GUI.DrawTexture(new Rect(r.x, r.y, r.width * Mathf.Clamp01(f), r.height), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+        }
+
+#if UNITY_EDITOR
+        // 에디터 Play 중 Layout.json을 저장하면 연출 숫자를 바로 다시 읽는다(시작할 때 만드는 그림·크기는 다시 시작해야 바뀜).
+        float layoutCheckT;
+        System.DateTime layoutStamp;
+        void LayoutHotReload(float dt)
+        {
+            layoutCheckT -= dt;
+            if (layoutCheckT > 0f) return;
+            layoutCheckT = .5f;
+            string path = System.IO.Path.Combine(Application.dataPath, "Resources/Layout.json");
+            if (!System.IO.File.Exists(path)) return;
+            var stamp = System.IO.File.GetLastWriteTimeUtc(path);
+            if (layoutStamp == default(System.DateTime)) { layoutStamp = stamp; return; }
+            if (stamp == layoutStamp) return;
+            layoutStamp = stamp;
+            try { JsonUtility.FromJsonOverwrite(System.IO.File.ReadAllText(path), layout); Debug.Log("Layout.json 다시 읽음"); }
+            catch (System.Exception e) { Debug.LogWarning("Layout.json 읽기 실패: " + e.Message); }
+        }
+#endif
+    }
+}

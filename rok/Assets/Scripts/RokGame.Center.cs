@@ -110,7 +110,7 @@ namespace Rok
             for (int i = 0; i < shots.Count; i++)
             {
                 int t = shots[i].target;
-                if (t == 8) bossHitT = 0f; else if (t == 9) bountyHitT = 0f; else if (t >= 0 && t < 8) eliteHitT[t] = 0f;
+                if (t >= 0 && t < 8) eliteHitT[t] = 0f; // 보스는 숫자가 뜰 때(번개가 닿을 때) 붉어진다 (RokGame.Hits.HitLand)
             }
             var heals = run.eliteHeals;
             for (int i = 0; i < heals.Count; i++)
@@ -228,10 +228,10 @@ namespace Rok
                 if (p >= 1f) bossAppearT = -1f;
             }
             bossR.enabled = bossAura.enabled = true;
-            bossR.transform.position = c + new Vector2(0f, -h * .4f + Mathf.Sin(Time.time * 1.6f) * h * .03f);
-            bossR.transform.localScale = new Vector3(scale, scale, 1f);
+            bossR.transform.position = c + new Vector2(0f, -h * .4f + Mathf.Sin(Time.time * 1.6f) * h * .03f) + KickOffset(bossKickT, h);
+            bossR.transform.localScale = Vector3.Scale(new Vector3(scale, scale, 1f), KickScale(bossKickT));
             Color body = kind == 0 ? new Color(1f, .92f, .7f) : Color.white;
-            if (bossHitT >= 0f) { bossHitT += dt; if (bossHitT > .3f) bossHitT = -1f; else body = new Color(1f, .45f, .4f); }
+            if (bossHitT >= 0f) { bossHitT += dt; if (bossHitT > layout.bossFlashSeconds) bossHitT = -1f; else body = new Color(1f, .45f, .4f); }
             // 제한시간이 얼마 안 남으면 붉게 깜빡
             if (run.bossTime < 8f) body = Color.Lerp(body, new Color(1f, .3f, .3f), .5f + .5f * Mathf.Sin(Time.time * 12f));
             bossR.color = body;
@@ -261,13 +261,13 @@ namespace Rok
             int order = -(int)(foot.y * 100f);
             bountyR.enabled = bountyAura.enabled = true;
             bountyR.sortingOrder = order;
-            bountyR.transform.position = foot;
-            bountyR.transform.localScale = new Vector3(scale, scale, 1f);
+            bountyR.transform.position = foot + KickOffset(bountyKickT, h);
+            bountyR.transform.localScale = Vector3.Scale(new Vector3(scale, scale, 1f), KickScale(bountyKickT));
             float ahead = (run.lost || run.cleared) ? 0f : acc / Mathf.Max(.1f, run.data.bountyLapSeconds);
             bool movingRight = Mathf.Cos((run.bountyLap + ahead) * Mathf.PI * 2f) > 0f;
             bountyR.flipX = layout.enemiesFaceLeft ? movingRight : !movingRight;
             Color body = new Color(1f, .92f, .7f);
-            if (bountyHitT >= 0f) { bountyHitT += dt; if (bountyHitT > .3f) bountyHitT = -1f; }
+            if (bountyHitT >= 0f) { bountyHitT += dt; if (bountyHitT > layout.bossFlashSeconds) bountyHitT = -1f; }
             if (bountyHitT >= 0f || run.tickCount - run.bountyLastHit < 2) body = new Color(1f, .45f, .4f);
             if (run.bountyTime < 8f) body = Color.Lerp(body, new Color(1f, .3f, .3f), .5f + .5f * Mathf.Sin(Time.time * 12f));
             bountyR.color = body;
@@ -383,7 +383,7 @@ namespace Rok
                 float hh = layout.bossHeight * pxToWorld * WorldToGui;
                 float w = hh * 1.3f, bh = 14f * s;
                 var r = new Rect(p.x - w / 2f, p.y - hh * .8f, w, bh);
-                HpBar(r, run.bossHp / Mathf.Max(1f, run.bossMaxHp), run.bossKind == 0 ? Gold : new Color(1f, .35f, .3f));
+                HpBarTrail(r, run.bossHp / Mathf.Max(1f, run.bossMaxHp), bossTrail, run.bossKind == 0 ? Gold : new Color(1f, .35f, .3f));
                 smallStyle.fontSize = Mathf.RoundToInt(30 * s);
                 smallStyle.alignment = TextAnchor.MiddleCenter;
                 int sec = Mathf.Clamp(Mathf.CeilToInt(run.bossTime), 0, secondsText.Length - 1);
@@ -398,7 +398,7 @@ namespace Rok
                 var head = GuiPos(BountyFoot()); // 발끝 (화면 좌표)
                 float w = hh * 1.2f, bh = 12f * s;
                 var r = new Rect(head.x - w / 2f, head.y - hh - bh - 8f * s, w, bh);
-                HpBar(r, run.bountyHp / Mathf.Max(1f, run.bountyMaxHp), Gold);
+                HpBarTrail(r, run.bountyHp / Mathf.Max(1f, run.bountyMaxHp), bountyTrail, Gold);
                 smallStyle.fontSize = Mathf.RoundToInt(30 * s);
                 smallStyle.alignment = TextAnchor.MiddleCenter;
                 int sec = Mathf.Clamp(Mathf.CeilToInt(run.bountyTime), 0, secondsText.Length - 1);

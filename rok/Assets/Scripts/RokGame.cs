@@ -74,6 +74,10 @@ namespace Rok
         // 고급 몬스터(회색 칸)·보스(가운데): 위치(길 반지름 비율), 키(전장 px), 종류 색(치유·수호·저주 r,g,b), 그림 번호(enemies)
         public float eliteRing, eliteHeight, eliteWaveSeconds, bossHeight, bossAppearSeconds;
         public float bountyHeight; // 길 위 현상금 보스 키(전장 px, 0이면 일반 몬스터의 1.6배)
+        // 타격감 (RokGame.Hits). 데미지 숫자: 글자 크기(고급 몬스터·보스), 처치 배수, 떠 있는 시간, 솟는 높이, 처음 튀어나오는 배수·시간, 옆 흩어짐, 시작 높이, 끝에서 흐려지는 비율, 테두리 굵기(px)
+        public float hitSize, hitBossSize, hitKillScale, hitSeconds, hitRise, hitPop, hitPopSeconds, hitSpread, hitOffsetY, hitFade, hitOutline;
+        // 보스가 맞을 때: 옆으로 튕기는 폭(px)·시간, 찌그러짐 비율, 붉게 번쩍이는 시간. 체력 꼬리: 머무는 시간, 내려오는 속도(전체 비율/초)
+        public float bossKick, bossKickSeconds, bossKickSquash, bossFlashSeconds, hpTrailDelay, hpTrailSpeed;
         public float[] eliteColors;
         public int[] eliteEnemy, bossEnemy; // 고급 몬스터 치유·수호·저주 / 현상금 보스·보스
         // 아래 넷은 원판 값에서 계산한다(ArenaDerive)
@@ -377,6 +381,7 @@ namespace Rok
             SetupTrine();
             SetupFx();
             SetupGuardians();
+            InitHits();
             SetupLinks();
             SetupCenter();
             Place();
@@ -652,6 +657,7 @@ namespace Rok
             if (Screen.width != lastW || Screen.height != lastH || Screen.safeArea != lastSafe) Place();
 #if UNITY_EDITOR
             SyncArena(); // Scene 창에서 손으로 옮긴 전장 조각 반영
+            LayoutHotReload(Time.unscaledDeltaTime); // Play 중 Layout.json 저장 → 연출 숫자 바로 반영
 #endif
 
             // 배속은 Time.timeScale로: 틱·연출이 함께 빨라진다.
@@ -665,6 +671,7 @@ namespace Rok
                 QueueShots();
                 QueueTrine();
                 QueueCenter();
+                QueueHits();
                 QueueGuardians();
                 QueueSacred();
                 if (run.spawnedThisTick > 0) pulse = layout.pulseSeconds;
@@ -683,6 +690,7 @@ namespace Rok
             DrawEvolve(Time.deltaTime);
             UpdateLinks(Time.deltaTime);
             DrawCenter(Time.deltaTime);
+            UpdateHits(Time.deltaTime);
             DrawBeads();
             DrawMonsters();
             DrawPentagon(Time.deltaTime);
@@ -982,6 +990,7 @@ namespace Rok
             DrawLevels(s);
             DrawCenterBars(s);
             DrawSacred(s);
+            DrawHits(s);
             DrawPentagonLabels();
             DrawPopup(s);
             DrawBoard(s);

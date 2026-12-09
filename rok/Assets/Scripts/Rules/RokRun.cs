@@ -133,6 +133,7 @@ namespace Rok
     {
         public int link, target;
         public bool kill;
+        public float dmg;   // 들어간 피해 (데미지 숫자)
     }
 
     // 연출용 공격 기록: 어느 자리가 길 어디(lap)의 몬스터를 쳤는지
@@ -141,6 +142,8 @@ namespace Rok
         public int seat;
         public float lap;
         public bool kill;
+        public float dmg;   // 들어간 피해
+        public bool bounty; // 현상금 보스를 쳤는지
     }
 
     [Serializable]
@@ -506,17 +509,19 @@ namespace Rok
                 if (seatCooldown[s] < 0f) seatCooldown[s] = 0f;
                 if (bounty)
                 {
-                    bountyHp -= Damage(s) * dmgMul;
+                    float bd = Damage(s) * dmgMul;
+                    bountyHp -= bd;
                     bountyLastHit = tickCount;
                     bool down = bountyHp <= 0f;
-                    shots.Add(new Shot { seat = s, lap = bountyLap, kill = down });
+                    shots.Add(new Shot { seat = s, lap = bountyLap, kill = down, dmg = bd, bounty = true });
                     if (down) BountyKilled();
                     continue;
                 }
-                target.hp -= Damage(s) * dmgMul;
+                float md = Damage(s) * dmgMul;
+                target.hp -= md;
                 target.lastHit = tickCount;
                 bool kill = target.hp <= 0f;
-                shots.Add(new Shot { seat = s, lap = target.lap, kill = kill });
+                shots.Add(new Shot { seat = s, lap = target.lap, kill = kill, dmg = md });
                 if (kill) { monsters.Remove(target); Killed(); }
             }
         }
@@ -647,7 +652,7 @@ namespace Rok
                     kill = eliteHp[target] <= 0f;
                     if (kill) { eliteKind[target] = -1; coins += data.eliteCoins; }
                 }
-                linkShots.Add(new LinkShot { link = g, target = target, kill = kill });
+                linkShots.Add(new LinkShot { link = g, target = target, kill = kill, dmg = dmg });
             }
         }
 
