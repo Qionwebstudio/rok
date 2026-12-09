@@ -69,8 +69,9 @@ namespace Rok
         // 연결: 삼합·충·육합 (지지 관계는 전통, 연결·공격 대상은 게임이 만든 규칙, 2026-12-09 사용자 결정).
         // 플레이어가 동물끼리 잇고, 한 동물은 연결 하나만. 연결마다 따로 이어진 때부터 linkInterval초마다 쏜다.
         // 삼합·육합 → 회색 칸 고급 몬스터, 충 → 가운데 보스. 피해 = 연결된 동물 한 번 공격 피해 합 × 배수.
-        public float linkInterval = 3f;
-        public int trineMinStage = 1;      // 삼합: 세 마리 모두 이 단계 이상 (1 = 성체)
+        public float linkInterval = 3f;    // 아래 종류별 간격이 0이면 이 값
+        public float trineInterval = 5f, clashInterval = 2f, harmonyInterval = 3f; // 2026-12-09 사용자 요청
+        public int trineMinStage = 2;      // 삼합: 세 마리 모두 이 단계 이상이어야 이을 수 있다 (2 = 왕, 2026-12-09 사용자 요청)
         public int clashMinStage = 0;      // 충·육합: 0 = 새끼부터
         public int harmonyMinStage = 0;
         public float trineDamage = 1f, clashDamage = 1f, harmonyDamage = 1f;
@@ -609,6 +610,7 @@ namespace Rok
         {
             if (!Playing || g < 0 || g >= Links.Length) return false;
             if (linkOn[g]) return true;
+            if (!CanLink(g)) return false;
             foreach (var s in Links[g])
             {
                 int old = LinkOf(s);
@@ -619,19 +621,19 @@ namespace Rok
             return true;
         }
 
-        // 모두 삼합 / 모두 충 / 모두 육합. 이미 켜진 같은 연결은 간격을 이어 간다.
+        // 모두 삼합 / 모두 충 / 모두 육합: 그 종류 중 이을 수 있는(CanLink) 연결만 잇는다. 이미 켜진 같은 연결은 간격을 이어 간다.
+        // 이을 수 없는 동물의 다른 연결은 그대로 둔다.
         public void SetAllLinks(int kind)
         {
             for (int g = 0; g < Links.Length; g++)
-            {
-                bool want = LinkKind(g) == kind;
-                if (linkOn[g] == want) continue;
-                linkOn[g] = want;
-                linkCooldown[g] = -1f;
-            }
+                if (LinkKind(g) == kind && CanLink(g)) SetLink(g);
         }
 
-        // 연결된 동물이 모두 있고 단계 조건(삼합 성체 이상)을 넘는지
+        // 이을 수 있는지(2026-12-09 사용자 요청): 연결된 동물이 모두 있고 단계 조건을 넘어야 한다.
+        // 충·육합은 새끼부터, 삼합은 세 마리 모두 왕부터 (WaveData clashMinStage·harmonyMinStage·trineMinStage).
+        public bool CanLink(int g) => g >= 0 && g < Links.Length && LinkReady(g);
+
+        // 연결된 동물이 모두 있고 단계 조건을 넘는지
         public bool LinkReady(int g)
         {
             int kind = LinkKind(g);
@@ -642,20 +644,30 @@ namespace Rok
 
         public bool LinkActive(int g) => linkOn[g] && LinkReady(g);
 
-        // 연결 공격: 연결마다 따로, 갖춰진 때부터 간격마다. 삼합·육합 → 가까운 고급 몬스터, 충 → 가운데 보스.
-        // 칠 대상이 없으면 쏘지 않고 기다린다(대상이 나오면 바로).
+        // 연결 간격(초): 삼합 5·충 2·육합 3 (2026-12-09 사용자 요청)
+        public float LinkInterval(int g)
+        {
+            int kind = LinkKind(g);
+            float v = kind == KindTrine ? data.trineInterval : kind == KindClash ? data.clashInterval : data.harmonyInterval;
+            return v > 0f ? v : data.linkInterval;
+        }
+
+        bool LinkAnimals(int g) { foreach (var s in Links[g]) if (seats[s] <= 0) return false; return true; }
+
+        // 연결 공격: 연결마다 따로, 이은 때부터 간격마다 늘 쏜다(2026-12-09 사용자 요청: 칠 대상이 없어도 연출은 나온다).
+        // 삼합·육합 → 가까운 고급 몬스터, 충 → 가운데 보스. 대상이 없거나 단계 조건(LinkReady)이 모자라면 피해 없이 연출만(target -1).
         void LinkAttacks()
         {
             for (int g = 0; g < Links.Length; g++)
             {
-                if (!LinkActive(g)) { linkCooldown[g] = -1f; continue; }
-                if (linkCooldown[g] < -.5f) { linkCooldown[g] = data.linkInterval; continue; } // 방금 갖춰짐
+                if (!linkOn[g] || !LinkAnimals(g)) { linkCooldown[g] = -1f; continue; }
+                if (linkCooldown[g] < -.5f) { linkCooldown[g] = LinkInterval(g); continue; } // 방금 이어짐
                 linkCooldown[g] -= data.tick;
                 if (linkCooldown[g] > 1e-4f) continue;
+                linkCooldown[g] += LinkInterval(g);
                 int kind = LinkKind(g);
-                int target = kind == KindClash ? (bossKind >= 0 ? 8 : bountyOn ? 9 : -1) : EliteTarget(g);
-                if (target < 0) { linkCooldown[g] = 0f; continue; }
-                linkCooldown[g] += data.linkInterval;
+                int target = !LinkReady(g) ? -1 : kind == KindClash ? (bossKind >= 0 ? 8 : bountyOn ? 9 : -1) : EliteTarget(g);
+                if (target < 0) { linkShots.Add(new LinkShot { link = g, target = -1 }); continue; }
                 float sum = 0f;
                 foreach (var s in Links[g]) sum += Damage(s);
                 float dmg = sum * (kind == KindTrine ? data.trineDamage : kind == KindClash ? data.clashDamage : data.harmonyDamage);

@@ -71,7 +71,7 @@ namespace Rok
                 var sh = ls[i];
                 if (sh.target < 0 || !LinkShown(sh.link)) continue;
                 int kind = RokRun.LinkKind(sh.link);
-                float wait = kind == RokRun.KindClash ? layout.clashTravel : 0f; // 충은 번개가 닿을 때
+                float wait = kind == RokRun.KindClash ? layout.clashTravel : kind == RokRun.KindHarmony ? HarmonyHitDelay : 0f; // 충은 번개가, 육합은 구슬이 닿을 때
                 AddHit(sh.target, sh.target, Vector2.zero, sh.dmg, sh.kill, 1 + kind, wait);
             }
             var shots = run.shots;

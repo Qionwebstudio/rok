@@ -3,8 +3,10 @@ using UnityEngine;
 namespace Rok
 {
     // 연결 공격 연출 (규칙은 RokRun.LinkAttacks).
-    // - 삼합·육합: 연결된 받침대 끝자락끼리 번개로 잇고(굵기 = 양 끝 동물 단계, 색 = 양 끝 오행 색 합침),
-    //   고급 몬스터와 가장 가까운 받침대에서 그 몬스터로 번개가 내리꽂히며 터진다.
+    // - 삼합: 연결된 받침대 끝자락끼리 번개로 잇고(굵기 = 양 끝 동물 단계, 색 = 양 끝 오행 색 합침),
+    //   고급 몬스터와 가장 가까운 받침대에서 그 몬스터로 번개가 내리꽂히며 터진다. 대상이 없으면 받침대끼리 번개만.
+    // - 육합은 번개가 아니라 RokGame.Harmony(구슬 두 개가 춤추며 만나 피어남).
+    // - 연결하면 칠 대상이 없어도 간격마다 연출이 나온다(2026-12-09 사용자 요청). 충은 대상이 없으면 한가운데에서 작게 부딪힌다.
     // - 충: 두 받침대 끝자락에서 붉은 번개가 가운데로 달려가 한가운데에서 부딪힌다. 삼합·육합보다 훨씬 큰 붉은 임팩트 + 화면 흔들림.
     public sealed partial class RokGame
     {
@@ -24,6 +26,7 @@ namespace Rok
         SpriteRenderer clashBurst, clashRing, clashRing2, clashGlow;
         float clashImpactT = -1f, shakeT = -1f;
         Vector2 clashImpactAt; // 충 임팩트가 터지는 곳 (가운데 보스 또는 길 위 현상금 보스)
+        float clashImpactScale = 1f; // 대상이 없을 때는 작게
 
         void SetupTrine()
         {
@@ -90,8 +93,8 @@ namespace Rok
             trineBurstR[k].color = c;
         }
 
-        // 공격 대상 자리(월드): 회색 칸 0~7, 8 = 가운데 보스, 9 = 길 위 현상금 보스(움직이므로 그때그때)
-        Vector2 TargetPos(int target) => target == 8 ? BossCenter() : target == 9 ? BountyCenter() : EliteCenter(target);
+        // 공격 대상 자리(월드): 회색 칸 0~7, 8 = 가운데 보스, 9 = 길 위 현상금 보스(움직이므로 그때그때), -1 = 대상 없음(한가운데)
+        Vector2 TargetPos(int target) => target == 8 || target < 0 ? BossCenter() : target == 9 ? BountyCenter() : EliteCenter(target);
 
         // 이번 틱 연결 공격 기록을 연출로 바꾼다
         void QueueTrine()
@@ -101,9 +104,11 @@ namespace Rok
             {
                 var sh = shots[i];
                 if (!LinkShown(sh.link)) continue; // 동물이 아직 안 나타났으면 공격 연출 없음
+                int kind = RokRun.LinkKind(sh.link);
+                if (kind == RokRun.KindHarmony) { StartHarmony(sh.link, sh.target, sh.kill); continue; } // 육합은 RokGame.Harmony
                 linkFxT[sh.link] = 0f;
                 linkFxTarget[sh.link] = sh.target;
-                if (RokRun.LinkKind(sh.link) == RokRun.KindClash) continue; // 충은 부딪힐 때 터진다
+                if (kind == RokRun.KindClash || sh.target < 0) continue; // 충은 부딪힐 때 터진다, 대상이 없으면 터짐 없음
                 Burst(TargetPos(sh.target), layout.trineBurstSize * pxToWorld * (sh.kill ? 1.8f : 1f), Color.white);
             }
         }
@@ -132,6 +137,7 @@ namespace Rok
             for (int g = 0; g < 16; g++)
             {
                 var m = RokRun.Links[g];
+                if (RokRun.LinkKind(g) == RokRun.KindHarmony) continue; // 육합은 번개가 아니라 RokGame.Harmony
                 bool clash = RokRun.LinkKind(g) == RokRun.KindClash;
                 float dur = clash ? layout.clashSeconds : life;
                 bool on = linkFxT[g] >= 0f && linkFxT[g] < dur;
@@ -157,7 +163,13 @@ namespace Rok
                         float w = thick * layout.clashThick * StageThick(m[k]);
                         Bolt(trineBeam[g * 3 + k], trineCoreR[g * 3 + k], from, to, w, red, frame + k, alpha);
                     }
-                    if (t - dt < travel && t >= travel) { clashImpactT = 0f; shakeT = 0f; clashImpactAt = center; } // 부딪힘
+                    if (t - dt < travel && t >= travel)
+                    {
+                        // 부딪힘: 보스가 있으면 큰 임팩트 + 화면 흔들림, 대상이 없으면 작게(흔들림 없음)
+                        clashImpactT = 0f; clashImpactAt = center;
+                        clashImpactScale = linkFxTarget[g] >= 0 ? 1f : layout.clashIdleScale;
+                        if (linkFxTarget[g] >= 0) shakeT = 0f;
+                    }
                     continue;
                 }
 
@@ -174,7 +186,8 @@ namespace Rok
                     Bolt(trineBeam[g * 3 + k], trineCoreR[g * 3 + k], EdgeToward(s0, c1), EdgeToward(s1, c0),
                          thick * (StageThick(s0) + StageThick(s1)) * .5f, mix, frame + k, alpha2);
                 }
-                // 고급 몬스터와 가장 가까운 받침대에서 내리꽂는 번개
+                // 고급 몬스터와 가장 가까운 받침대에서 내리꽂는 번개 (대상이 없으면 받침대끼리만)
+                if (linkFxTarget[g] < 0) continue;
                 Vector2 target = TargetPos(linkFxTarget[g]);
                 int near = m[0]; float nd = float.MaxValue;
                 foreach (var s in m) { float d = (SeatCenter(s) - target).sqrMagnitude; if (d < nd) { nd = d; near = s; } }
@@ -183,7 +196,7 @@ namespace Rok
             }
 
             // 충 임팩트: 한가운데에서 크게 터지는 붉은 빛·고리 두 겹
-            float size = layout.clashImpactSize * pxToWorld;
+            float size = layout.clashImpactSize * pxToWorld * clashImpactScale;
             if (clashImpactT >= 0f)
             {
                 clashImpactT += dt;

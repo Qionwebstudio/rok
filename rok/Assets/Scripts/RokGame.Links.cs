@@ -250,7 +250,7 @@ namespace Rok
             if (dragN == 1)
             {
                 int g = RokRun.PairLink(dragSeats[0], t);
-                if (g < 0) return; // 아무 관계 없는 짝
+                if (g < 0 || !run.CanLink(g)) return; // 아무 관계 없는 짝, 또는 아직 이을 수 없음(동물 없음·삼합은 왕 전)
                 dragLink = g;
                 dragSeats[dragN++] = t;
             }
@@ -268,7 +268,7 @@ namespace Rok
                 for (int t = 0; t < 12; t++)
                 {
                     int g = RokRun.PairLink(dragSeats[0], t);
-                    if (g < 0) continue;
+                    if (g < 0 || !run.CanLink(g)) continue;
                     var kc = KindColors[RokRun.LinkKind(g)];
                     SeatRing(t, new Color(kc.r, kc.g, kc.b, .35f + .25f * pulse), 4f * s);
                     KindLabel(t, RokRun.LinkKind(g), new Color(kc.r, kc.g, kc.b, .8f), s);
