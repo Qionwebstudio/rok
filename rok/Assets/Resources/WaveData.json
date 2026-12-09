@@ -106,10 +106,16 @@
   "bountyLifeLoss": [3, 3, 3, 4, 4, 5],
   "bountyCoinsBase": 30,
   "bountyCoinsPerYear": 2,
-  "guardianOn": false,
+  "guardianOn": true,
   "guardianCenterStage": 2,
   "guardianSideStage": 1,
   "guardianInterval": 2,
   "guardianRange": 0.125,
-  "guardianDamage": 0.3
+  "guardianDamage": 0.5,
+  "wardStage": 1,
+  "wardRange": 0.125,
+  "wardSlow": 0.3,
+  "wardHaste": 0.15,
+  "wardLinkBonus": 0.2,
+  "wardLife": 1
 }

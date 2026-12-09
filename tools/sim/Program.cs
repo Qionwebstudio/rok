@@ -22,7 +22,7 @@ static class Program
             data = System.Text.Json.JsonSerializer.Deserialize<WaveData>(baseObj.ToJsonString(), opt);
         }
         int clear = 0; long yearSum = 0; int[] yearHist = new int[61];
-        double lvSum = 0; int guardianSum = 0; long lifeSum = 0, bossKill = 0, bossFail = 0, eliteKill = 0; long pillar3 = 0, pillar4 = 0; int p3n = 0, p4n = 0; int[] stageCount = new int[4]; int multSum = 0, summons = 0, jackpots = 0;
+        double lvSum = 0; int guardianSum = 0, wardSum = 0; long lifeSum = 0, bossKill = 0, bossFail = 0, eliteKill = 0; long pillar3 = 0, pillar4 = 0; int p3n = 0, p4n = 0; int[] stageCount = new int[4]; int multSum = 0, summons = 0, jackpots = 0;
         for (int g = 0; g < games; g++)
         {
             var rng = new Random(g * 7919 + 1);
@@ -68,6 +68,8 @@ static class Program
                     run.Summon(draw);
                     summons++; multSum += run.lastMultiplier; if (run.lastMultiplier > 1) jackpots++;
                 }
+                // 신수·결계: SACRED=1이면 조합식이 맞는 대로 바로 바친다 (기본은 안 바침)
+                if (sacred) for (int k = 0; k < 4; k++) { if (run.SummonGuardian(k)) guardianSum++; if (run.SummonWard(k)) wardSum++; }
                 run.Tick(draw);
                 if (run.bossResult == 1) bossKill++; else if (run.bossResult == 2) bossFail++;
                 if (run.bountyResult == 1) bossKill++; else if (run.bountyResult == 2) bossFail++;
@@ -77,7 +79,6 @@ static class Program
             int y = run.cleared ? 61 : run.year;
             if (run.cleared) clear++;
             yearSum += Math.Min(y, 60); yearHist[Math.Min(y, 60)]++;
-            for (int k = 0; k < 4; k++) if (run.guardians[k]) guardianSum++;
             for (int s = 0; s < 12; s++) { lvSum += run.seatLevel[s]; int st = run.Stage(s); if (st >= 0) stageCount[st]++; }
         }
         Console.WriteLine($"전략 {strategy} · {games}판 · 클리어 {100.0 * clear / games:F1}% · 평균 도달 {1.0 * yearSum / games:F1}년");
@@ -86,11 +87,13 @@ static class Program
         Console.WriteLine($"기둥 연 해 평균: 3번째 {(p3n > 0 ? 1.0 * pillar3 / p3n : 0):F1}({100.0 * p3n / games:F0}%) 4번째 {(p4n > 0 ? 1.0 * pillar4 / p4n : 0):F1}({100.0 * p4n / games:F0}%)");
         Console.WriteLine($"판당 소환 {1.0 * summons / games:F1}번 · 소환 평균 배수 {1.0 * multSum / summons:F2} · 배수 붙은 소환 {100.0 * jackpots / summons:F1}%");
         string h = ""; for (int i = 1; i <= 60; i += 5) { int c = 0; for (int k = i; k < i + 5 && k <= 60; k++) c += yearHist[k]; h += $"{i}~{i+4}:{c} "; }
+        Console.WriteLine($"판당 신수 {1.0 * guardianSum / games:F2} · 결계 {1.0 * wardSum / games:F2} (SACRED={(sacred ? 1 : 0)})");
         Console.WriteLine("끝난 해 분포 " + h);
     }
 
     // 3번째 기둥 비용을 모으기 시작하는 해, 4번째 기둥 비용을 모으기 시작하는 해 (환경 변수, 없으면 1·99)
     static int saveFrom = int.TryParse(Environment.GetEnvironmentVariable("SAVE_FROM"), out var v) ? v : 1;
+    static bool sacred = Environment.GetEnvironmentVariable("SACRED") == "1";
     static int save4From = int.TryParse(Environment.GetEnvironmentVariable("SAVE4_FROM"), out var v4) ? v4 : 99;
 
     static void Links(RokRun r)

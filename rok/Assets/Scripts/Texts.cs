@@ -21,6 +21,10 @@ namespace Rok
         public const string CoinFormat = "엽전 {0}";
         public const string Free = "무료";      // 리롤 비용 자리: 소환마다 처음 2번
         public static readonly string[] GuardianNames = { "현무", "청룡", "주작", "백호" }; // 북·동·남·서
+        public static readonly string[] WardNames = { "간 결계", "손 결계", "곤 결계", "건 결계" }; // 동북·동남·서남·서북
+        public static readonly string[] WardHanja = { "艮", "巽", "坤", "乾" };
+        public const string GuardianSummonFormat = "{0} 강림";
+        public const string WardSummonFormat = "{0}";
         public const string Lost = "패배";
         public const string Cleared = "육십갑자 완주";
         public const string Retry = "다시";

@@ -666,6 +666,7 @@ namespace Rok
                 QueueTrine();
                 QueueCenter();
                 QueueGuardians();
+                QueueSacred();
                 if (run.spawnedThisTick > 0) pulse = layout.pulseSeconds;
             }
             if (guard >= 20) acc = 0f;
@@ -944,6 +945,7 @@ namespace Rok
             hudStyle.fontSize = Mathf.RoundToInt(42 * s);
             bigStyle.fontSize = Mathf.RoundToInt(110 * s);
             buttonStyle.fontSize = Mathf.RoundToInt(48 * s);
+            HandleSacredTap(); // 신수·결계 칸 누르기
             HandleDrag(); // 동물끼리 끌어 잇기 (버튼보다 먼저 손가락을 받는다)
 
             int left = Mathf.CeilToInt(run.YearLeft);
@@ -979,6 +981,7 @@ namespace Rok
 
             DrawLevels(s);
             DrawCenterBars(s);
+            DrawSacred(s);
             DrawPentagonLabels();
             DrawPopup(s);
             DrawBoard(s);

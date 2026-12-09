@@ -102,15 +102,19 @@ namespace Rok
         public int[] bountyLifeLoss = { 3, 3, 3, 4, 4, 5 };
         public int bountyCoinsBase = 30, bountyCoinsPerYear = 2; // 현상금 = 기본 + 해 × 이 값
 
-        // 신수 (지지 방합은 전통, 신수 소환·공격은 게임이 만든 규칙). 2026-12-09 회색 칸을 고급 몬스터가 쓰게 되어 꺼 둠.
-        public bool guardianOn = false;
-        // 방합 가운데 자리가 guardianCenterStage(왕) 이상, 양옆 두 자리가 guardianSideStage(성체) 이상이면 신수가 나온다.
+        // 신수 (지지 방합은 전통, 신수 소환·공격은 게임이 만든 규칙). 2026-12-09 동물을 바쳐 소환하는 조합식으로 다시 켬(신수·결계가 앉은 칸은 고급 몬스터가 안 나옴).
+        public bool guardianOn = true;
+        // 신수 조합식: 방합 가운데 자리가 딱 guardianCenterStage(왕), 양옆 두 자리가 딱 guardianSideStage(성체)일 때 회색 칸을 눌러 세 동물을 바친다.
         // 신수는 자기 방위의 길(가운데 자리 각도에서 앞뒤 guardianRange)을 지나는 몬스터를 guardianInterval초마다 모두 친다.
         public int guardianCenterStage = 2;
         public int guardianSideStage = 1;
         public float guardianInterval = 2f;
         public float guardianRange = 0.125f;   // 길 한 바퀴 비율 (세 자리 몫 = 0.125)
-        public float guardianDamage = 0.3f;    // 피해 = 가운데 자리 한 번 공격 피해 × 이 값
+        public float guardianDamage = 0.5f;    // 피해 = 바친 세 동물 한 번 공격 피해 합 × 이 값
+        // 대각선 결계: 양옆 두 자리가 딱 wardStage(성체)일 때 두 동물을 바친다. 간 = 길 감속, 손 = 공격 빠르게, 곤 = 해마다 라이프, 건 = 연결 피해
+        public int wardStage = 1;
+        public float wardRange = 0.125f, wardSlow = 0.3f, wardHaste = 0.15f, wardLinkBonus = 0.2f;
+        public int wardLife = 1;
     }
 
     // 길 위 몬스터 한 마리
@@ -169,6 +173,8 @@ namespace Rok
         public int kills;
         public bool[] guardians = new bool[4];                    // 방합마다 신수가 나왔는지 (북 현무·동 청룡·남 주작·서 백호)
         public float[] guardianCooldown = new float[4];
+        public float[] guardianPower = new float[4];              // 신수 한 번 공격 피해 (바칠 때 정해짐)
+        public bool[] wards = new bool[4];                        // 대각선 결계 (0 동북 간·1 동남 손·2 서남 곤·3 서북 건)
         public int life;                                          // 라이프 (0이면 패배)
         public float overflowTime;                                // 몬스터가 넘친 채로 지난 시간
         // 연결 16개(Links 순서)가 켜졌는지, 다음 공격까지 남은 시간(-1 = 안 갖춰짐)
@@ -205,6 +211,7 @@ namespace Rok
         // 연출용: 이번 틱에 공격한 신수 번호, 신수에 맞은 몬스터(seat = 신수 번호)
         [NonSerialized] public readonly List<int> guardianFired = new List<int>();
         [NonSerialized] public readonly List<Shot> guardianHits = new List<Shot>();
+        [NonSerialized] public readonly List<int> cellCleared = new List<int>(); // 연출용: 신수·결계가 내려앉으며 고급 몬스터를 처치한 칸
 
         // draw(n): 0~n-1 난수
         public RokRun(WaveData data, Func<int, int> draw)
@@ -495,7 +502,7 @@ namespace Rok
                 // 현상금 보스도 길 위 몬스터처럼 차례(id)대로 맞는다
                 bool bounty = bountyOn && LapDistance(bountyLap, at) <= data.attackRange && (target == null || bountyId < target.id);
                 if (target == null && !bounty) continue;
-                seatCooldown[s] += data.attackInterval * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
+                seatCooldown[s] += data.attackInterval / (wards[WardWind] ? 1f + data.wardHaste : 1f) * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
                 if (seatCooldown[s] < 0f) seatCooldown[s] = 0f;
                 if (bounty)
                 {
@@ -619,6 +626,7 @@ namespace Rok
                 float dmg = sum * (kind == KindTrine ? data.trineDamage : kind == KindClash ? data.clashDamage : data.harmonyDamage);
                 // 정면 보너스: 고급 몬스터가 연결 동물 바로 앞쪽 칸(linkFacingAngle도 이내)이면 피해 ×linkFacingBonus
                 if (target < 8 && SlotAngle(g, target) <= data.linkFacingAngle + .01f) dmg *= data.linkFacingBonus;
+                if (wards[WardHeaven]) dmg *= 1f + data.wardLinkBonus; // 건(하늘) 결계
                 bool kill;
                 if (target == 8)
                 {
@@ -700,12 +708,12 @@ namespace Rok
                 for (int i = 0; i < n; i++)
                 {
                     int empty = 0;
-                    for (int k = 0; k < 8; k++) if (eliteKind[k] < 0) empty++;
+                    for (int k = 0; k < 8; k++) if (eliteKind[k] < 0 && !CellTaken(k)) empty++;
                     if (empty == 0) break;
                     int pick = draw(empty);
                     for (int k = 0; k < 8; k++)
                     {
-                        if (eliteKind[k] >= 0 || pick-- > 0) continue;
+                        if (eliteKind[k] >= 0 || CellTaken(k) || pick-- > 0) continue;
                         eliteKind[k] = draw(3);
                         eliteHp[k] = eliteMaxHp[k] = MonsterHp(year) * data.eliteHpMult;
                         eliteTimer[k] = data.eliteHealInterval;
@@ -778,32 +786,81 @@ namespace Rok
             }
         }
 
-        // 지지 방합과 신수: 북 亥子丑 현무, 동 寅卯辰 청룡, 남 巳午未 주작, 서 申酉戌 백호. 가운데(1번)가 왕, 양옆이 성체 이상.
+        // 지지 방합과 신수: 북 亥子丑 현무, 동 寅卯辰 청룡, 남 巳午未 주작, 서 申酉戌 백호. 1번이 가운데.
         public static readonly int[][] Directions = { new[] { 11, 0, 1 }, new[] { 2, 3, 4 }, new[] { 5, 6, 7 }, new[] { 8, 9, 10 } };
+        // 대각선 결계: 회색 대각선 칸 양옆 두 자리(계절 끝 + 다음 계절 시작). 0 동북 간(丑寅), 1 동남 손(辰巳), 2 서남 곤(未申), 3 서북 건(戌亥)
+        public static readonly int[][] Corners = { new[] { 1, 2 }, new[] { 4, 5 }, new[] { 7, 8 }, new[] { 10, 11 } };
+        public const int WardStop = 0, WardWind = 1, WardEarth = 2, WardHeaven = 3;
+        public static int GuardianCell(int g) => g * 2;  // 신수가 앉는 회색 칸 (북 0·동 2·남 4·서 6)
+        public static int WardCell(int c) => c * 2 + 1;   // 결계가 서는 회색 칸 (동북 1·동남 3·서남 5·서북 7)
 
-        public bool GuardianReady(int g)
+        // 신수 조합식(2026-12-09 사용자 결정): 가운데가 딱 왕, 양옆이 딱 성체. 영수는 바칠 수 없다(단계가 정확히 맞아야 함).
+        public bool CanSummonGuardian(int g)
         {
+            if (!Playing || !data.guardianOn || g < 0 || g >= 4 || guardians[g]) return false;
             var d = Directions[g];
-            return Stage(d[1]) >= data.guardianCenterStage && Stage(d[0]) >= data.guardianSideStage && Stage(d[2]) >= data.guardianSideStage;
+            return Stage(d[1]) == data.guardianCenterStage && Stage(d[0]) == data.guardianSideStage && Stage(d[2]) == data.guardianSideStage;
         }
 
-        // 신수: 조건이 처음 갖춰지면 나와서(단계는 내려가지 않아 계속 남는다) 자기 방위 길의 몬스터를 간격마다 모두 친다.
+        // 결계 조합식: 양옆 두 자리가 딱 성체(영수·왕·새끼는 안 됨)
+        public bool CanSummonWard(int c)
+        {
+            if (!Playing || !data.guardianOn || c < 0 || c >= 4 || wards[c]) return false;
+            foreach (var s in Corners[c]) if (Stage(s) != data.wardStage) return false;
+            return true;
+        }
+
+        // 신수 소환: 방합 세 동물을 바친다(자리가 비고 연결도 끊긴다). 신수는 이 판 끝까지 남고, 피해는 바친 세 동물 피해 합 × guardianDamage.
+        public bool SummonGuardian(int g)
+        {
+            if (!CanSummonGuardian(g)) return false;
+            float sum = 0f;
+            foreach (var s in Directions[g]) { sum += Damage(s); Sacrifice(s); }
+            guardians[g] = true;
+            guardianPower[g] = sum * data.guardianDamage;
+            guardianCooldown[g] = data.guardianInterval;
+            ClearCell(GuardianCell(g));
+            return true;
+        }
+
+        // 결계 세우기: 두 동물을 바친다. 결계는 이 판 끝까지 남는다.
+        public bool SummonWard(int c)
+        {
+            if (!CanSummonWard(c)) return false;
+            foreach (var s in Corners[c]) Sacrifice(s);
+            wards[c] = true;
+            ClearCell(WardCell(c));
+            return true;
+        }
+
+        // 바친 자리는 비운다(다시 소환하면 새끼·공명 성체부터)
+        void Sacrifice(int s)
+        {
+            seats[s] = 0; seatLevel[s] = 0; seatExp[s] = 0; seatCooldown[s] = 0f;
+        }
+
+        // 신수·결계가 내려앉는 칸의 고급 몬스터는 단번에 처치(엽전도 준다)
+        void ClearCell(int k)
+        {
+            if (eliteKind[k] < 0) return;
+            eliteKind[k] = -1;
+            coins += data.eliteCoins;
+            cellCleared.Add(k);
+        }
+
+        // 신수나 결계가 차지한 칸 (고급 몬스터가 나오지 않음)
+        public bool CellTaken(int k) => k % 2 == 0 ? guardians[k / 2] : wards[k / 2];
+
+        // 신수: 자기 방위 길의 몬스터를 간격마다 모두 친다.
         void Guardians()
         {
             for (int g = 0; g < 4; g++)
             {
-                if (!guardians[g])
-                {
-                    if (!GuardianReady(g)) continue;
-                    guardians[g] = true;
-                    guardianCooldown[g] = data.guardianInterval;
-                    continue;
-                }
+                if (!guardians[g]) continue;
                 guardianCooldown[g] -= data.tick;
                 if (guardianCooldown[g] > 1e-4f) continue;
                 guardianCooldown[g] += data.guardianInterval;
-                var d = Directions[g];
-                float at = d[1] / 12f, dmg = data.guardianDamage * Damage(d[1]);
+                float at = Directions[g][1] / 12f, dmg = guardianPower[g];
                 bool any = false;
                 for (int i = monsters.Count - 1; i >= 0; i--)
                 {
@@ -819,6 +876,9 @@ namespace Rok
                 if (any) guardianFired.Add(g);
             }
         }
+
+        // 간(산) 결계: 동북 칸 방향 길(앞뒤 wardRange)에서 몬스터가 느려진다
+        float MoveFactor(float lap) => wards[WardStop] && LapDistance(lap, 45f / 360f) <= data.wardRange ? 1f - data.wardSlow : 1f;
 
         // 소환문 위치(길 비율): 1년차는 子 앞(맨 위), 해마다 시계 방향으로 한 자리(1/12)씩 옮긴다.
         public static float GateLap(int year) => ((year - 1) % 12) / 12f;
@@ -860,6 +920,7 @@ namespace Rok
             bossResult = bountyResult = lifeLost = 0;
             guardianFired.Clear();
             guardianHits.Clear();
+            cellCleared.Clear();
             if (lost || cleared) return;
             tickCount++;
 
@@ -870,7 +931,7 @@ namespace Rok
             for (int i = 0; i < monsters.Count; i++)
             {
                 var m = monsters[i];
-                m.lap += step;
+                m.lap += step * MoveFactor(m.lap);
                 if (m.lap >= 1f) m.lap -= 1f;
             }
             if (bountyOn)
@@ -921,6 +982,7 @@ namespace Rok
                 year++;
                 waveTime = 0f;
                 coins += Income(year);
+                if (wards[WardEarth]) life = Math.Min(data.startLife, life + data.wardLife); // 곤(땅) 결계
                 spawned = 0;
                 yearEventDone = false;
             }
