@@ -73,6 +73,7 @@ namespace Rok
         public float clashSeconds, clashTravel, clashThick, clashImpactSize, clashImpactSeconds, clashShake, clashShakeSeconds;
         // 고급 몬스터(회색 칸)·보스(가운데): 위치(길 반지름 비율), 키(전장 px), 종류 색(치유·수호·저주 r,g,b), 그림 번호(enemies)
         public float eliteRing, eliteHeight, eliteWaveSeconds, bossHeight, bossAppearSeconds;
+        public float bountyHeight; // 길 위 현상금 보스 키(전장 px, 0이면 일반 몬스터의 1.6배)
         public float[] eliteColors;
         public int[] eliteEnemy, bossEnemy; // 고급 몬스터 치유·수호·저주 / 현상금 보스·보스
         // 아래 넷은 원판 값에서 계산한다(ArenaDerive)

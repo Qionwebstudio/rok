@@ -16,6 +16,11 @@ namespace Rok
         SpriteRenderer bossR, bossAura;
         int bossShown = -1;
         float bossAppearT = -1f, bossHitT = -1f;
+        // 길 위 현상금 보스 (2026-12-09 사용자 요청: 일반 몬스터 길에 등장, 머리 위에 제한시간·체력 막대)
+        SpriteRenderer bountyR, bountyAura;
+        bool bountyShown;
+        float bountyAppearT = -1f, bountyHitT = -1f;
+        Vector2 bountyLastFoot;
         Color[] eliteColor;
         // 저주: 자리마다 어둠 기운 + 연기 3개
         readonly SpriteRenderer[] curseAura = new SpriteRenderer[12];
@@ -51,7 +56,9 @@ namespace Rok
                 eliteWaveT[k] = eliteHitT[k] = -1f;
             }
             bossAura = MakeFx("BossAura", softDot, -2880);
-            bossR = MakeFx("Boss", bossSprites[0], -2865);
+            bossR = MakeFx("Boss", bossSprites[1], -2865);
+            bountyAura = MakeFx("BountyAura", softDot, 0);
+            bountyR = MakeFx("Bounty", FootSprite(layout.enemies[layout.bossEnemy[0] % layout.enemies.Length], BountyHeightPx), 0);
             for (int s = 0; s < 12; s++) curseAura[s] = MakeFx("CurseAura", softDot, 0);
             for (int i = 0; i < curseSmoke.Length; i++) curseSmoke[i] = MakeFx("CurseSmoke", softDot, 0);
             for (int i = 0; i < HealPool; i++) { healR[i] = MakeFx("HealMote", softDot, 2970); healT[i] = -1f; }
@@ -76,6 +83,21 @@ namespace Rok
 
         Vector2 BossCenter() => FieldToWorld(layout.pathCx, layout.pathCy);
 
+        // 현상금 보스 키(전장 px). Layout.json bountyHeight가 없으면 일반 몬스터의 1.6배.
+        float BountyHeightPx => layout.bountyHeight > 0f ? layout.bountyHeight : layout.monsterHeight * 1.6f;
+
+        // 현상금 보스 발끝(월드): 일반 몬스터처럼 길 위, 틱 사이를 이어 그린다. 사라진 뒤에는 마지막 자리.
+        Vector2 BountyFoot()
+        {
+            if (!run.bountyOn) return bountyLastFoot;
+            float ahead = (run.lost || run.cleared) ? 0f : acc / Mathf.Max(.1f, run.data.bountyLapSeconds);
+            bountyLastFoot = PathPoint(run.bountyLap + ahead) - new Vector2(0f, layout.monsterFoot * BountyHeightPx * pxToWorld);
+            return bountyLastFoot;
+        }
+
+        // 현상금 보스 몸 가운데 (공격·충이 닿는 곳)
+        Vector2 BountyCenter() => BountyFoot() + new Vector2(0f, BountyHeightPx * pxToWorld * .5f);
+
         void ShowCenterText(string text, Color c)
         {
             centerText = text; centerColor = c; centerT = 0f;
@@ -88,7 +110,7 @@ namespace Rok
             for (int i = 0; i < shots.Count; i++)
             {
                 int t = shots[i].target;
-                if (t == 8) bossHitT = 0f; else if (t >= 0 && t < 8) eliteHitT[t] = 0f;
+                if (t == 8) bossHitT = 0f; else if (t == 9) bountyHitT = 0f; else if (t >= 0 && t < 8) eliteHitT[t] = 0f;
             }
             var heals = run.eliteHeals;
             for (int i = 0; i < heals.Count; i++)
@@ -102,10 +124,15 @@ namespace Rok
                     healT[k] = 0f; healMonster[k] = list[m].id; healX[k] = ((m * 37) % 11 - 5) * .1f;
                 }
             }
-            if (run.bossResult == 1)
-                ShowCenterText(run.bossCoins > 0 ? string.Format(Texts.BountyRewardFormat, run.bossCoins) : Texts.BossDown, Gold);
+            if (run.bossResult == 1) ShowCenterText(Texts.BossDown, Gold);
+            if (run.bountyResult == 1)
+            {
+                ShowCenterText(string.Format(Texts.BountyRewardFormat, run.bossCoins), Gold);
+                Burst(BountyCenter(), BountyHeightPx * pxToWorld * 1.8f, Gold);
+            }
+            if (run.bountyResult == 2) Burst(BountyCenter(), BountyHeightPx * pxToWorld * 1.4f, new Color(.5f, .3f, .3f)); // 시간 초과: 사라짐
             if (run.lifeLost > 0) ShowCenterText(string.Format(Texts.LifeLossFormat, run.lifeLost), new Color(1f, .35f, .3f));
-            if (run.bossResult == 2) shakeT = 0f;
+            if (run.bossResult == 2 || run.bountyResult == 2) shakeT = 0f;
         }
 
         void DrawCenter(float dt)
@@ -174,6 +201,7 @@ namespace Rok
             }
 
             DrawBoss(dt);
+            DrawBounty(dt);
             DrawCurse();
             DrawShields();
             DrawHeals(dt);
@@ -212,6 +240,43 @@ namespace Rok
             bossAura.transform.position = c;
             bossAura.transform.localScale = new Vector3(az, az * .85f, 1f);
             bossAura.color = new Color(glowC.r, glowC.g, glowC.b, .6f + .2f * pulse);
+        }
+
+        // 길 위 현상금 보스: 일반 몬스터처럼 길을 돌고(아래쪽이 앞에), 발밑에 금빛 기운. 맞으면 붉게, 시간이 얼마 안 남으면 붉게 깜빡.
+        void DrawBounty(float dt)
+        {
+            bool on = run.bountyOn;
+            if (on && !bountyShown) bountyAppearT = 0f;
+            bountyShown = on;
+            if (!on) { bountyR.enabled = bountyAura.enabled = false; return; }
+            Vector2 foot = BountyFoot();
+            float h = BountyHeightPx * pxToWorld, scale = 1f;
+            if (bountyAppearT >= 0f)
+            {
+                bountyAppearT += dt;
+                float p = Mathf.Clamp01(bountyAppearT / layout.bossAppearSeconds);
+                scale = p < .7f ? Mathf.Lerp(0f, 1.15f, p / .7f) : Mathf.Lerp(1.15f, 1f, (p - .7f) / .3f);
+                if (p >= 1f) bountyAppearT = -1f;
+            }
+            int order = -(int)(foot.y * 100f);
+            bountyR.enabled = bountyAura.enabled = true;
+            bountyR.sortingOrder = order;
+            bountyR.transform.position = foot;
+            bountyR.transform.localScale = new Vector3(scale, scale, 1f);
+            float ahead = (run.lost || run.cleared) ? 0f : acc / Mathf.Max(.1f, run.data.bountyLapSeconds);
+            bool movingRight = Mathf.Cos((run.bountyLap + ahead) * Mathf.PI * 2f) > 0f;
+            bountyR.flipX = layout.enemiesFaceLeft ? movingRight : !movingRight;
+            Color body = new Color(1f, .92f, .7f);
+            if (bountyHitT >= 0f) { bountyHitT += dt; if (bountyHitT > .3f) bountyHitT = -1f; }
+            if (bountyHitT >= 0f || run.tickCount - run.bountyLastHit < 2) body = new Color(1f, .45f, .4f);
+            if (run.bountyTime < 8f) body = Color.Lerp(body, new Color(1f, .3f, .3f), .5f + .5f * Mathf.Sin(Time.time * 12f));
+            bountyR.color = body;
+            float pulse = .5f + .5f * Mathf.Sin(Time.time * 2.2f);
+            float az = h * (1.3f + .15f * pulse) * scale;
+            bountyAura.sortingOrder = order - 1;
+            bountyAura.transform.position = foot + new Vector2(0f, h * .35f);
+            bountyAura.transform.localScale = new Vector3(az, az * .8f, 1f);
+            bountyAura.color = new Color(1f, .8f, .3f, .55f + .2f * pulse);
         }
 
         // 저주 받은 동물: 몸 뒤 검보라 기운 + 피어오르는 연기 3개 (계속)
@@ -324,6 +389,21 @@ namespace Rok
                 int sec = Mathf.Clamp(Mathf.CeilToInt(run.bossTime), 0, secondsText.Length - 1);
                 Shadowed(new Rect(r.x, r.y - 38 * s, w, 36 * s), run.bossKind == 0 ? Texts.Bounty : Texts.Boss, smallStyle, run.bossKind == 0 ? Gold : new Color(1f, .5f, .45f), 2f * s);
                 Shadowed(new Rect(r.x, r.yMax + 2 * s, w, 36 * s), secondsText[sec], smallStyle, run.bossTime < 8f ? new Color(1f, .4f, .35f) : Color.white, 2f * s);
+                smallStyle.fontSize = Mathf.RoundToInt(34 * s);
+            }
+            // 길 위 현상금 보스: 머리 위에 남은 시간, 그 아래 체력 막대
+            if (run.bountyOn)
+            {
+                float hh = BountyHeightPx * pxToWorld * WorldToGui;
+                var head = GuiPos(BountyFoot()); // 발끝 (화면 좌표)
+                float w = hh * 1.2f, bh = 12f * s;
+                var r = new Rect(head.x - w / 2f, head.y - hh - bh - 8f * s, w, bh);
+                HpBar(r, run.bountyHp / Mathf.Max(1f, run.bountyMaxHp), Gold);
+                smallStyle.fontSize = Mathf.RoundToInt(30 * s);
+                smallStyle.alignment = TextAnchor.MiddleCenter;
+                int sec = Mathf.Clamp(Mathf.CeilToInt(run.bountyTime), 0, secondsText.Length - 1);
+                var tr = new Rect(head.x - 60f * s, r.y - 40f * s, 120f * s, 36f * s);
+                Shadowed(tr, secondsText[sec], smallStyle, run.bountyTime < 8f ? new Color(1f, .4f, .35f) : Gold, 2f * s);
                 smallStyle.fontSize = Mathf.RoundToInt(34 * s);
             }
             if (centerT >= 0f)

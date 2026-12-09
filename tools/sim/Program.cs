@@ -70,6 +70,7 @@ static class Program
                 }
                 run.Tick(draw);
                 if (run.bossResult == 1) bossKill++; else if (run.bossResult == 2) bossFail++;
+                if (run.bountyResult == 1) bossKill++; else if (run.bountyResult == 2) bossFail++;
                 foreach (var ls in run.linkShots) if (ls.kill && ls.target < 8) eliteKill++;
             }
             lifeSum += run.life;
@@ -95,7 +96,7 @@ static class Program
     static void Links(RokRun r)
     {
         int want;
-        if (r.bossKind >= 0) want = RokRun.KindClash;
+        if (r.bossKind >= 0 || r.bountyOn) want = RokRun.KindClash;
         else if (r.EliteCount(0) + r.EliteCount(1) + r.EliteCount(2) > 0)
         {
             bool trineOk = false;

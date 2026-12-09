@@ -83,11 +83,14 @@ namespace Rok
         public float eliteArmor = 0.2f, eliteArmorMax = 0.6f;
         public float eliteCurse = 0.5f, eliteCurseMax = 1.5f, eliteCurseAngle = 45f;
 
-        // 보스 (가운데 음양 문양): bossEvery년마다 보스가 자동으로 나온다(가운데에 현상금 보스가 있으면 끝난 뒤).
+        // 보스 (가운데 음양 문양): bossEvery년마다 보스가 자동으로 나온다. 충으로만 칠 수 있다.
         // 현상금 보스(중간 보스, 잡으면 엽전)는 플레이어가 버튼으로 부른다(2026-12-09 사용자 요청):
         // bountyOffset년, bountyOffset + bossEvery년…마다 한 번씩 부를 수 있게 되고, 안 부른 것은 쌓인다.
-        // 충으로만 칠 수 있다. 제한시간 안에 못 잡으면 라이프가 깎인다(n번째 보스 → bossLifeLoss[n]).
+        // 현상금 보스는 일반 몬스터 길(올해 소환문)에서 나와 길을 돈다(2026-12-09 사용자 요청). 지나가는 자리 동물의 일반 공격과,
+        // 가운데 보스가 없을 때 충이 친다. 길 위 몬스터 수(80)에는 세지 않는다.
+        // 제한시간 안에 못 잡으면 라이프가 깎인다(n번째 보스 → bossLifeLoss[n]).
         public int bossEvery = 10, bountyOffset = 5;
+        public float bountyLapSeconds = 30f; // 현상금 보스가 길 한 바퀴 도는 시간(초, 일반 몬스터보다 느리게)
         // 체력: n번째 보스 → bossHp[n]. 첫 현상금 보스·첫 보스는 약한 충 하나(새끼 둘)로도 잡히게(사용자 요청).
         public float[] bossHp = { 260f, 2000f, 4000f, 7000f, 11000f, 16000f };
         public float[] bountyHp = { 200f, 1000f, 2500f, 5000f, 8000f, 12000f };
@@ -171,11 +174,15 @@ namespace Rok
         // 회색 8칸 고급 몬스터 (위에서 시계 방향 45도마다, -1 = 빈 칸)
         public int[] eliteKind = { -1, -1, -1, -1, -1, -1, -1, -1 };
         public float[] eliteHp = new float[8], eliteMaxHp = new float[8], eliteTimer = new float[8];
-        // 가운데 보스: -1 없음, 0 현상금 보스, 1 보스. bossTier = 몇 번째(0부터), bossTime = 남은 제한시간
+        // 가운데 보스: -1 없음, 1 보스(0은 예전 현상금 보스 자리, 지금은 안 씀). bossTier = 몇 번째(0부터), bossTime = 남은 제한시간
         public int bossKind = -1, bossTier;
         public float bossHp, bossMaxHp, bossTime;
         public int bountyUsed;                                    // 지금까지 부른 현상금 보스 수
         public int bossPendingTier = -1;                          // 가운데가 비기를 기다리는 보스(몇 번째, -1 = 없음)
+        // 길 위 현상금 보스: 있는지, 몇 번째, 길 위치(lap), 체력, 남은 제한시간, 차례 번호(일반 몬스터 id와 같은 순서), 마지막으로 맞은 틱
+        public bool bountyOn;
+        public int bountyTier, bountyId, bountyLastHit = -100;
+        public float bountyLap, bountyHp, bountyMaxHp, bountyTime;
         public bool yearEventDone;                                // 이번 해 고급 몬스터·보스가 나왔는지
 
         [NonSerialized] public WaveData data;
@@ -187,6 +194,7 @@ namespace Rok
         [NonSerialized] public readonly List<LinkShot> linkShots = new List<LinkShot>();
         [NonSerialized] public readonly List<int> eliteHeals = new List<int>();
         [NonSerialized] public int bossResult, lifeLost, bossCoins;
+        [NonSerialized] public int bountyResult; // 이번 틱 현상금 보스 결과: 0 없음, 1 잡음(현상금 = bossCoins), 2 시간 초과
         // 연출용: 마지막 소환에서 기둥마다 동물이 들어간 자리(-1 = 닫힌 기둥)
         [NonSerialized] public readonly int[] lastSummonSeats = { -1, -1, -1, -1 };
         [NonSerialized] public readonly int[] lastSummonExp = new int[4]; // 기둥마다 들어간 경험치(새로 온 동물은 0)
@@ -481,15 +489,35 @@ namespace Rok
                     if (LapDistance(m.lap, at) > data.attackRange) continue;
                     if (target == null || m.id < target.id) target = m; // 먼저 나온 몬스터 먼저
                 }
-                if (target == null) continue;
+                // 현상금 보스도 길 위 몬스터처럼 차례(id)대로 맞는다
+                bool bounty = bountyOn && LapDistance(bountyLap, at) <= data.attackRange && (target == null || bountyId < target.id);
+                if (target == null && !bounty) continue;
                 seatCooldown[s] += data.attackInterval * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
                 if (seatCooldown[s] < 0f) seatCooldown[s] = 0f;
+                if (bounty)
+                {
+                    bountyHp -= Damage(s) * dmgMul;
+                    bountyLastHit = tickCount;
+                    bool down = bountyHp <= 0f;
+                    shots.Add(new Shot { seat = s, lap = bountyLap, kill = down });
+                    if (down) BountyKilled();
+                    continue;
+                }
                 target.hp -= Damage(s) * dmgMul;
                 target.lastHit = tickCount;
                 bool kill = target.hp <= 0f;
                 shots.Add(new Shot { seat = s, lap = target.lap, kill = kill });
                 if (kill) { monsters.Remove(target); Killed(); }
             }
+        }
+
+        // 현상금 보스를 잡으면 현상금(엽전)
+        void BountyKilled()
+        {
+            bountyOn = false;
+            bountyResult = 1;
+            bossCoins = data.bountyCoinsBase + data.bountyCoinsPerYear * year;
+            coins += bossCoins;
         }
 
         // 몬스터를 잡으면 엽전
@@ -580,7 +608,7 @@ namespace Rok
                 linkCooldown[g] -= data.tick;
                 if (linkCooldown[g] > 1e-4f) continue;
                 int kind = LinkKind(g);
-                int target = kind == KindClash ? (bossKind >= 0 ? 8 : -1) : EliteTarget(g);
+                int target = kind == KindClash ? (bossKind >= 0 ? 8 : bountyOn ? 9 : -1) : EliteTarget(g);
                 if (target < 0) { linkCooldown[g] = 0f; continue; }
                 linkCooldown[g] += data.linkInterval;
                 float sum = 0f;
@@ -591,11 +619,14 @@ namespace Rok
                 {
                     bossHp -= dmg;
                     kill = bossHp <= 0f;
-                    if (kill)
-                    {
-                        if (bossKind == 0) { bossCoins = data.bountyCoinsBase + data.bountyCoinsPerYear * year; coins += bossCoins; }
-                        bossKind = -1; bossResult = 1;
-                    }
+                    if (kill) { bossKind = -1; bossResult = 1; }
+                }
+                else if (target == 9)
+                {
+                    bountyHp -= dmg;
+                    bountyLastHit = tickCount;
+                    kill = bountyHp <= 0f;
+                    if (kill) BountyKilled();
                 }
                 else
                 {
@@ -671,13 +702,16 @@ namespace Rok
             if (data.bossEvery > 0 && year % data.bossEvery == 0) bossPendingTier = year / data.bossEvery - 1;
         }
 
-        void StartBoss(int kind, int tier)
+        static float Pick(float[] a, int i) => a[Math.Max(0, Math.Min(i, a.Length - 1))];
+        static int Pick(int[] a, int i, int none) => a == null || a.Length == 0 ? none : a[Math.Max(0, Math.Min(i, a.Length - 1))];
+
+        // 가운데 보스 등장
+        void StartBoss(int tier)
         {
-            bossKind = kind;
+            bossKind = 1;
             bossTier = tier;
-            var hps = kind == 1 ? data.bossHp : data.bountyHp;
-            bossHp = bossMaxHp = hps[Math.Max(0, Math.Min(tier, hps.Length - 1))];
-            bossTime = kind == 1 ? data.bossSeconds : data.bountySeconds;
+            bossHp = bossMaxHp = Pick(data.bossHp, tier);
+            bossTime = data.bossSeconds;
         }
 
         // 지금까지 부를 수 있게 된 현상금 보스 수 - 부른 수
@@ -690,26 +724,26 @@ namespace Rok
             }
         }
 
-        // 가운데가 비어 있고(기다리는 보스도 없고) 부를 현상금 보스가 있으면 부를 수 있다.
-        public bool CanSummonBounty => !lost && !cleared && bossKind < 0 && bossPendingTier < 0 && BountyReady > 0;
+        // 길에 현상금 보스가 없고 부를 현상금 보스가 있으면 부를 수 있다(가운데 보스와 함께 있어도 된다).
+        public bool CanSummonBounty => Playing && !bountyOn && BountyReady > 0;
 
-        // 현상금 보스 부르기 (버튼)
+        // 현상금 보스 부르기 (버튼): 올해 소환문(일반 몬스터가 나오는 곳)에서 나와 길을 돈다.
         public bool SummonBounty()
         {
             if (!CanSummonBounty) return false;
-            StartBoss(0, bountyUsed++);
+            bountyOn = true;
+            bountyTier = bountyUsed++;
+            bountyHp = bountyMaxHp = Pick(data.bountyHp, bountyTier);
+            bountyTime = data.bountySeconds;
+            bountyLap = GateLap(year);
+            bountyId = nextId++;
+            bountyLastHit = -100;
             return true;
         }
 
         // 보스 제한시간이 다 되면 라이프가 깎이고 보스는 사라진다.
-        public int BossLifeLoss
-        {
-            get
-            {
-                var a = bossKind == 1 ? data.bossLifeLoss : data.bountyLifeLoss;
-                return a == null || a.Length == 0 ? 3 : a[Math.Max(0, Math.Min(bossTier, a.Length - 1))];
-            }
-        }
+        public int BossLifeLoss => Pick(data.bossLifeLoss, bossTier, 3);
+        public int BountyLifeLoss => Pick(data.bountyLifeLoss, bountyTier, 3);
 
         // 치유 고급 몬스터: 간격마다 길 위 몬스터 체력을 채운다.
         void EliteHeal()
@@ -808,7 +842,7 @@ namespace Rok
             shots.Clear();
             linkShots.Clear();
             eliteHeals.Clear();
-            bossResult = lifeLost = 0;
+            bossResult = bountyResult = lifeLost = 0;
             guardianFired.Clear();
             guardianHits.Clear();
             if (lost || cleared) return;
@@ -824,6 +858,11 @@ namespace Rok
                 m.lap += step;
                 if (m.lap >= 1f) m.lap -= 1f;
             }
+            if (bountyOn)
+            {
+                bountyLap += dt / Math.Max(.1f, data.bountyLapSeconds);
+                if (bountyLap >= 1f) bountyLap -= 1f;
+            }
 
             while (spawned < WaveCount && waveTime >= data.firstDelay + spawned * data.spawnInterval)
             {
@@ -833,7 +872,7 @@ namespace Rok
                 spawnedThisTick++;
             }
             if (!yearEventDone && waveTime >= data.firstDelay) { yearEventDone = true; YearEvents(draw); }
-            if (bossPendingTier >= 0 && bossKind < 0) { StartBoss(1, bossPendingTier); bossPendingTier = -1; }
+            if (bossPendingTier >= 0 && bossKind < 0) { StartBoss(bossPendingTier); bossPendingTier = -1; }
 
             Attack();
             LinkAttacks();
@@ -846,6 +885,11 @@ namespace Rok
                 bossTime -= dt;
                 if (bossTime <= 0f) { lifeLost += BossLifeLoss; bossKind = -1; bossResult = 2; }
             }
+            if (bountyOn)
+            {
+                bountyTime -= dt;
+                if (bountyTime <= 0f) { lifeLost += BountyLifeLoss; bountyOn = false; bountyResult = 2; }
+            }
             // 몬스터가 넘치면 간격마다 라이프 1
             if (monsters.Count > data.lossCount)
             {
@@ -857,8 +901,8 @@ namespace Rok
 
             if (waveTime >= data.waveSeconds)
             {
-                // 마지막 해는 가운데 보스가 끝나야(잡거나 시간이 다 되어야) 완주
-                if (year >= data.years) { if (bossKind < 0 && bossPendingTier < 0) cleared = true; return; }
+                // 마지막 해는 가운데 보스와 현상금 보스가 끝나야(잡거나 시간이 다 되어야) 완주
+                if (year >= data.years) { if (bossKind < 0 && bossPendingTier < 0 && !bountyOn) cleared = true; return; }
                 year++;
                 waveTime = 0f;
                 coins += Income(year);

@@ -23,6 +23,7 @@ namespace Rok
         // 충 임팩트 (한가운데 하나)
         SpriteRenderer clashBurst, clashRing, clashRing2, clashGlow;
         float clashImpactT = -1f, shakeT = -1f;
+        Vector2 clashImpactAt; // 충 임팩트가 터지는 곳 (가운데 보스 또는 길 위 현상금 보스)
 
         void SetupTrine()
         {
@@ -89,8 +90,8 @@ namespace Rok
             trineBurstR[k].color = c;
         }
 
-        // 공격 대상 자리(월드): 회색 칸 0~7 또는 8 = 가운데 보스
-        Vector2 TargetPos(int target) => target == 8 ? BossCenter() : EliteCenter(target);
+        // 공격 대상 자리(월드): 회색 칸 0~7, 8 = 가운데 보스, 9 = 길 위 현상금 보스(움직이므로 그때그때)
+        Vector2 TargetPos(int target) => target == 8 ? BossCenter() : target == 9 ? BountyCenter() : EliteCenter(target);
 
         // 이번 틱 연결 공격 기록을 연출로 바꾼다
         void QueueTrine()
@@ -143,8 +144,8 @@ namespace Rok
 
                 if (clash)
                 {
-                    // 붉은 번개가 두 받침대 끝자락에서 가운데로 달려가 부딪힌다
-                    Vector2 center = BossCenter();
+                    // 붉은 번개가 두 받침대 끝자락에서 가운데 보스(또는 길 위 현상금 보스)로 달려가 부딪힌다
+                    Vector2 center = TargetPos(linkFxTarget[g]);
                     float travel = layout.clashTravel;
                     float p = Mathf.Clamp01(t / travel);
                     float alpha = t < travel ? 1f : 1f - Mathf.Clamp01((t - travel) / (dur - travel));
@@ -156,7 +157,7 @@ namespace Rok
                         float w = thick * layout.clashThick * StageThick(m[k]);
                         Bolt(trineBeam[g * 3 + k], trineCoreR[g * 3 + k], from, to, w, red, frame + k, alpha);
                     }
-                    if (t - dt < travel && t >= travel) { clashImpactT = 0f; shakeT = 0f; } // 부딪힘
+                    if (t - dt < travel && t >= travel) { clashImpactT = 0f; shakeT = 0f; clashImpactAt = center; } // 부딪힘
                     continue;
                 }
 
@@ -190,7 +191,7 @@ namespace Rok
                 if (q >= 1f) { clashImpactT = -1f; clashBurst.enabled = clashRing.enabled = clashRing2.enabled = clashGlow.enabled = false; }
                 else
                 {
-                    Vector2 c = BossCenter();
+                    Vector2 c = clashImpactAt;
                     clashGlow.enabled = clashBurst.enabled = clashRing.enabled = clashRing2.enabled = true;
                     clashGlow.transform.position = clashBurst.transform.position = clashRing.transform.position = clashRing2.transform.position = c;
                     clashGlow.transform.localScale = Vector3.one * size * (1.6f + .8f * q);

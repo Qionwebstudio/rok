@@ -68,6 +68,7 @@
   "eliteEnemy": [1, 3, 0],
   "bossEnemy": [2, 3],
   "bossHeight": 140,
+  "bountyHeight": 115,
   "bossAppearSeconds": 1.0,
   "trineStageThick": [0.6, 1, 1.6, 2.3],
   "expOrbs": 8,
