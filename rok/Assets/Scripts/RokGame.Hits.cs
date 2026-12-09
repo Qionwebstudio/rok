@@ -2,45 +2,56 @@ using UnityEngine;
 
 namespace Rok
 {
-    // 타격감: 데미지 숫자, 보스가 맞을 때 움찔(흔들림·찌그러짐), 체력 막대가 깎인 만큼 하얗게 남았다 따라 줄어드는 꼬리.
+    // 타격감: 메이플 느낌 데미지 숫자, 보스가 맞을 때 움찔(흔들림·찌그러짐), 체력 막대 꼬리.
+    // 데미지 숫자: 같은 대상을 연달아 치면 숫자가 위로 한 줄씩 쌓이고, 글자마다 위아래로 살짝 엇갈리며 서로 겹치고,
+    // 위는 진한 색·아래는 밝은 색 두 톤에 굵은 어두운 테두리. 처음 크게 튀어나왔다가 잠깐 멈춘 뒤 천천히 솟으며 흐려진다.
     // 숫자는 Layout.json hit*, 움찔은 bossKick*, 꼬리는 hpTrail*. 에디터 Play 중 Layout.json을 저장하면 바로 반영된다(LayoutHotReload).
     public sealed partial class RokGame
     {
-        const int HitPool = 48;
+        const int HitPool = 128;
+        // 숫자 색 종류: 0 일반 공격, 1 삼합, 2 충, 3 육합, 4 처치(마지막 일격). 색은 Layout.json hitTop·hitBottom(종류마다 r,g,b).
+        const int HitNormal = 0, HitKillStyle = 4;
         readonly float[] hitT = new float[HitPool];        // -1 = 빈 칸, 음수가 아닌 값 = 뜬 뒤 지난 시간
-        readonly float[] hitWait = new float[HitPool];     // 뜨기 전 기다림(충 번개가 닿을 때까지)
-        readonly int[] hitTarget = new int[HitPool];       // 8 보스, 9 현상금 보스, 0~7 고급 몬스터
-        readonly float[] hitValue = new float[HitPool];
-        readonly float[] hitX = new float[HitPool];        // 옆으로 흩어짐(-1~1)
+        readonly float[] hitWait = new float[HitPool];     // 뜨기 전 기다림(공격 구슬·충 번개가 닿을 때까지)
+        readonly int[] hitTarget = new int[HitPool];       // 8 보스, 9 현상금 보스, 0~7 고급 몬스터, -1 일반 몬스터(자리 고정)
+        readonly int[] hitKey = new int[HitPool];          // 쌓기 묶음: 같은 대상끼리 (일반 몬스터는 1000 + 차례 번호)
+        readonly int[] hitStack = new int[HitPool];        // 몇 번째 줄 (0 = 맨 아래)
+        readonly int[] hitStyle = new int[HitPool];
         readonly bool[] hitKill = new bool[HitPool];
-        readonly Color[] hitColor = new Color[HitPool];
         readonly Vector2[] hitAt = new Vector2[HitPool];   // 뜬 자리(뜰 때 정함, 그 뒤로는 그 자리에서 솟음)
         readonly string[] hitText = new string[HitPool];
-        int hitNext, hitSerial;
+        int hitNext;
         float bossKickT = -1f, bountyKickT = -1f;
         float bossTrail = 1f, bountyTrail = 1f, bossTrailWait, bountyTrailWait;
 
         void InitHits() { for (int i = 0; i < HitPool; i++) hitT[i] = -1f; }
 
-        void AddHit(int target, float value, bool kill, Color c, float wait)
+        void AddHit(int target, int key, Vector2 at, float value, bool kill, int style, float wait)
         {
             if (value <= 0f) return;
             int k = hitNext; hitNext = (hitNext + 1) % HitPool;
-            hitT[k] = 0f; hitWait[k] = wait; hitTarget[k] = target; hitValue[k] = value; hitKill[k] = kill; hitColor[k] = c;
-            hitX[k] = ((hitSerial++ * 7) % 9 - 4) / 4f;
+            hitT[k] = 0f; hitWait[k] = wait; hitTarget[k] = target; hitKey[k] = key; hitKill[k] = kill;
+            hitStyle[k] = kill ? HitKillStyle : style;
+            hitAt[k] = at;
             hitText[k] = Mathf.Max(1, Mathf.RoundToInt(value)).ToString();
+            hitStack[k] = -1;
             if (wait <= 0f) HitLand(k);
         }
 
-        // 숫자가 뜨는 순간(번개가 닿는 순간): 자리를 정하고 보스를 움찔하게
+        // 숫자가 뜨는 순간(구슬·번개가 닿는 순간): 자리와 쌓일 줄을 정하고 보스를 움찔하게
         void HitLand(int k)
         {
-            hitAt[k] = TargetPos(hitTarget[k]);
+            if (hitTarget[k] >= 0) hitAt[k] = TargetPos(hitTarget[k]);
+            // 같은 대상에 최근(hitStackWindow초 안) 뜬 숫자 수만큼 위로 쌓는다
+            int n = 0;
+            for (int i = 0; i < HitPool; i++)
+                if (i != k && hitT[i] >= 0f && hitStack[i] >= 0 && hitKey[i] == hitKey[k] && hitT[i] < layout.hitStackWindow) n = Mathf.Max(n, hitStack[i] + 1);
+            hitStack[k] = Mathf.Min(n, Mathf.Max(0, layout.hitStackMax - 1));
             if (hitTarget[k] == 8) { bossKickT = 0f; bossHitT = 0f; }
             else if (hitTarget[k] == 9) { bountyKickT = 0f; bountyHitT = 0f; }
         }
 
-        // 이번 틱 기록 → 숫자. 보스·현상금 보스·고급 몬스터만(일반 몬스터는 숫자가 너무 많아 뺀다).
+        // 이번 틱 기록 → 숫자
         void QueueHits()
         {
             var ls = run.linkShots;
@@ -50,11 +61,15 @@ namespace Rok
                 if (sh.target < 0 || !LinkShown(sh.link)) continue;
                 int kind = RokRun.LinkKind(sh.link);
                 float wait = kind == RokRun.KindClash ? layout.clashTravel : 0f; // 충은 번개가 닿을 때
-                AddHit(sh.target, sh.dmg, sh.kill, KindColors[kind], wait);
+                AddHit(sh.target, sh.target, Vector2.zero, sh.dmg, sh.kill, 1 + kind, wait);
             }
             var shots = run.shots;
             for (int i = 0; i < shots.Count; i++)
-                if (shots[i].bounty) AddHit(9, shots[i].dmg, shots[i].kill, Color.white, 0f);
+            {
+                var sh = shots[i];
+                if (sh.bounty) AddHit(9, 9, Vector2.zero, sh.dmg, sh.kill, HitNormal, layout.shotSeconds);
+                else if (layout.hitMonsters) AddHit(-1, 1000 + sh.id, MonsterCenter(sh.lap), sh.dmg, sh.kill, HitNormal, layout.shotSeconds);
+            }
         }
 
         void UpdateHits(float dt)
@@ -98,40 +113,92 @@ namespace Rok
             return new Vector3(1f + s, 1f - s, 1f);
         }
 
-        // OnGUI: 데미지 숫자. 처음 hitPopSeconds 동안 크게 튀어나왔다가 줄고, 위로 솟으며 끝에서 흐려진다.
+        // OnGUI: 데미지 숫자 (메이플 느낌)
         void DrawHits(float s)
         {
             if (Event.current.type != EventType.Repaint) return;
             var st = popupStyle;
             var old = st.normal.textColor;
+            var oldAlign = st.alignment;
+            st.alignment = TextAnchor.UpperLeft;
             for (int k = 0; k < HitPool; k++)
             {
-                if (hitT[k] < 0f || hitWait[k] > 0f) continue;
-                float t = hitT[k], q = t / Mathf.Max(.01f, layout.hitSeconds);
-                bool boss = hitTarget[k] >= 8;
-                float size = (boss ? layout.hitBossSize : layout.hitSize) * (hitKill[k] ? layout.hitKillScale : 1f);
+                if (hitT[k] < 0f || hitWait[k] > 0f || hitStack[k] < 0) continue;
+                float t = hitT[k], life = Mathf.Max(.05f, layout.hitSeconds);
+                int target = hitTarget[k];
+                float size = target >= 8 ? layout.hitBossSize : target >= 0 ? layout.hitSize : layout.hitMonsterSize;
+                if (hitKill[k]) size *= layout.hitKillScale;
+                // 튀어나옴: hitPop배에서 시작해 hitPopSeconds 동안 제 크기로
                 float pop = t < layout.hitPopSeconds ? Mathf.Lerp(layout.hitPop, 1f, t / Mathf.Max(.01f, layout.hitPopSeconds)) : 1f;
-                st.fontSize = Mathf.Max(1, Mathf.RoundToInt(size * pop * s));
-                var p = GuiPos(hitAt[k]);
-                float rise = layout.hitRise * s * (1f - (1f - q) * (1f - q)); // 처음 빠르게, 끝에서 느리게
-                p += new Vector2(hitX[k] * layout.hitSpread * s, -rise - layout.hitOffsetY * s);
+                int font = Mathf.Max(1, Mathf.RoundToInt(size * pop * s));
+                st.fontSize = font;
+                // 움직임: hitHold초 멈췄다가 남은 시간 동안 hitRise만큼 천천히 솟는다
+                float moveQ = Mathf.Clamp01((t - layout.hitHold) / Mathf.Max(.01f, life - layout.hitHold));
+                float rise = layout.hitRise * s * moveQ;
                 float fadeFrom = 1f - layout.hitFade;
-                float a = q < fadeFrom ? 1f : 1f - (q - fadeFrom) / Mathf.Max(.01f, layout.hitFade);
-                var r = new Rect(p.x - 200f * s, p.y - 50f * s, 400f * s, 100f * s);
-                var c = hitColor[k];
-                // 테두리: 어두운 글자를 사방으로 겹쳐 그린다
-                float o = Mathf.Max(1f, layout.hitOutline * s);
-                st.normal.textColor = new Color(0f, 0f, 0f, .85f * a);
-                GUI.Label(new Rect(r.x - o, r.y, r.width, r.height), hitText[k], st);
-                GUI.Label(new Rect(r.x + o, r.y, r.width, r.height), hitText[k], st);
-                GUI.Label(new Rect(r.x, r.y - o, r.width, r.height), hitText[k], st);
-                GUI.Label(new Rect(r.x, r.y + o, r.width, r.height), hitText[k], st);
-                // 처음 hitPopSeconds 동안은 하얗게 번쩍였다가 제 색으로
-                float w = t < layout.hitPopSeconds ? 1f - t / Mathf.Max(.01f, layout.hitPopSeconds) : 0f;
-                st.normal.textColor = new Color(Mathf.Lerp(c.r, 1f, w), Mathf.Lerp(c.g, 1f, w), Mathf.Lerp(c.b, 1f, w), a);
-                GUI.Label(r, hitText[k], st);
+                float q = t / life;
+                float a = q < fadeFrom ? 1f : Mathf.Clamp01(1f - (q - fadeFrom) / Mathf.Max(.01f, layout.hitFade));
+                var p = GuiPos(hitAt[k]);
+                float line = size * s * layout.hitStackGap;
+                float baseY = p.y - layout.hitOffsetY * s - rise - hitStack[k] * line;
+
+                // 글자 폭을 재서 가운데 맞춤. 글자끼리 hitDigitOverlap 비율만큼 겹친다.
+                string text = hitText[k];
+                float total = 0f;
+                for (int c = 0; c < text.Length; c++)
+                {
+                    float w = HitSize(st, text[c]).x;
+                    total += c == text.Length - 1 ? w : w * (1f - layout.hitDigitOverlap);
+                }
+                float x = p.x - total * .5f;
+                Color top = HitColor(layout.hitTop, hitStyle[k]), bottom = HitColor(layout.hitBottom, hitStyle[k]);
+                float flash = t < layout.hitPopSeconds ? 1f - t / Mathf.Max(.01f, layout.hitPopSeconds) : 0f; // 처음엔 하얗게
+                top = Color.Lerp(top, Color.white, flash); bottom = Color.Lerp(bottom, Color.white, flash);
+                top.a = bottom.a = a;
+                for (int c = 0; c < text.Length; c++)
+                {
+                    string d = text[c].ToString();
+                    var sz = HitSize(st, text[c]);
+                    // 글자마다 위아래로 엇갈림 (짝수 위, 홀수 아래)
+                    float jy = (c % 2 == 0 ? -1f : 1f) * layout.hitDigitJitter * s * pop;
+                    DrawDigit(new Rect(x, baseY - sz.y * .5f + jy, sz.x, sz.y), d, st, top, bottom, a, s);
+                    x += sz.x * (1f - layout.hitDigitOverlap);
+                }
             }
             st.normal.textColor = old;
+            st.alignment = oldAlign;
+        }
+
+        // 글자 하나: 어두운 테두리(8방향) → 아래 밝은 색 전체 → 위쪽 hitSplit 비율만 진한 색으로 덮기(두 톤)
+        void DrawDigit(Rect r, string d, GUIStyle st, Color top, Color bottom, float a, float s)
+        {
+            float o = Mathf.Max(1f, layout.hitOutline * s);
+            var oc = HitColor(layout.hitOutlineColor, 0);
+            st.normal.textColor = new Color(oc.r, oc.g, oc.b, a);
+            for (int i = 0; i < 8; i++)
+            {
+                float ang = i * Mathf.PI / 4f;
+                GUI.Label(new Rect(r.x + Mathf.Cos(ang) * o, r.y + Mathf.Sin(ang) * o, r.width, r.height), d, st);
+            }
+            st.normal.textColor = bottom;
+            GUI.Label(r, d, st);
+            // 글자 몸통(글자 칸 위아래 여백 빼고)의 위쪽만 잘라 진한 색
+            float body0 = r.y + r.height * .18f, body1 = r.y + r.height * .85f;
+            float cut = Mathf.Lerp(body0, body1, layout.hitSplit);
+            GUI.BeginGroup(new Rect(r.x - o, r.y - o, r.width + o * 2f, cut - (r.y - o)));
+            st.normal.textColor = top;
+            GUI.Label(new Rect(o, o, r.width, r.height), d, st);
+            GUI.EndGroup();
+        }
+
+        static readonly GUIContent hitContent = new GUIContent();
+        static Vector2 HitSize(GUIStyle st, char ch) { hitContent.text = ch.ToString(); return st.CalcSize(hitContent); }
+
+        // Layout.json 색 배열(종류마다 r,g,b 세 개씩)에서 i번째 색
+        static Color HitColor(float[] a, int i)
+        {
+            if (a == null || a.Length < (i + 1) * 3) return Color.white;
+            return new Color(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]);
         }
 
         // 체력 막대 + 꼬리(깎인 만큼 하얗게 남았다 따라 줄어듦)

@@ -144,6 +144,7 @@ namespace Rok
         public bool kill;
         public float dmg;   // 들어간 피해
         public bool bounty; // 현상금 보스를 쳤는지
+        public int id;      // 맞은 몬스터 차례 번호 (데미지 숫자 쌓기)
     }
 
     [Serializable]
@@ -521,7 +522,7 @@ namespace Rok
                 target.hp -= md;
                 target.lastHit = tickCount;
                 bool kill = target.hp <= 0f;
-                shots.Add(new Shot { seat = s, lap = target.lap, kill = kill, dmg = md });
+                shots.Add(new Shot { seat = s, lap = target.lap, kill = kill, dmg = md, id = target.id });
                 if (kill) { monsters.Remove(target); Killed(); }
             }
         }

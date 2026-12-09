@@ -74,8 +74,15 @@ namespace Rok
         // 고급 몬스터(회색 칸)·보스(가운데): 위치(길 반지름 비율), 키(전장 px), 종류 색(치유·수호·저주 r,g,b), 그림 번호(enemies)
         public float eliteRing, eliteHeight, eliteWaveSeconds, bossHeight, bossAppearSeconds;
         public float bountyHeight; // 길 위 현상금 보스 키(전장 px, 0이면 일반 몬스터의 1.6배)
-        // 타격감 (RokGame.Hits). 데미지 숫자: 글자 크기(고급 몬스터·보스), 처치 배수, 떠 있는 시간, 솟는 높이, 처음 튀어나오는 배수·시간, 옆 흩어짐, 시작 높이, 끝에서 흐려지는 비율, 테두리 굵기(px)
-        public float hitSize, hitBossSize, hitKillScale, hitSeconds, hitRise, hitPop, hitPopSeconds, hitSpread, hitOffsetY, hitFade, hitOutline;
+        // 타격감 (RokGame.Hits). 데미지 숫자(메이플 느낌): 글자 크기(고급 몬스터·보스·일반 몬스터), 처치 배수, 떠 있는 시간, 처음 멈춰 있는 시간, 솟는 높이,
+        // 처음 튀어나오는 배수·시간, 시작 높이, 끝에서 흐려지는 비율, 테두리 굵기(px), 쌓기(묶는 시간·최대 줄·줄 간격 = 글자 크기 배수),
+        // 글자끼리 겹침 비율, 글자 위아래 엇갈림(px), 두 톤 나누는 높이(0 위 ~ 1 아래), 일반 몬스터에도 띄울지
+        public float hitSize, hitBossSize, hitMonsterSize, hitKillScale, hitSeconds, hitHold, hitRise, hitPop, hitPopSeconds, hitOffsetY, hitFade, hitOutline;
+        public float hitStackWindow, hitStackGap, hitDigitOverlap, hitDigitJitter, hitSplit;
+        public int hitStackMax;
+        public bool hitMonsters;
+        // 숫자 색: 종류마다 r,g,b (0 일반 공격, 1 삼합, 2 충, 3 육합, 4 처치). 위 = 진한 색, 아래 = 밝은 색. 테두리 색 r,g,b
+        public float[] hitTop, hitBottom, hitOutlineColor;
         // 보스가 맞을 때: 옆으로 튕기는 폭(px)·시간, 찌그러짐 비율, 붉게 번쩍이는 시간. 체력 꼬리: 머무는 시간, 내려오는 속도(전체 비율/초)
         public float bossKick, bossKickSeconds, bossKickSquash, bossFlashSeconds, hpTrailDelay, hpTrailSpeed;
         public float[] eliteColors;
