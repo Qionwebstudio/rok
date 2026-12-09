@@ -629,6 +629,35 @@ namespace Rok
                 if (LinkKind(g) == kind && CanLink(g)) SetLink(g);
         }
 
+        // 연결 풀기 (2026-12-09 사용자 요청: 동물을 끌어 땅을 찍으면 풀린다)
+        public bool ClearLink(int g)
+        {
+            if (!Playing || g < 0 || g >= Links.Length || !linkOn[g]) return false;
+            linkOn[g] = false;
+            linkCooldown[g] = -1f;
+            return true;
+        }
+
+        // 그 종류에서 이을 수 있는 연결이 하나 이상 있고, 모두 이미 켜져 있는지 (모두 버튼이 켜진 상태)
+        public bool AllLinked(int kind)
+        {
+            bool any = false;
+            for (int g = 0; g < Links.Length; g++)
+            {
+                if (LinkKind(g) != kind) continue;
+                if (linkOn[g]) { any = true; continue; }
+                if (CanLink(g)) return false;
+            }
+            return any;
+        }
+
+        // 모두 버튼: 켜진 상태에서 한 번 더 누르면 그 종류 연결을 모두 끈다(2026-12-09 사용자 요청)
+        public void ToggleAllLinks(int kind)
+        {
+            if (AllLinked(kind)) { for (int g = 0; g < Links.Length; g++) if (LinkKind(g) == kind) ClearLink(g); }
+            else SetAllLinks(kind);
+        }
+
         // 이을 수 있는지(2026-12-09 사용자 요청): 연결된 동물이 모두 있고 단계 조건을 넘어야 한다.
         // 충·육합은 새끼부터, 삼합은 세 마리 모두 왕부터 (WaveData clashMinStage·harmonyMinStage·trineMinStage).
         public bool CanLink(int g) => g >= 0 && g < Links.Length && LinkReady(g);

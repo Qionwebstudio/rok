@@ -8,6 +8,7 @@ namespace Rok
         // 연결
         public static readonly string[] LinkKinds = { "삼합", "충", "육합" };
         public static readonly string[] AllLinks = { "모두\n삼합", "모두\n충", "모두\n육합" };
+        public const string Unlink = "풀기";   // 연결된 동물을 끌어 땅에 놓을 때
         // 가운데
         public const string Bounty = "현상금";
         public const string BountyButtonFormat = "현상금\n{0}";  // 현상금 보스 부르기 버튼: 부를 수 있는 수

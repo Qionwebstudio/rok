@@ -3,8 +3,9 @@ using UnityEngine;
 namespace Rok
 {
     // 연결(삼합·충·육합) 화면: 연결된 받침대 빛, 드래그로 잇기, 모두 바꾸기 버튼. 규칙은 RokRun(SetLink·SetAllLinks).
-    // - 동물끼리 잇는 선은 그리지 않는다(2026-12-09 사용자 요청). 연결은 받침대 밑에서 위로 비추는 불빛으로 보인다:
-    //   동물 뒤로 솟는 빛기둥 + 받침대 위 빛 웅덩이 + 받침대 둘레 빛 + 위로 떠오르는 불티. 연결된 동안 늘 켜져 있다.
+    // - 동물끼리 잇는 선은 그리지 않는다(2026-12-09 사용자 요청). 연결은 받침대 땅 밑에서 부채꼴로 짧게 퍼져 오르는 빛살
+    //   (받침대 뒤, 동물 위로는 안 올라감) + 받침대 위 빛 웅덩이 + 받침대 둘레 빛으로 보인다. 연결된 동안 늘 켜져 있다.
+    // - 연결된 동물을 끌어 빈 땅에 놓으면 연결이 풀린다. 모두 버튼은 켜진 상태에서 다시 누르면 그 종류를 모두 끈다.
     // - 색은 연결마다 고정된 고유 색(삼합 4개·충 6개·육합 6개, 같은 종류끼리 겹치지 않음, Layout.json linkTrineColors·linkClashColors·linkHarmonyColors).
     // - 이을 때는 같은 색 빛기둥이 크게 솟았다가(짜잔) 늘 켜진 불빛으로 남는다.
     // - 드래그: 동물에서 동물로 끈다. 관계가 있는 짝에 닿으면 테두리, 삼합은 두 마리를 이으면 세 번째까지 가이드. 놓을 때 다 이었으면 연결.
@@ -12,9 +13,9 @@ namespace Rok
     {
         readonly bool[] linkShown = new bool[16];
         readonly Color[] linkColors = new Color[16];         // 연결마다 고정 색
-        const int Embers = 5;                                // 자리마다 떠오르는 불티 수
-        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatBeam = new SpriteRenderer[12], seatBeamCore = new SpriteRenderer[12],
-                                  seatPool = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12], seatEmber = new SpriteRenderer[12 * Embers];
+        const int Rays = 9;                                  // 자리마다 땅 밑에서 퍼져 오르는 빛살 수
+        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatPool = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12],
+                                  seatRay = new SpriteRenderer[12 * Rays];
         Sprite beamSprite;
         readonly float[] seatLightT = new float[12];         // 빛기둥 연출 시간 (-1 = 끝)
 
@@ -52,12 +53,10 @@ namespace Rok
             beamSprite = MakeBeam(48, 192);
             for (int s = 0; s < 12; s++)
             {
-                seatHalo[s] = MakeFx("SeatHalo", softDot, -2936);      // 받침대 뒤: 둘레로 빛이 번진다
-                seatBeam[s] = MakeFx("SeatBeam", beamSprite, -2880);   // 받침대 위·동물 뒤: 위로 비추는 빛기둥
-                seatBeamCore[s] = MakeFx("SeatBeamCore", beamSprite, -2879); // 빛기둥 가운데 밝은 심
+                seatHalo[s] = MakeFx("SeatHalo", softDot, -2938);      // 받침대 뒤: 둘레로 빛이 번진다
+                for (int k = 0; k < Rays; k++) seatRay[s * Rays + k] = MakeFx("SeatRay", beamSprite, -2937); // 받침대 뒤: 땅 밑에서 부채꼴로 퍼져 오르는 빛살
                 seatPool[s] = MakeFx("SeatPool", softDot, -2890);      // 받침대 위 빛 웅덩이
                 seatColumn[s] = MakeFx("SeatLight", softDot, 2980);    // 이을 때 동물 앞으로 솟는 빛기둥(짜잔)
-                for (int k = 0; k < Embers; k++) seatEmber[s * Embers + k] = MakeFx("SeatEmber", softDot, 2982); // 떠오르는 불티
                 seatLightT[s] = -1f;
             }
             // 연결마다 고정 색: 종류 안에서 차례대로 그 종류 색 목록에서 고른다
@@ -108,8 +107,8 @@ namespace Rok
                 var halo = seatHalo[s]; var col = seatColumn[s];
                 if (g < 0)
                 {
-                    halo.enabled = col.enabled = seatBeam[s].enabled = seatBeamCore[s].enabled = seatPool[s].enabled = false;
-                    for (int k = 0; k < Embers; k++) seatEmber[s * Embers + k].enabled = false;
+                    halo.enabled = col.enabled = seatPool[s].enabled = false;
+                    for (int k = 0; k < Rays; k++) seatRay[s * Rays + k].enabled = false;
                     seatLightT[s] = -1f;
                     continue;
                 }
@@ -144,45 +143,34 @@ namespace Rok
                 c.a = .85f + .15f * burst;
                 halo.color = c;
 
-                // 받침대 밑에서 위로 비추는 불빛 (늘 켜짐, 불처럼 살짝 일렁임)
+                // 받침대 땅 밑에서 부채꼴로 퍼져 오르는 빛살 (2026-12-09 사용자 요청: 하늘까지·동물 위로 올라가지 않게).
+                // 받침대 뒤에 그려 받침대 둘레로만 삐져나오고, 짧게(받침대 반지름 × linkRayLength) 끝난다. 빛살마다 길이가 따로 일렁인다.
                 var lc = LinkColor(g);
                 float flick = 1f + .06f * Mathf.Sin(Time.time * 9f + s * 1.7f) + .04f * Mathf.Sin(Time.time * 23f + s);
                 Vector2 basePos = center - new Vector2(0f, edge * layout.linkBeamBase);
-                float bh = layout.animalHeights[Mathf.Clamp(shownStage[s], 0, 3)] * pxToWorld * layout.linkBeamHeight * (1f + .3f * burst);
-                float bw = edge * 2f * layout.linkBeamWidth * flick;
-                var beam = seatBeam[s];
-                beam.enabled = true;
-                beam.transform.position = basePos;
-                beam.transform.localScale = new Vector3(bw, bh * flick, 1f);
-                beam.color = new Color(lc.r, lc.g, lc.b, layout.linkBeamAlpha);
-                var bc = seatBeamCore[s];
-                bc.enabled = true;
-                bc.transform.position = basePos;
-                bc.transform.localScale = new Vector3(bw * .35f, bh * .8f * flick, 1f);
-                var core = Color.Lerp(lc, Color.white, .55f); core.a = layout.linkBeamAlpha * .9f;
-                bc.color = core;
+                float spread = layout.linkRaySpread;
+                for (int k = 0; k < Rays; k++)
+                {
+                    var ray = seatRay[s * Rays + k];
+                    float u = Rays == 1 ? 0f : k / (Rays - 1f) * 2f - 1f;            // -1 왼쪽 ~ 1 오른쪽
+                    float ang = u * spread;                                         // 세로에서 기운 각도(도)
+                    float wav = 1f + .18f * Mathf.Sin(Time.time * (5f + k * .7f) + k * 2.1f + s);
+                    float len = edge * layout.linkRayLength * (1f - .25f * Mathf.Abs(u)) * wav * (1f + .35f * burst);
+                    ray.enabled = true;
+                    ray.transform.SetPositionAndRotation(basePos, Quaternion.Euler(0f, 0f, -ang));
+                    ray.transform.localScale = new Vector3(edge * layout.linkRayWidth * (k % 2 == 0 ? 1f : .7f), len, 1f);
+                    var rc = k % 2 == 0 ? lc : Color.Lerp(lc, Color.white, .45f);   // 진한 빛살·밝은 빛살 번갈아
+                    rc.a = layout.linkBeamAlpha;
+                    ray.color = rc;
+                }
                 // 받침대 위 빛 웅덩이(납작한 타원)
                 var pool = seatPool[s];
                 pool.enabled = true;
                 pool.transform.position = center + new Vector2(0f, -edge * .05f);
                 float ps = edge * 2.2f * flick;
                 pool.transform.localScale = new Vector3(ps, ps * .45f, 1f);
-                var pc = Color.Lerp(lc, Color.white, .25f); pc.a = .9f;
+                var pc = Color.Lerp(lc, Color.white, .25f); pc.a = .7f;
                 pool.color = pc;
-                // 떠오르는 불티: 빛기둥 안에서 아래→위로 떠오르며 사라진다 (자리·차례마다 다른 박자)
-                for (int k = 0; k < Embers; k++)
-                {
-                    var em = seatEmber[s * Embers + k];
-                    float ph = Mathf.Repeat(Time.time / layout.linkEmberSeconds + k / (float)Embers + s * .13f, 1f);
-                    float sway = Mathf.Sin((ph * 3f + k) * Mathf.PI) * bw * .12f;
-                    float lane = ((k * 37 + s * 11) % 9 / 8f - .5f) * bw * .5f;
-                    em.enabled = true;
-                    em.transform.position = basePos + new Vector2(lane + sway, bh * .85f * ph);
-                    float es = edge * layout.linkEmberSize * (1f - .5f * ph);
-                    em.transform.localScale = new Vector3(es, es, 1f);
-                    var ec = Color.Lerp(lc, Color.white, .4f); ec.a = Mathf.Sin(ph * Mathf.PI);
-                    em.color = ec;
-                }
             }
         }
 
@@ -238,10 +226,24 @@ namespace Rok
                     dragging = false;
                     // 다 이었을 때만 연결 (관계없는 조합·덜 이은 삼합은 그대로)
                     if (dragLink >= 0 && dragN == RokRun.Links[dragLink].Length) run.SetLink(dragLink);
+                    // 연결된 동물을 끌어 빈 땅(어느 자리도 아닌 곳)에 놓으면 그 연결이 풀린다
+                    else if (UnlinkDrop(e.mousePosition))
+                    {
+                        int g = run.LinkOf(dragSeats[0]);
+                        if (run.ClearLink(g)) foreach (var st in RokRun.Links[g]) Burst(SeatCenter(st), SeatEdge(st) * 2.4f, new Color(.75f, .72f, .7f));
+                    }
                     dragN = 0; dragLink = -1;
                     e.Use();
                     break;
             }
+        }
+
+        // 지금 놓으면 연결이 풀리는지: 짝을 하나도 안 이었고, 시작 동물이 연결돼 있고, 손가락이 자리가 아닌 땅에 충분히 멀리 있을 때
+        bool UnlinkDrop(Vector2 at)
+        {
+            if (!dragging && dragN == 0) return false;
+            if (dragN != 1 || run.LinkOf(dragSeats[0]) < 0 || SeatAt(at) >= 0) return false;
+            return (at - GuiPos(SeatCenter(dragSeats[0]))).magnitude > layout.minTouch * colW;
         }
 
         void TryAddDrag(int t)
@@ -285,6 +287,20 @@ namespace Rok
             }
             for (int i = 0; i < dragN; i++) SeatRing(dragSeats[i], c, 9f * s);
             if (dragLink >= 0) KindLabel(dragSeats[dragN - 1], RokRun.LinkKind(dragLink), c, s);
+            // 놓으면 풀리는 곳: 손가락까지 회색 점선 + 손가락 자리에 "풀기" 표시
+            if (UnlinkDrop(dragPos))
+            {
+                var gray = new Color(.85f, .82f, .8f, .75f);
+                GuiDashed(GuiPos(SeatCenter(dragSeats[0])), dragPos, 5f * s, gray);
+                float rr = 34f * s;
+                GUI.color = new Color(.2f, .12f, .1f, .8f);
+                GUI.DrawTexture(new Rect(dragPos.x - rr, dragPos.y - rr, rr * 2f, rr * 2f), ringTex);
+                GUI.color = Color.white;
+                smallStyle.fontSize = Mathf.RoundToInt(30 * s);
+                smallStyle.alignment = TextAnchor.MiddleCenter;
+                Shadowed(new Rect(dragPos.x - 80 * s, dragPos.y - rr - 44 * s, 160 * s, 40 * s), Texts.Unlink, smallStyle, gray, 2f * s);
+                return;
+            }
             GuiLine(GuiPos(SeatCenter(dragSeats[dragN - 1])), dragPos, 5f * s, new Color(1f, 1f, 1f, .6f));
         }
 
@@ -342,14 +358,13 @@ namespace Rok
             for (int k = 0; k < 3; k++)
             {
                 var r = new Rect(left + k * (w + gap), y, w, h);
-                bool all = true;
-                for (int g = 0; g < 16; g++) if (RokRun.LinkKind(g) == k && !run.linkOn[g]) all = false;
+                bool all = run.AllLinked(k); // 켜진 상태(이을 수 있는 것이 모두 이어짐): 한 번 더 누르면 모두 꺼진다
                 var kc = KindColors[k];
                 Box(r, Color.Lerp(CardDark, kc, all ? .55f : .25f), all ? Color.white : kc, (all ? 5f : 3f) * s);
                 smallStyle.fontSize = Mathf.RoundToInt(Mathf.Min(h * .3f, w * .3f));
                 smallStyle.alignment = TextAnchor.MiddleCenter;
                 Shadowed(r, Texts.AllLinks[k], smallStyle, Color.white, 2f * s);
-                if (GUI.Button(r, GUIContent.none, GUIStyle.none) && !run.lost && !run.cleared) run.SetAllLinks(k);
+                if (GUI.Button(r, GUIContent.none, GUIStyle.none) && !run.lost && !run.cleared) run.ToggleAllLinks(k);
             }
             smallStyle.fontSize = Mathf.RoundToInt(34 * s);
         }

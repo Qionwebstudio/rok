@@ -66,9 +66,9 @@ namespace Rok
         public float trineBurstSize, trineSparkSize, trineBurstSeconds; // 크기(전장 px), 터짐 시간(초)
         // 연결 선·받침대 빛 (RokGame.Links.cs)
         public float linkEdge;         // 받침대 큰 원 반지름 = pedestalSize × seatSize × 이 값 (선이 나가는 끝자락)
-        // 받침대 밑에서 위로 비추는 불빛 (연결된 동안 늘 켜짐): 빛기둥 진하기, 높이(동물 키 배수), 너비(받침대 지름 배수),
-        // 시작 높이(받침대 반지름 배수만큼 가운데 아래), 불티 크기(받침대 반지름 배수)·떠오르는 시간(초)
-        public float linkBeamAlpha, linkBeamHeight, linkBeamWidth, linkBeamBase, linkEmberSize, linkEmberSeconds;
+        // 받침대 땅 밑에서 부채꼴로 퍼져 오르는 빛살 (연결된 동안 늘 켜짐): 진하기, 시작 높이(받침대 반지름 배수만큼 가운데 아래),
+        // 빛살 길이·굵기(받침대 반지름 배수), 퍼지는 각도(세로에서 좌우로, 도)
+        public float linkBeamAlpha, linkBeamBase, linkRayLength, linkRayWidth, linkRaySpread;
         // 연결마다 고유 색 r,g,b: 삼합 4개(申子辰·亥卯未·寅午戌·巳酉丑 순서는 RokRun.Links), 충 6개, 육합 6개
         public float[] linkTrineColors, linkClashColors, linkHarmonyColors;
         public float linkGlowSeconds;  // 이을 때 받침대 밑에서 솟는 빛기둥 시간(초)
@@ -86,6 +86,8 @@ namespace Rok
         public float hitSize, hitBossSize, hitMonsterSize, hitKillScale, hitSeconds, hitHold, hitRise, hitPop, hitPopSeconds, hitOffsetY, hitFade, hitOutline;
         public float hitStackWindow, hitStackGap, hitDigitOverlap, hitDigitJitter, hitSplit;
         public float hitStagger;
+        public float hitLinkScale, hitLinkTilt; // 연결 데미지 숫자: 크기 배수, 기울기(도)
+        public float monsterHpWidth, monsterHpHeight, monsterHpGap; // 일반 몬스터 체력 막대: 몬스터 키 배수 너비·높이, 머리 위 간격
         public float countdownSeconds, countdownSize, countdownOffsetY; // 다음 해 카운트다운: 몇 초 전부터, 메달 지름·소환문 위 높이(화면 px, 1080 기준)       // 같은 대상 숫자끼리 뜨는 시간차(초): 아래에서 위로 차례로 쌓인다
         public int hitStackMax;
         public bool hitMonsters;
@@ -942,6 +944,13 @@ namespace Rok
             {
                 var r = new GameObject("Monster").AddComponent<SpriteRenderer>();
                 pool.Add(r);
+                // 머리 위 체력 막대 (2026-12-09 사용자 요청): 어두운 바탕 + 붉은 채움, 왼쪽 기준
+                if (hpBarSprite == null) hpBarSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0f, .5f), 4f);
+                var bg = new GameObject("MonsterHpBg").AddComponent<SpriteRenderer>();
+                bg.sprite = hpBarSprite; bg.color = new Color(.12f, .06f, .04f, .85f); bg.sortingOrder = 2940;
+                var fill = new GameObject("MonsterHp").AddComponent<SpriteRenderer>();
+                fill.sprite = hpBarSprite; fill.sortingOrder = 2941;
+                hpBg.Add(bg); hpFill.Add(fill);
             }
             // 틱 사이를 이어 그려 부드럽게 움직인다.
             float ahead = (run.lost || run.cleared) ? 0f : acc / run.data.lapSeconds;
@@ -949,7 +958,7 @@ namespace Rok
             for (int i = 0; i < pool.Count; i++)
             {
                 var r = pool[i];
-                if (i >= list.Count) { if (r.enabled) r.enabled = false; continue; }
+                if (i >= list.Count) { if (r.enabled) r.enabled = hpBg[i].enabled = hpFill[i].enabled = false; continue; }
                 var m = list[i];
                 r.enabled = true;
                 r.sprite = enemySprites[m.kind % enemySprites.Length];
@@ -960,8 +969,23 @@ namespace Rok
                 r.flipX = layout.enemiesFaceLeft ? movingRight : !movingRight;
                 r.color = run.tickCount - m.lastHit < 2 ? new Color(1f, .45f, .45f) : Color.white; // 맞으면 붉게
                 r.sortingOrder = -(int)(p.y * 100f); // 아래쪽이 앞에
+                // 체력 막대: 머리 위 가운데. 테두리 겸 바탕을 조금 크게
+                float mh = layout.monsterHeight * pxToWorld;
+                float bw = mh * layout.monsterHpWidth, bh = mh * layout.monsterHpHeight, edge = bh * .25f;
+                Vector2 bp = PathPoint(lap) + new Vector2(-bw * .5f, (1f - layout.monsterFoot) * mh + mh * layout.monsterHpGap);
+                float f = Mathf.Clamp01(m.hp / Mathf.Max(.01f, m.maxHp));
+                var bg = hpBg[i]; var fill = hpFill[i];
+                bg.enabled = fill.enabled = true;
+                bg.transform.position = bp - new Vector2(edge, 0f);
+                bg.transform.localScale = new Vector3(bw + edge * 2f, bh + edge * 2f, 1f);
+                fill.transform.position = bp;
+                fill.transform.localScale = new Vector3(bw * f, bh, 1f);
+                fill.color = Color.Lerp(new Color(1f, .2f, .15f), new Color(.45f, .95f, .3f), f); // 많으면 초록, 적으면 빨강
             }
         }
+
+        readonly List<SpriteRenderer> hpBg = new List<SpriteRenderer>(), hpFill = new List<SpriteRenderer>();
+        Sprite hpBarSprite;
 
         void OnGUI()
         {

@@ -18,6 +18,7 @@ namespace Rok
         readonly int[] hitKey = new int[HitPool];          // 쌓기 묶음: 같은 대상끼리 (일반 몬스터는 1000 + 차례 번호)
         readonly int[] hitStack = new int[HitPool];        // 몇 번째 줄 (0 = 맨 아래)
         readonly int[] hitStyle = new int[HitPool];
+        readonly int[] hitLink = new int[HitPool];         // 연결 숫자면 그 연결 번호(고유 색), 아니면 -1
         readonly bool[] hitKill = new bool[HitPool];
         readonly Vector2[] hitAt = new Vector2[HitPool];   // 뜬 자리(뜰 때 정함, 그 뒤로는 그 자리에서 솟음)
         readonly string[] hitText = new string[HitPool];
@@ -27,7 +28,7 @@ namespace Rok
 
         void InitHits() { for (int i = 0; i < HitPool; i++) hitT[i] = -1f; }
 
-        void AddHit(int target, int key, Vector2 at, float value, bool kill, int style, float wait, bool crit = false)
+        void AddHit(int target, int key, Vector2 at, float value, bool kill, int style, float wait, bool crit = false, int link = -1)
         {
             if (value <= 0f) return;
             // 메이플처럼: 같은 대상 숫자는 찰나(hitStagger초)씩 차례로 떠서 아래에서 위로 쌓인다.
@@ -42,7 +43,9 @@ namespace Rok
             if (latest > float.MinValue) wait = Mathf.Max(wait, latest + layout.hitStagger);
             int k = hitNext; hitNext = (hitNext + 1) % HitPool;
             hitT[k] = 0f; hitWait[k] = wait; hitTarget[k] = target; hitKey[k] = key; hitKill[k] = kill;
-            hitStyle[k] = crit ? HitCritStyle : kill ? HitKillStyle : style;
+            // 연결(삼합·충·육합, 종류 1~3) 숫자는 처치여도 연결 모양을 지킨다
+            hitStyle[k] = crit ? HitCritStyle : style >= 1 && style <= 3 ? style : kill ? HitKillStyle : style;
+            hitLink[k] = link;
             hitAt[k] = at;
             hitText[k] = Mathf.Max(1, Mathf.RoundToInt(value)).ToString();
             hitStack[k] = -1;
@@ -72,7 +75,7 @@ namespace Rok
                 if (sh.target < 0 || !LinkShown(sh.link)) continue;
                 int kind = RokRun.LinkKind(sh.link);
                 float wait = kind == RokRun.KindClash ? layout.clashTravel : kind == RokRun.KindHarmony ? HarmonyHitDelay : 0f; // 충은 번개가, 육합은 구슬이 닿을 때
-                AddHit(sh.target, sh.target, Vector2.zero, sh.dmg, sh.kill, 1 + kind, wait);
+                AddHit(sh.target, sh.target, Vector2.zero, sh.dmg, sh.kill, 1 + kind, wait, false, sh.link);
             }
             var shots = run.shots;
             for (int i = 0; i < shots.Count; i++)
@@ -140,6 +143,7 @@ namespace Rok
                 int target = hitTarget[k];
                 float size = target >= 8 ? layout.hitBossSize : target >= 0 ? layout.hitSize : layout.hitMonsterSize;
                 if (hitKill[k]) size *= layout.hitKillScale;
+                if (hitLink[k] >= 0) size *= layout.hitLinkScale;
                 // 튀어나옴: hitPop배에서 시작해 hitPopSeconds 동안 제 크기로
                 float pop = t < layout.hitPopSeconds ? Mathf.Lerp(layout.hitPop, 1f, t / Mathf.Max(.01f, layout.hitPopSeconds)) : 1f;
                 int font = Mathf.Max(1, Mathf.RoundToInt(size * pop * s));
@@ -163,28 +167,52 @@ namespace Rok
                     total += c == text.Length - 1 ? w : w * (1f - layout.hitDigitOverlap);
                 }
                 float x = p.x - total * .5f;
-                Color top = HitColor(layout.hitTop, hitStyle[k]), bottom = HitColor(layout.hitBottom, hitStyle[k]);
+                // 연결(삼합·충·육합) 숫자는 다른 모양(2026-12-09 사용자 요청): 그 연결의 고유 색(위 흰빛 → 아래 연결 색),
+                // 바깥에 연결 색 빛 테두리, 비스듬히 기울어짐, 글자 엇갈림 없이 매끈하게.
+                bool isLink = hitLink[k] >= 0;
+                Color top, bottom, glow = Color.clear;
+                if (isLink)
+                {
+                    var lc = LinkColor(hitLink[k]);
+                    top = Color.Lerp(lc, Color.white, .8f); bottom = Color.Lerp(lc, Color.white, .15f);
+                    glow = new Color(lc.r, lc.g, lc.b, .55f * a);
+                }
+                else { top = HitColor(layout.hitTop, hitStyle[k]); bottom = HitColor(layout.hitBottom, hitStyle[k]); }
                 float flash = t < layout.hitPopSeconds ? 1f - t / Mathf.Max(.01f, layout.hitPopSeconds) : 0f; // 처음엔 하얗게
                 top = Color.Lerp(top, Color.white, flash); bottom = Color.Lerp(bottom, Color.white, flash);
                 top.a = bottom.a = a;
+                var oldM = GUI.matrix;
+                if (isLink) GUIUtility.RotateAroundPivot((hitStack[k] % 2 == 0 ? -1f : 1f) * layout.hitLinkTilt, new Vector2(p.x, baseY));
                 for (int c = 0; c < text.Length; c++)
                 {
                     string d = text[c].ToString();
                     var sz = HitSize(st, text[c]);
-                    // 글자마다 위아래로 엇갈림 (짝수 위, 홀수 아래)
-                    float jy = (c % 2 == 0 ? -1f : 1f) * layout.hitDigitJitter * s * pop;
-                    DrawDigit(new Rect(x, baseY - sz.y * .5f + jy, sz.x, sz.y), d, st, top, bottom, a, s);
+                    // 글자마다 위아래로 엇갈림 (짝수 위, 홀수 아래). 연결 숫자는 엇갈림 없음
+                    float jy = isLink ? 0f : (c % 2 == 0 ? -1f : 1f) * layout.hitDigitJitter * s * pop;
+                    DrawDigit(new Rect(x, baseY - sz.y * .5f + jy, sz.x, sz.y), d, st, top, bottom, a, s, glow);
                     x += sz.x * (1f - layout.hitDigitOverlap);
                 }
+                GUI.matrix = oldM;
             }
             st.normal.textColor = old;
             st.alignment = oldAlign;
         }
 
         // 글자 하나: 어두운 테두리(8방향) → 아래 밝은 색 전체 → 위쪽 hitSplit 비율만 진한 색으로 덮기(두 톤)
-        void DrawDigit(Rect r, string d, GUIStyle st, Color top, Color bottom, float a, float s)
+        void DrawDigit(Rect r, string d, GUIStyle st, Color top, Color bottom, float a, float s, Color glow)
         {
             float o = Mathf.Max(1f, layout.hitOutline * s);
+            if (glow.a > 0f)
+            {
+                // 연결 숫자: 어두운 테두리 바깥에 연결 색 빛 테두리
+                st.normal.textColor = glow;
+                float go = o * 2.4f;
+                for (int i = 0; i < 12; i++)
+                {
+                    float ang = i * Mathf.PI / 6f;
+                    GUI.Label(new Rect(r.x + Mathf.Cos(ang) * go, r.y + Mathf.Sin(ang) * go, r.width, r.height), d, st);
+                }
+            }
             var oc = HitColor(layout.hitOutlineColor, 0);
             st.normal.textColor = new Color(oc.r, oc.g, oc.b, a);
             for (int i = 0; i < 8; i++)
