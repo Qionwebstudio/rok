@@ -28,8 +28,8 @@ namespace Rok
         // 리롤 4종(칸·기둥·줄·전체)은 비용이 모두 같다(2026-12-07 사용자 요청). 칸·줄은 60갑자 음양 짝을 지키며 지금과 다른 글자로 바꾼다.
         // 소환할 때마다 처음 freeRerolls번은 무료, 그다음부터 rerollCost + rerollCostStep × (유료로 한 번 수)로 점점 비싸진다.
         public int freeRerolls = 2;
-        public int rerollCost = 3;         // 첫 유료 리롤
-        public int rerollCostStep = 2;     // 유료 리롤 한 번 더 할 때마다 늘어나는 비용
+        public int rerollCost = 10;        // 첫 유료 리롤 (2026-12-09 사용자 요청: 3 → 10, 패널티를 훨씬 크게)
+        public int rerollCostStep = 10;    // 유료 리롤 한 번 더 할 때마다 늘어나는 비용 (2 → 10: 10·20·30…)
         // 3·4번째 기둥은 엽전으로 연다 (2026-12-09 사용자 결정: 싸지 않게, 빨리 여는 것도 실력). 왼쪽부터 차례로.
         public int[] pillarCosts = { 200, 500 };
 
@@ -48,6 +48,10 @@ namespace Rok
         public float countBonus = 0.1f;     // 그 자리 동물 1마리 늘 때마다 +10%
         public float levelBonus = 0.15f;    // 레벨 1 오를 때마다 +15%
         public float[] stageDamage = { 1f, 1.5f, 2.2f, 3.2f }; // 새끼·성체·왕·영수 배수
+        // 2026-12-09 사용자 요청: 왕부터는 평타가 가운데 보스까지 닿는다(보스가 있으면 보스를 먼저 친다).
+        public int bossHitStage = 2;        // 이 단계부터 평타로 보스를 친다 (2 = 왕, 99 = 끔)
+        public float critChance = 0.1f;     // 평타 치명타 확률
+        public float critMult = 2f;         // 치명타 피해 배수
 
         // 레벨·경험치 (자리마다). 소환할 때 그 지지 자리에 경험치가 쌓인다.
         public int expPerAnimal = 10;       // 동물 1마리 소환 경험치
@@ -145,6 +149,8 @@ namespace Rok
         public float dmg;   // 들어간 피해
         public bool bounty; // 현상금 보스를 쳤는지
         public int id;      // 맞은 몬스터 차례 번호 (데미지 숫자 쌓기)
+        public bool boss;   // 가운데 보스를 쳤는지 (왕부터)
+        public bool crit;   // 치명타였는지
     }
 
     [Serializable]
@@ -484,8 +490,16 @@ namespace Rok
             return d > .5f ? 1f - d : d;
         }
 
+        // 평타 치명타면 배수를 곱한다
+        float Crit(float dmg, Func<int, int> draw, out bool crit)
+        {
+            crit = data.critChance > 0f && draw(10000) < data.critChance * 10000f;
+            return crit ? dmg * data.critMult : dmg;
+        }
+
         // 자리마다 사거리 안에서 가장 먼저 나온 몬스터를 친다. 죽으면 길에서 뺀다.
-        void Attack()
+        // 왕부터는 가운데 보스가 있으면 보스를 친다.
+        void Attack(Func<int, int> draw)
         {
             float dt = data.tick;
             // 고급 몬스터 수호(받는 피해 감소)·저주(공격 간격 증가)
@@ -495,8 +509,20 @@ namespace Rok
             {
                 if (seats[s] <= 0) continue;
                 if (seatCooldown[s] > 0f) { seatCooldown[s] -= dt; if (seatCooldown[s] > 0f) continue; }
+                bool hitBoss = bossKind >= 0 && Stage(s) >= data.bossHitStage;
                 float at = s / 12f;
                 Monster target = null;
+                if (hitBoss)
+                {
+                    seatCooldown[s] += AttackGap(s);
+                    if (seatCooldown[s] < 0f) seatCooldown[s] = 0f;
+                    float xd = Crit(Damage(s) * dmgMul, draw, out bool xc);
+                    bossHp -= xd;
+                    bool xk = bossHp <= 0f;
+                    shots.Add(new Shot { seat = s, kill = xk, dmg = xd, boss = true, crit = xc });
+                    if (xk) { bossKind = -1; bossResult = 1; }
+                    continue;
+                }
                 for (int i = 0; i < monsters.Count; i++)
                 {
                     var m = monsters[i];
@@ -506,26 +532,29 @@ namespace Rok
                 // 현상금 보스도 길 위 몬스터처럼 차례(id)대로 맞는다
                 bool bounty = bountyOn && LapDistance(bountyLap, at) <= data.attackRange && (target == null || bountyId < target.id);
                 if (target == null && !bounty) continue;
-                seatCooldown[s] += data.attackInterval / (wards[WardWind] ? 1f + data.wardHaste : 1f) * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
+                seatCooldown[s] += AttackGap(s);
                 if (seatCooldown[s] < 0f) seatCooldown[s] = 0f;
                 if (bounty)
                 {
-                    float bd = Damage(s) * dmgMul;
+                    float bd = Crit(Damage(s) * dmgMul, draw, out bool bc);
                     bountyHp -= bd;
                     bountyLastHit = tickCount;
                     bool down = bountyHp <= 0f;
-                    shots.Add(new Shot { seat = s, lap = bountyLap, kill = down, dmg = bd, bounty = true });
+                    shots.Add(new Shot { seat = s, lap = bountyLap, kill = down, dmg = bd, bounty = true, crit = bc });
                     if (down) BountyKilled();
                     continue;
                 }
-                float md = Damage(s) * dmgMul;
+                float md = Crit(Damage(s) * dmgMul, draw, out bool mc);
                 target.hp -= md;
                 target.lastHit = tickCount;
                 bool kill = target.hp <= 0f;
-                shots.Add(new Shot { seat = s, lap = target.lap, kill = kill, dmg = md, id = target.id });
+                shots.Add(new Shot { seat = s, lap = target.lap, kill = kill, dmg = md, id = target.id, crit = mc });
                 if (kill) { monsters.Remove(target); Killed(); }
             }
         }
+
+        // 평타 간격: 손 결계는 빠르게, 저주는 느리게
+        float AttackGap(int s) => data.attackInterval / (wards[WardWind] ? 1f + data.wardHaste : 1f) * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
 
         // 현상금 보스를 잡으면 현상금(엽전)
         void BountyKilled()
@@ -892,6 +921,19 @@ namespace Rok
         // 이번 해 몬스터가 아직 다 나오지 않았으면 소환문이 열려 있다.
         public bool GateOpen => !lost && !cleared && spawned < WaveCount;
 
+        // 다음 해 몬스터가 처음 나오기까지 남은 시간(초, -1 = 없음)과 그 해 (카운트다운 표시용)
+        public float NextWaveIn
+        {
+            get
+            {
+                if (lost || cleared) return -1f;
+                if (spawned == 0 && waveTime < data.firstDelay) return data.firstDelay - waveTime;
+                if (year >= data.years) return -1f;
+                return data.waveSeconds - waveTime + data.firstDelay;
+            }
+        }
+        public int NextWaveYear => spawned == 0 && waveTime < data.firstDelay ? year : year + 1;
+
         // 오행 번호: 0 목, 1 화, 2 토, 3 금, 4 수
         public static int StemElement(int sexagenary) => (sexagenary % 10) / 2;
         static readonly int[] BranchElements = { 4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4 };
@@ -956,7 +998,7 @@ namespace Rok
             if (!yearEventDone && waveTime >= data.firstDelay) { yearEventDone = true; YearEvents(draw); }
             if (bossPendingTier >= 0 && bossKind < 0) { StartBoss(bossPendingTier); bossPendingTier = -1; }
 
-            Attack();
+            Attack(draw);
             LinkAttacks();
             EliteHeal();
             if (data.guardianOn) Guardians();

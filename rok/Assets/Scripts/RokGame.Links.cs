@@ -10,7 +10,8 @@ namespace Rok
     {
         readonly int[] linkColor = new int[16];              // 연결마다 팔레트 색 번호 (-1 = 꺼짐)
         readonly bool[] linkShown = new bool[16];
-        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatRim = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12];
+        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatRim = new SpriteRenderer[12], seatRimCore = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12];
+        Sprite rimSprite, rimCoreSprite;
         readonly float[] seatLightT = new float[12];         // 빛기둥 연출 시간 (-1 = 끝)
         Color[] linkPalette;
 
@@ -22,12 +23,36 @@ namespace Rok
 
         static readonly Color[] KindColors = { new Color(1f, .82f, .3f), new Color(1f, .3f, .22f), new Color(.45f, 1f, .55f) }; // 삼합·충·육합
 
+        // 고리 그림(월드 크기 1): 반지름 r(지름 비율 0~1) 자리에 굵기 band의 꽉 찬 띠, 그 밖으로 glow만큼 부드럽게 번진다
+        static Sprite MakeRim(int n, float r, float band, float glow)
+        {
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[n * n];
+            float c = (n - 1) / 2f;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float d = Mathf.Abs(Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c - r);
+                    float a = d <= band ? 1f : Mathf.Clamp01(1f - (d - band) / Mathf.Max(.001f, glow));
+                    a = a * a * (3f - 2f * a);
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255f));
+                }
+            t.SetPixels32(px);
+            t.Apply();
+            return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(.5f, .5f), n);
+        }
+
+        const float RimR = .8f; // 고리 그림에서 띠가 있는 반지름(지름 비율)
+
         void SetupLinks()
         {
+            rimSprite = MakeRim(160, RimR, .045f, .16f);
+            rimCoreSprite = MakeRim(160, RimR, .012f, .03f);
             for (int s = 0; s < 12; s++)
             {
                 seatHalo[s] = MakeFx("SeatHalo", softDot, -2936);   // 받침대 뒤: 둘레로 빛이 번진다
-                seatRim[s] = MakeFx("SeatRim", ringSprite, -2890);  // 받침대 테두리: 같은 색 불 고리
+                seatRim[s] = MakeFx("SeatRim", rimSprite, -2890);   // 받침대 테두리: 같은 색 불 고리(굵은 띠 + 바깥 번짐)
+                seatRimCore[s] = MakeFx("SeatRimCore", rimCoreSprite, -2889); // 불 고리 가운데 밝은 심지
                 seatColumn[s] = MakeFx("SeatLight", softDot, 2980); // 동물 위: 솟는 빛기둥
                 seatLightT[s] = -1f;
             }
@@ -84,14 +109,12 @@ namespace Rok
                 linkShown[g] = on;
             }
 
-            float pulse = .85f + .15f * Mathf.Sin(Time.time * 3f);
             for (int s = 0; s < 12; s++)
             {
                 int g = run.LinkOf(s);
-                var halo = seatHalo[s]; var col = seatColumn[s]; var rim = seatRim[s];
-                if (g < 0) { halo.enabled = col.enabled = rim.enabled = false; seatLightT[s] = -1f; continue; }
+                var halo = seatHalo[s]; var col = seatColumn[s]; var rim = seatRim[s]; var core = seatRimCore[s];
+                if (g < 0) { halo.enabled = col.enabled = rim.enabled = core.enabled = false; seatLightT[s] = -1f; continue; }
                 var c = LinkColor(g);
-                bool ready = run.LinkReady(g);
                 float edge = SeatEdge(s);
                 Vector2 center = SeatCenter(s);
                 float burst = 0f;
@@ -114,21 +137,25 @@ namespace Rok
                     }
                 }
                 else col.enabled = false;
-                // 받침대 둘레 빛: 연결된 동안 계속 (못 쓰는 동안은 흐리게)
+                // 받침대 둘레 빛: 연결된 동안 늘 켜져 있다 (2026-12-09 사용자 요청: 흐려지지 않고 계속 불이 들어온 상태)
                 halo.enabled = true;
                 halo.transform.position = center + new Vector2(0f, -edge * .1f);
                 float hs = edge * (2.9f + 1.2f * burst);
                 halo.transform.localScale = new Vector3(hs, hs * .85f, 1f);
-                c.a = (ready ? .7f + .2f * Mathf.Sin(Time.time * 3f + s) : .28f) + .3f * burst;
+                c.a = .75f + .25f * burst;
                 halo.color = c;
-                // 받침대 테두리 불: 같은 색 고리 (고리 그림은 지름의 82% 자리에 선이 있다)
-                rim.enabled = true;
-                rim.transform.position = center;
-                float rs = edge * 2f / .82f * (1f + .08f * burst);
-                rim.transform.localScale = new Vector3(rs, rs * .85f, 1f);
+                // 받침대 테두리 불: 같은 색 굵은 고리 + 밝은 심지. 불꽃처럼 아주 살짝만 일렁이고 꺼지거나 흐려지지 않는다.
+                float flick = 1f + .04f * Mathf.Sin(Time.time * 9f + s * 1.7f);
+                float rs = edge * 2f / RimR * layout.linkRimScale * (1f + .08f * burst) * flick;
+                rim.enabled = core.enabled = true;
+                rim.transform.position = core.transform.position = center;
+                rim.transform.localScale = core.transform.localScale = new Vector3(rs, rs * .85f, 1f);
                 var rc = LinkColor(g);
-                rc.a = ready ? layout.linkLineAlpha * pulse : layout.linkDimAlpha; // 아직 못 쓰는 연결(동물 없음·단계 부족)은 흐리게
+                rc.a = layout.linkLineAlpha;
                 rim.color = rc;
+                var cc = Color.Lerp(rc, Color.white, .6f);
+                cc.a = layout.linkRimCore;
+                core.color = cc;
             }
         }
 

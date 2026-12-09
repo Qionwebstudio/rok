@@ -66,7 +66,8 @@ namespace Rok
         public float trineBurstSize, trineSparkSize, trineBurstSeconds; // 크기(전장 px), 터짐 시간(초)
         // 연결 선·받침대 빛 (RokGame.Links.cs)
         public float linkEdge;         // 받침대 큰 원 반지름 = pedestalSize × seatSize × 이 값 (선이 나가는 끝자락)
-        public float linkLineAlpha, linkDimAlpha; // 받침대 테두리 불 진하기, 아직 못 쓰는 연결 진하기
+        public float linkLineAlpha;    // 받침대 테두리 불 진하기 (연결된 동안 늘 켜짐)
+        public float linkRimScale, linkRimCore; // 테두리 불 고리 크기(받침대 원 배수), 가운데 흰 심지 진하기
         public float[] linkPalette;    // 연결마다 다른 색 r,g,b × n (연결된 동물끼리 같은 색)
         public float linkGlowSeconds;  // 이을 때 받침대 밑에서 솟는 빛기둥 시간(초)
         // 충 임팩트: 전체 시간, 가운데까지 가는 시간, 번개 굵기 배수, 임팩트 크기(전장 px)·시간, 화면 흔들림(전장 px)·시간
@@ -79,9 +80,11 @@ namespace Rok
         // 글자끼리 겹침 비율, 글자 위아래 엇갈림(px), 두 톤 나누는 높이(0 위 ~ 1 아래), 일반 몬스터에도 띄울지
         public float hitSize, hitBossSize, hitMonsterSize, hitKillScale, hitSeconds, hitHold, hitRise, hitPop, hitPopSeconds, hitOffsetY, hitFade, hitOutline;
         public float hitStackWindow, hitStackGap, hitDigitOverlap, hitDigitJitter, hitSplit;
+        public float hitStagger;
+        public float countdownSeconds, countdownSize, countdownOffsetY; // 다음 해 카운트다운: 몇 초 전부터, 메달 지름·소환문 위 높이(화면 px, 1080 기준)       // 같은 대상 숫자끼리 뜨는 시간차(초): 아래에서 위로 차례로 쌓인다
         public int hitStackMax;
         public bool hitMonsters;
-        // 숫자 색: 종류마다 r,g,b (0 일반 공격, 1 삼합, 2 충, 3 육합, 4 처치). 위 = 진한 색, 아래 = 밝은 색. 테두리 색 r,g,b
+        // 숫자 색: 종류마다 r,g,b (0 일반 공격, 1 삼합, 2 충, 3 육합, 4 처치, 5 치명타). 위 = 진한 색, 아래 = 밝은 색. 테두리 색 r,g,b
         public float[] hitTop, hitBottom, hitOutlineColor;
         // 보스가 맞을 때: 옆으로 튕기는 폭(px)·시간, 찌그러짐 비율, 붉게 번쩍이는 시간. 체력 꼬리: 머무는 시간, 내려오는 속도(전체 비율/초)
         public float bossKick, bossKickSeconds, bossKickSquash, bossFlashSeconds, hpTrailDelay, hpTrailSpeed;
@@ -868,7 +871,7 @@ namespace Rok
                 var sh = shots[i];
                 int k = shotNext; shotNext = (shotNext + 1) % ShotPool;
                 shotFrom[k] = AnimalCenter(sh.seat);
-                shotTo[k] = MonsterCenter(sh.lap);
+                shotTo[k] = sh.boss ? BossCenter() : MonsterCenter(sh.lap);
                 shotT[k] = 0f;
                 shotKill[k] = sh.kill;
                 shotR[k].color = elementColor[RokRun.BranchElement(sh.seat)];
@@ -998,6 +1001,7 @@ namespace Rok
             DrawCenterBars(s);
             DrawSacred(s);
             DrawHits(s);
+            DrawCountdown(s);
             DrawPentagonLabels();
             DrawPopup(s);
             DrawBoard(s);

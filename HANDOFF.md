@@ -2,14 +2,12 @@
 
 - 날짜: 2026-12-09
 - 작업한 도구: Claude
-- 한 일 (사용자 요청): **보스 타격감 + 메이플 느낌 데미지 숫자** — `RokGame.Hits.cs`.
-  - 데미지 숫자(메이플 느낌): 같은 대상 연타는 위로 쌓임(hitStack*), 글자 엇갈림·겹침(hitDigit*), 두 톤(hitTop·hitBottom, 위를 잘라 덮는 방식)+8방향 테두리, 튀어나옴→멈춤(hitHold)→솟으며 흐려짐. 일반 몬스터도 작게(hitMonsters). Shot에 몬스터 id 추가.
-  - 보스 움찔: 맞는 순간 옆으로 튕기고 납작해졌다 돌아오며 붉게 번쩍(가운데 보스·길 위 현상금 보스 둘 다).
-  - 체력 꼬리: 깎인 만큼 하얗게 남았다 0.35초 뒤 따라 줄어듦(HpBarTrail).
-  - 규칙 `RokRun`: LinkShot·Shot에 dmg(들어간 피해), Shot에 bounty 추가.
-  - **에디터 Play 중 Layout.json을 저장하면 바로 다시 읽음**(LayoutHotReload, 0.5초마다 확인). 숫자 `Layout.json` hit*·bossKick*·bossFlashSeconds·hpTrail*.
-- 앞서 한 일(같은 날): 신수·결계를 동물을 바쳐 소환(`RokGame.Sacred.cs`, DESIGN 12장).
-- 이어서 한 일: 연결 선 없앰 → 받침대 테두리에 연결마다 같은 색 불 고리(`RokGame.Links.cs` seatRim, 진하기 Layout linkLineAlpha·linkDimAlpha). 공격 번개는 그대로.
-- 다음 할 일 (사용자): Play에서 숫자 크기·튀는 정도·보스 움찔 확인하고 Layout.json으로 다듬기. 신수·결계 칸 누르기 확인.
-- 다음 할 일 (Claude): 시뮬 다시 돌리기(bountyHp, 정면 보너스, SACRED=1), 고급 몬스터·보스 전용 그림, 쏠림/태과 몬스터, 합성.
-- 알려진 문제: dotnet·Unity가 없는 컴퓨터에서 작업해 **컴파일·시뮬·화면 모두 미확인**. 숫자는 OnGUI 글자라 글꼴은 기본 굵은 글꼴. 결계 감속 그림 보간 살짝 튈 수 있음. 저장 없음.
+- 한 일 (사용자 요청):
+  - 연결 표시: 선 없음 → 받침대 테두리에 굵은 같은 색 불 고리 + 밝은 심지, 연결된 동안 늘 켜짐(흐려지지 않음). `RokGame.Links.cs`, Layout linkLineAlpha·linkRimScale·linkRimCore.
+  - 데미지 숫자: 같은 대상은 hitStagger(0.06초)씩 차례로 떠 아래에서 위로 쌓임. 치명타만 빨강, 나머지 노랑(Layout hitTop·hitBottom 5번 = 치명타).
+  - 규칙: 평타 치명타(WaveData critChance 0.1·critMult 2), 왕부터 평타가 가운데 보스를 먼저 침(bossHitStage 2). 리롤 10·20·30…(rerollCost·rerollCostStep 10).
+  - 다음 해 카운트다운: 몬스터 나오기 5초 전부터 나올 소환문 위에 메달(짙은 테두리·보라 원판·금테·크림 숫자, 마지막 1초 붉게). `RokGame.Countdown.cs`, Layout countdown*.
+  - 앞서: 신수·결계 바쳐 소환, 보스 타격감·메이플 숫자, 현상금 보스 버튼(DESIGN 12장).
+- 다음 할 일 (사용자): Play에서 테두리 불·숫자 쌓임·카운트다운 메달 모양 확인(Layout.json 저장하면 Play 중 바로 반영).
+- 다음 할 일 (Claude): **밸런스 다시 맞추기**(simulations 14: 기둥을 모아 열면 클리어 98~99.8%로 너무 쉬움), 고급 몬스터·보스 전용 그림, 쏠림/태과 몬스터, 합성.
+- 알려진 문제: Unity 화면 미확인(배치 모드는 라이선스 오류로 안 됨, 스크립트 컴파일은 Unity csproj를 dotnet으로 빌드해 오류 0 확인). 새 스크립트 `RokGame.Countdown.cs.meta`는 Unity를 열면 생김(그때 커밋). 저장 없음.

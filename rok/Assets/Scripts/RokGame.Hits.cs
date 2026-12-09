@@ -9,8 +9,9 @@ namespace Rok
     public sealed partial class RokGame
     {
         const int HitPool = 128;
-        // 숫자 색 종류: 0 일반 공격, 1 삼합, 2 충, 3 육합, 4 처치(마지막 일격). 색은 Layout.json hitTop·hitBottom(종류마다 r,g,b).
-        const int HitNormal = 0, HitKillStyle = 4;
+        // 숫자 색 종류: 0 일반 공격, 1 삼합, 2 충, 3 육합, 4 처치(마지막 일격), 5 치명타. 색은 Layout.json hitTop·hitBottom(종류마다 r,g,b).
+        // 2026-12-09 사용자 요청: 치명타만 빨강, 나머지(평타 등)는 노랑.
+        const int HitNormal = 0, HitKillStyle = 4, HitCritStyle = 5;
         readonly float[] hitT = new float[HitPool];        // -1 = 빈 칸, 음수가 아닌 값 = 뜬 뒤 지난 시간
         readonly float[] hitWait = new float[HitPool];     // 뜨기 전 기다림(공격 구슬·충 번개가 닿을 때까지)
         readonly int[] hitTarget = new int[HitPool];       // 8 보스, 9 현상금 보스, 0~7 고급 몬스터, -1 일반 몬스터(자리 고정)
@@ -26,12 +27,22 @@ namespace Rok
 
         void InitHits() { for (int i = 0; i < HitPool; i++) hitT[i] = -1f; }
 
-        void AddHit(int target, int key, Vector2 at, float value, bool kill, int style, float wait)
+        void AddHit(int target, int key, Vector2 at, float value, bool kill, int style, float wait, bool crit = false)
         {
             if (value <= 0f) return;
+            // 메이플처럼: 같은 대상 숫자는 찰나(hitStagger초)씩 차례로 떠서 아래에서 위로 쌓인다.
+            // 같은 묶음에서 가장 늦게 뜨는(또는 뜬) 숫자보다 hitStagger만큼 뒤에 뜬다.
+            float latest = float.MinValue;
+            for (int i = 0; i < HitPool; i++)
+            {
+                if (hitT[i] < 0f || hitKey[i] != key) continue;
+                float land = hitWait[i] > 0f ? hitWait[i] : -hitT[i]; // 지금 기준 뜨는 때 (이미 떴으면 음수)
+                if (land > latest) latest = land;
+            }
+            if (latest > float.MinValue) wait = Mathf.Max(wait, latest + layout.hitStagger);
             int k = hitNext; hitNext = (hitNext + 1) % HitPool;
             hitT[k] = 0f; hitWait[k] = wait; hitTarget[k] = target; hitKey[k] = key; hitKill[k] = kill;
-            hitStyle[k] = kill ? HitKillStyle : style;
+            hitStyle[k] = crit ? HitCritStyle : kill ? HitKillStyle : style;
             hitAt[k] = at;
             hitText[k] = Mathf.Max(1, Mathf.RoundToInt(value)).ToString();
             hitStack[k] = -1;
@@ -67,8 +78,9 @@ namespace Rok
             for (int i = 0; i < shots.Count; i++)
             {
                 var sh = shots[i];
-                if (sh.bounty) AddHit(9, 9, Vector2.zero, sh.dmg, sh.kill, HitNormal, layout.shotSeconds);
-                else if (layout.hitMonsters) AddHit(-1, 1000 + sh.id, MonsterCenter(sh.lap), sh.dmg, sh.kill, HitNormal, layout.shotSeconds);
+                if (sh.boss) AddHit(8, 8, Vector2.zero, sh.dmg, sh.kill, HitNormal, layout.shotSeconds, sh.crit);
+                else if (sh.bounty) AddHit(9, 9, Vector2.zero, sh.dmg, sh.kill, HitNormal, layout.shotSeconds, sh.crit);
+                else if (layout.hitMonsters) AddHit(-1, 1000 + sh.id, MonsterCenter(sh.lap), sh.dmg, sh.kill, HitNormal, layout.shotSeconds, sh.crit);
             }
         }
 
