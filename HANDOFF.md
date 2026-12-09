@@ -3,7 +3,8 @@
 - 날짜: 2026-12-09
 - 작업한 도구: Claude
 - 한 일 (사용자 요청):
-  - 연결 표시: 선 없음 → 받침대 테두리에 굵은 같은 색 불 고리 + 밝은 심지, 연결된 동안 늘 켜짐(흐려지지 않음). `RokGame.Links.cs`, Layout linkLineAlpha·linkRimScale·linkRimCore.
+  - 연결 표시: 선·테두리 고리 없음 → 받침대 밑에서 위로 비추는 빛기둥 + 빛 웅덩이 + 불티, 늘 켜짐. 연결마다 고유 색(Layout linkTrineColors·linkClashColors·linkHarmonyColors, 크기 linkBeam*·linkEmber*). `RokGame.Links.cs`.
+  - 신수·결계 소환 가능 표시는 회색 칸에만(동물 자리 테두리 없앰). `RokGame.Sacred.cs`.
   - 데미지 숫자: 같은 대상은 hitStagger(0.06초)씩 차례로 떠 아래에서 위로 쌓임. 치명타만 빨강, 나머지 노랑(Layout hitTop·hitBottom 5번 = 치명타).
   - 규칙: 평타 치명타(WaveData critChance 0.1·critMult 2), 왕부터 평타가 가운데 보스를 먼저 침(bossHitStage 2). 리롤 10·20·30…(rerollCost·rerollCostStep 10).
   - 다음 해 카운트다운: 몬스터 나오기 5초 전부터 나올 소환문 위에 메달(짙은 테두리·보라 원판·금테·크림 숫자, 마지막 1초 붉게). `RokGame.Countdown.cs`, Layout countdown*.

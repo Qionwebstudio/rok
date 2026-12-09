@@ -178,7 +178,7 @@ namespace Rok
                 Vector2 target = TargetPos(linkFxTarget[g]);
                 int near = m[0]; float nd = float.MaxValue;
                 foreach (var s in m) { float d = (SeatCenter(s) - target).sqrMagnitude; if (d < nd) { nd = d; near = s; } }
-                var lc = linkColor[g] >= 0 ? LinkColor(g) : Color.white;
+                var lc = LinkColor(g);
                 Bolt(strikeBeam[g], strikeCore[g], EdgeToward(near, target), target, thick * 1.2f * StageThick(near), Color.Lerp(lc, Color.white, .25f), frame + 1, alpha2);
             }
 

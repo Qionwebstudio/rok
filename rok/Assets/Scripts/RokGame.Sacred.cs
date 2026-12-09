@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Rok
 {
-    // 신수·결계 소환 화면: 조합식이 맞으면 회색 칸이 빛나고 바칠 동물 자리에 금빛 테두리가 깜빡인다.
+    // 신수·결계 소환 화면: 조합식이 맞으면 소환될 회색 칸만 빛난다(동물 자리에는 표시 없음).
     // 칸을 누르면 동물을 바치고 신수(동서남북)·결계(대각선)가 내려앉는다. 규칙은 RokRun.SummonGuardian·SummonWard.
     // 결계 그림은 아직 없어서 괘 이름 한자(艮·巽·坤·乾)와 오행 색 고리로 그린다.
     public sealed partial class RokGame
@@ -70,8 +70,7 @@ namespace Rok
                 smallStyle.fontSize = Mathf.RoundToInt(28 * s);
                 string label = k % 2 == 0 ? Texts.GuardianNames[i] : Texts.WardNames[i];
                 Shadowed(new Rect(p.x - 100f * s, p.y - 18f * s, 200f * s, 36f * s), label, smallStyle, Gold, 2f * s);
-                var seats = k % 2 == 0 ? RokRun.Directions[i] : RokRun.Corners[i];
-                foreach (var seat in seats) SeatRing(seat, new Color(Gold.r, Gold.g, Gold.b, .35f + .45f * pulse), 6f * s);
+                // 바칠 동물 자리에는 표시하지 않는다(2026-12-09 사용자 요청: 소환되는 칸에만)
             }
             smallStyle.fontSize = Mathf.RoundToInt(34 * s);
         }

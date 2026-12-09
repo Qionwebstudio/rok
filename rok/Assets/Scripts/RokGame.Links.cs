@@ -3,17 +3,20 @@ using UnityEngine;
 namespace Rok
 {
     // 연결(삼합·충·육합) 화면: 연결된 받침대 빛, 드래그로 잇기, 모두 바꾸기 버튼. 규칙은 RokRun(SetLink·SetAllLinks).
-    // - 동물끼리 잇는 선은 그리지 않는다(2026-12-09 사용자 요청). 연결은 받침대 테두리에 같은 색 불로만 보인다.
-    // - 연결된 동물은 연결마다 같은 색으로 받침대 밑에서 위로 빛기둥이 솟았다가(짜잔) 받침대 둘레 빛으로 남는다.
+    // - 동물끼리 잇는 선은 그리지 않는다(2026-12-09 사용자 요청). 연결은 받침대 밑에서 위로 비추는 불빛으로 보인다:
+    //   동물 뒤로 솟는 빛기둥 + 받침대 위 빛 웅덩이 + 받침대 둘레 빛 + 위로 떠오르는 불티. 연결된 동안 늘 켜져 있다.
+    // - 색은 연결마다 고정된 고유 색(삼합 4개·충 6개·육합 6개, 같은 종류끼리 겹치지 않음, Layout.json linkTrineColors·linkClashColors·linkHarmonyColors).
+    // - 이을 때는 같은 색 빛기둥이 크게 솟았다가(짜잔) 늘 켜진 불빛으로 남는다.
     // - 드래그: 동물에서 동물로 끈다. 관계가 있는 짝에 닿으면 테두리, 삼합은 두 마리를 이으면 세 번째까지 가이드. 놓을 때 다 이었으면 연결.
     public sealed partial class RokGame
     {
-        readonly int[] linkColor = new int[16];              // 연결마다 팔레트 색 번호 (-1 = 꺼짐)
         readonly bool[] linkShown = new bool[16];
-        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatRim = new SpriteRenderer[12], seatRimCore = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12];
-        Sprite rimSprite, rimCoreSprite;
+        readonly Color[] linkColors = new Color[16];         // 연결마다 고정 색
+        const int Embers = 5;                                // 자리마다 떠오르는 불티 수
+        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatBeam = new SpriteRenderer[12], seatBeamCore = new SpriteRenderer[12],
+                                  seatPool = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12], seatEmber = new SpriteRenderer[12 * Embers];
+        Sprite beamSprite;
         readonly float[] seatLightT = new float[12];         // 빛기둥 연출 시간 (-1 = 끝)
-        Color[] linkPalette;
 
         // 드래그
         bool dragging;
@@ -23,43 +26,49 @@ namespace Rok
 
         static readonly Color[] KindColors = { new Color(1f, .82f, .3f), new Color(1f, .3f, .22f), new Color(.45f, 1f, .55f) }; // 삼합·충·육합
 
-        // 고리 그림(월드 크기 1): 반지름 r(지름 비율 0~1) 자리에 굵기 band의 꽉 찬 띠, 그 밖으로 glow만큼 부드럽게 번진다
-        static Sprite MakeRim(int n, float r, float band, float glow)
+        // 위로 비추는 빛기둥 그림(월드 1×1, 아래 가운데가 기준점): 가로는 가운데가 밝고 양옆으로 부드럽게, 세로는 아래가 진하고 위로 갈수록 사라진다
+        static Sprite MakeBeam(int w, int h)
         {
-            var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            var px = new Color32[n * n];
-            float c = (n - 1) / 2f;
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            {
+                float v = y / (h - 1f);                          // 0 아래 ~ 1 위
+                float fy = Mathf.Pow(1f - v, 1.4f) * Mathf.Clamp01(v * 12f + .35f); // 맨 아래는 살짝 부드럽게
+                for (int x = 0; x < w; x++)
                 {
-                    float d = Mathf.Abs(Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c - r);
-                    float a = d <= band ? 1f : Mathf.Clamp01(1f - (d - band) / Mathf.Max(.001f, glow));
-                    a = a * a * (3f - 2f * a);
-                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255f));
+                    float u = Mathf.Abs(x - (w - 1) / 2f) / ((w - 1) / 2f);
+                    float fx = Mathf.Clamp01(1f - u); fx = fx * fx * (3f - 2f * fx);
+                    px[y * w + x] = new Color32(255, 255, 255, (byte)(fx * fy * 255f));
                 }
+            }
             t.SetPixels32(px);
             t.Apply();
-            return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(.5f, .5f), n);
+            return Sprite.Create(t, new Rect(0, 0, w, h), new Vector2(.5f, 0f), w);
         }
-
-        const float RimR = .8f; // 고리 그림에서 띠가 있는 반지름(지름 비율)
 
         void SetupLinks()
         {
-            rimSprite = MakeRim(160, RimR, .045f, .16f);
-            rimCoreSprite = MakeRim(160, RimR, .012f, .03f);
+            beamSprite = MakeBeam(48, 192);
             for (int s = 0; s < 12; s++)
             {
-                seatHalo[s] = MakeFx("SeatHalo", softDot, -2936);   // 받침대 뒤: 둘레로 빛이 번진다
-                seatRim[s] = MakeFx("SeatRim", rimSprite, -2890);   // 받침대 테두리: 같은 색 불 고리(굵은 띠 + 바깥 번짐)
-                seatRimCore[s] = MakeFx("SeatRimCore", rimCoreSprite, -2889); // 불 고리 가운데 밝은 심지
-                seatColumn[s] = MakeFx("SeatLight", softDot, 2980); // 동물 위: 솟는 빛기둥
+                seatHalo[s] = MakeFx("SeatHalo", softDot, -2936);      // 받침대 뒤: 둘레로 빛이 번진다
+                seatBeam[s] = MakeFx("SeatBeam", beamSprite, -2880);   // 받침대 위·동물 뒤: 위로 비추는 빛기둥
+                seatBeamCore[s] = MakeFx("SeatBeamCore", beamSprite, -2879); // 빛기둥 가운데 밝은 심
+                seatPool[s] = MakeFx("SeatPool", softDot, -2890);      // 받침대 위 빛 웅덩이
+                seatColumn[s] = MakeFx("SeatLight", softDot, 2980);    // 이을 때 동물 앞으로 솟는 빛기둥(짜잔)
+                for (int k = 0; k < Embers; k++) seatEmber[s * Embers + k] = MakeFx("SeatEmber", softDot, 2982); // 떠오르는 불티
                 seatLightT[s] = -1f;
             }
-            var p = layout.linkPalette;
-            linkPalette = new Color[p.Length / 3];
-            for (int i = 0; i < linkPalette.Length; i++) linkPalette[i] = new Color(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
-            for (int g = 0; g < 16; g++) linkColor[g] = -1;
+            // 연결마다 고정 색: 종류 안에서 차례대로 그 종류 색 목록에서 고른다
+            int[] n = new int[3];
+            for (int g = 0; g < 16; g++)
+            {
+                int kind = RokRun.LinkKind(g);
+                var list = kind == RokRun.KindTrine ? layout.linkTrineColors : kind == RokRun.KindClash ? layout.linkClashColors : layout.linkHarmonyColors;
+                int i = n[kind]++;
+                linkColors[g] = list != null && list.Length >= 3 ? HitColor(list, i % (list.Length / 3)) : Color.white;
+            }
         }
 
         Vector2 SeatCenter(int s) => FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1]);
@@ -81,39 +90,29 @@ namespace Rok
             return true;
         }
 
-        Color LinkColor(int g) => linkPalette[Mathf.Clamp(linkColor[g], 0, linkPalette.Length - 1)];
-
-        int FreeLinkColor()
-        {
-            for (int i = 0; i < linkPalette.Length; i++)
-            {
-                bool used = false;
-                for (int g = 0; g < 16; g++) if (linkShown[g] && linkColor[g] == i) used = true;
-                if (!used) return i;
-            }
-            return 0;
-        }
+        Color LinkColor(int g) => linkColors[g];
 
         void UpdateLinks(float dt)
         {
-            // 새로 켜진 연결: 비어 있는 색을 주고 받침대 빛기둥을 솟게 한다
+            // 새로 켜진 연결: 받침대 빛기둥을 크게 솟게 한다
             for (int g = 0; g < 16; g++)
             {
                 bool on = run.linkOn[g];
-                if (on && !linkShown[g])
-                {
-                    linkColor[g] = FreeLinkColor();
-                    foreach (var s in RokRun.Links[g]) seatLightT[s] = 0f;
-                }
-                if (!on) linkColor[g] = -1;
+                if (on && !linkShown[g]) foreach (var s in RokRun.Links[g]) seatLightT[s] = 0f;
                 linkShown[g] = on;
             }
 
             for (int s = 0; s < 12; s++)
             {
                 int g = run.LinkOf(s);
-                var halo = seatHalo[s]; var col = seatColumn[s]; var rim = seatRim[s]; var core = seatRimCore[s];
-                if (g < 0) { halo.enabled = col.enabled = rim.enabled = core.enabled = false; seatLightT[s] = -1f; continue; }
+                var halo = seatHalo[s]; var col = seatColumn[s];
+                if (g < 0)
+                {
+                    halo.enabled = col.enabled = seatBeam[s].enabled = seatBeamCore[s].enabled = seatPool[s].enabled = false;
+                    for (int k = 0; k < Embers; k++) seatEmber[s * Embers + k].enabled = false;
+                    seatLightT[s] = -1f;
+                    continue;
+                }
                 var c = LinkColor(g);
                 float edge = SeatEdge(s);
                 Vector2 center = SeatCenter(s);
@@ -142,20 +141,48 @@ namespace Rok
                 halo.transform.position = center + new Vector2(0f, -edge * .1f);
                 float hs = edge * (2.9f + 1.2f * burst);
                 halo.transform.localScale = new Vector3(hs, hs * .85f, 1f);
-                c.a = .75f + .25f * burst;
+                c.a = .85f + .15f * burst;
                 halo.color = c;
-                // 받침대 테두리 불: 같은 색 굵은 고리 + 밝은 심지. 불꽃처럼 아주 살짝만 일렁이고 꺼지거나 흐려지지 않는다.
-                float flick = 1f + .04f * Mathf.Sin(Time.time * 9f + s * 1.7f);
-                float rs = edge * 2f / RimR * layout.linkRimScale * (1f + .08f * burst) * flick;
-                rim.enabled = core.enabled = true;
-                rim.transform.position = core.transform.position = center;
-                rim.transform.localScale = core.transform.localScale = new Vector3(rs, rs * .85f, 1f);
-                var rc = LinkColor(g);
-                rc.a = layout.linkLineAlpha;
-                rim.color = rc;
-                var cc = Color.Lerp(rc, Color.white, .6f);
-                cc.a = layout.linkRimCore;
-                core.color = cc;
+
+                // 받침대 밑에서 위로 비추는 불빛 (늘 켜짐, 불처럼 살짝 일렁임)
+                var lc = LinkColor(g);
+                float flick = 1f + .06f * Mathf.Sin(Time.time * 9f + s * 1.7f) + .04f * Mathf.Sin(Time.time * 23f + s);
+                Vector2 basePos = center - new Vector2(0f, edge * layout.linkBeamBase);
+                float bh = layout.animalHeights[Mathf.Clamp(shownStage[s], 0, 3)] * pxToWorld * layout.linkBeamHeight * (1f + .3f * burst);
+                float bw = edge * 2f * layout.linkBeamWidth * flick;
+                var beam = seatBeam[s];
+                beam.enabled = true;
+                beam.transform.position = basePos;
+                beam.transform.localScale = new Vector3(bw, bh * flick, 1f);
+                beam.color = new Color(lc.r, lc.g, lc.b, layout.linkBeamAlpha);
+                var bc = seatBeamCore[s];
+                bc.enabled = true;
+                bc.transform.position = basePos;
+                bc.transform.localScale = new Vector3(bw * .35f, bh * .8f * flick, 1f);
+                var core = Color.Lerp(lc, Color.white, .55f); core.a = layout.linkBeamAlpha * .9f;
+                bc.color = core;
+                // 받침대 위 빛 웅덩이(납작한 타원)
+                var pool = seatPool[s];
+                pool.enabled = true;
+                pool.transform.position = center + new Vector2(0f, -edge * .05f);
+                float ps = edge * 2.2f * flick;
+                pool.transform.localScale = new Vector3(ps, ps * .45f, 1f);
+                var pc = Color.Lerp(lc, Color.white, .25f); pc.a = .9f;
+                pool.color = pc;
+                // 떠오르는 불티: 빛기둥 안에서 아래→위로 떠오르며 사라진다 (자리·차례마다 다른 박자)
+                for (int k = 0; k < Embers; k++)
+                {
+                    var em = seatEmber[s * Embers + k];
+                    float ph = Mathf.Repeat(Time.time / layout.linkEmberSeconds + k / (float)Embers + s * .13f, 1f);
+                    float sway = Mathf.Sin((ph * 3f + k) * Mathf.PI) * bw * .12f;
+                    float lane = ((k * 37 + s * 11) % 9 / 8f - .5f) * bw * .5f;
+                    em.enabled = true;
+                    em.transform.position = basePos + new Vector2(lane + sway, bh * .85f * ph);
+                    float es = edge * layout.linkEmberSize * (1f - .5f * ph);
+                    em.transform.localScale = new Vector3(es, es, 1f);
+                    var ec = Color.Lerp(lc, Color.white, .4f); ec.a = Mathf.Sin(ph * Mathf.PI);
+                    em.color = ec;
+                }
             }
         }
 
