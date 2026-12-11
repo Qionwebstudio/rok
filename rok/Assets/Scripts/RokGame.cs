@@ -104,7 +104,11 @@ namespace Rok
         public float[] seats;          // 12자리 받침대 큰 원 가운데(px) x,y × 12 (子부터 亥까지)
         public string[] animalStages;  // 성장 단계별 그림 폴더: 새끼·성체·왕·영수
         public string[] animalNames;   // 12지 동물 파일 이름 (子부터 亥까지). 모두 왼쪽을 보는 그림
-        public float[] animalHeights;  // 단계별 동물 키(px, 전장 그림 기준)
+        public float[] animalHeights;  // 단계별 동물 몸 키(px, 전장 기준) — 그림 크기가 아니라 연출(공격 시작점·진화 빛) 높이에 쓴다
+        public float animalArtScale;   // 동물 그림 1px이 전장 몇 px인지 (2026-12-12: 512 캔버스 공통 배율 그림)
+        public float[] animalStageScale; // 단계별 추가 배율(새끼·성체·왕·영수) — 그림 속 단계 차이를 조금 줄이거나 늘린다
+        public float[] animalSizeFix;  // 동물별 보정(子~亥 12개, 1 = 그대로)
+        public float[] animalPivot;    // 그림 속 발 기준점(px, 위에서) — 캔버스 그림자 가운데
         public float shotSeconds;      // 공격이 날아가는 시간
         public float shotSize;         // 공격 구슬 지름(px)
         public float[] elementColors;  // 오행 색 r,g,b × 5 (목·화·토·금·수)
@@ -340,9 +344,11 @@ namespace Rok
             {
                 for (int st = 0; st < 4; st++)
                 {
+                    // 동물 그림은 모두 같은 크기 캔버스·같은 배율(AGENTS 4-1). 그림 1px = 전장 1px로 만들고, 크기는 DrawAnimals에서 AnimalScale로 곱한다.
                     var t = Resources.Load<Texture2D>(layout.animalStages[st] + layout.animalNames[i]);
-                    float h = layout.animalHeights[st] * pxToWorld;
-                    animalSprites[i, st] = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, 0f), t.height / h);
+                    var pv = layout.animalPivot != null && layout.animalPivot.Length == 2
+                        ? new Vector2(layout.animalPivot[0] / t.width, 1f - layout.animalPivot[1] / t.height) : new Vector2(.5f, 0f);
+                    animalSprites[i, st] = Sprite.Create(t, new Rect(0, 0, t.width, t.height), pv, 1f / pxToWorld);
                 }
                 var r = new GameObject("Animal").AddComponent<SpriteRenderer>();
                 r.sprite = animalSprites[i, 0];
@@ -856,9 +862,20 @@ namespace Rok
                 if (popT[s] > 0f) { popT[s] -= dt; k = Mathf.Sin(Mathf.Clamp01(popT[s] / layout.animalPop) * Mathf.PI); }
                 Vector2 foot = FieldToWorld(layout.seats[s * 2], layout.seats[s * 2 + 1] + layout.animalFoot);
                 r.transform.position = foot;
-                r.transform.localScale = new Vector3(1f - .15f * k, 1f + .3f * k, 1f); // 위로 늘었다 돌아옴
+                float size = AnimalScale(s, st);
+                r.transform.localScale = new Vector3(size * (1f - .15f * k), size * (1f + .3f * k), 1f); // 위로 늘었다 돌아옴
                 r.sortingOrder = -(int)(foot.y * 100f);
             }
+        }
+
+        // 동물 그림 배율(전장 px ÷ 그림 px) = 전체 × 단계 × 동물별 보정. Play 중 Layout.json을 고치면 바로 바뀐다.
+        float AnimalScale(int s, int st)
+        {
+            float k = layout.animalArtScale > 0f ? layout.animalArtScale : 1f;
+            var ss = layout.animalStageScale; var fx = layout.animalSizeFix;
+            if (ss != null && st >= 0 && st < ss.Length) k *= ss[st];
+            if (fx != null && s < fx.Length && fx[s] > 0f) k *= fx[s];
+            return k;
         }
 
         // 동물 몸 가운데(공격이 나가는 곳)
