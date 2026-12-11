@@ -1,0 +1,1414 @@
+[
+    {
+        "file":  "ui/meta/element/bg_element.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "element 화면 bg_element"
+    },
+    {
+        "file":  "ui/meta/element/detail_panel.png",
+        "size":  [
+                     315,
+                     190
+                 ],
+        "slice":  [
+                      95,
+                      95,
+                      57,
+                      57
+                  ],
+        "use":  "element 화면 detail_panel"
+    },
+    {
+        "file":  "ui/meta/element/element_wheel.png",
+        "size":  [
+                     279,
+                     250
+                 ],
+        "slice":  null,
+        "use":  "element 화면 element_wheel"
+    },
+    {
+        "file":  "ui/meta/element/emblem_earth.png",
+        "size":  [
+                     257,
+                     278
+                 ],
+        "slice":  null,
+        "use":  "element 화면 emblem_earth"
+    },
+    {
+        "file":  "ui/meta/element/emblem_fire.png",
+        "size":  [
+                     265,
+                     218
+                 ],
+        "slice":  null,
+        "use":  "element 화면 emblem_fire"
+    },
+    {
+        "file":  "ui/meta/element/emblem_metal.png",
+        "size":  [
+                     257,
+                     206
+                 ],
+        "slice":  null,
+        "use":  "element 화면 emblem_metal"
+    },
+    {
+        "file":  "ui/meta/element/emblem_water.png",
+        "size":  [
+                     272,
+                     245
+                 ],
+        "slice":  null,
+        "use":  "element 화면 emblem_water"
+    },
+    {
+        "file":  "ui/meta/element/emblem_wood.png",
+        "size":  [
+                     254,
+                     280
+                 ],
+        "slice":  null,
+        "use":  "element 화면 emblem_wood"
+    },
+    {
+        "file":  "ui/meta/element/tab_all.png",
+        "size":  [
+                     274,
+                     169
+                 ],
+        "slice":  [
+                      83,
+                      83,
+                      51,
+                      51
+                  ],
+        "use":  "element 화면 tab_all"
+    },
+    {
+        "file":  "ui/meta/element/tab_element_earth.png",
+        "size":  [
+                     396,
+                     396
+                 ],
+        "slice":  [
+                      119,
+                      119,
+                      119,
+                      119
+                  ],
+        "use":  "element 화면 tab_element_earth"
+    },
+    {
+        "file":  "ui/meta/element/tab_element_fire.png",
+        "size":  [
+                     397,
+                     396
+                 ],
+        "slice":  [
+                      120,
+                      120,
+                      119,
+                      119
+                  ],
+        "use":  "element 화면 tab_element_fire"
+    },
+    {
+        "file":  "ui/meta/element/tab_element_metal.png",
+        "size":  [
+                     397,
+                     396
+                 ],
+        "slice":  [
+                      120,
+                      120,
+                      119,
+                      119
+                  ],
+        "use":  "element 화면 tab_element_metal"
+    },
+    {
+        "file":  "ui/meta/element/tab_element_water.png",
+        "size":  [
+                     397,
+                     396
+                 ],
+        "slice":  [
+                      120,
+                      120,
+                      119,
+                      119
+                  ],
+        "use":  "element 화면 tab_element_water"
+    },
+    {
+        "file":  "ui/meta/element/tab_element_wood.png",
+        "size":  [
+                     396,
+                     396
+                 ],
+        "slice":  [
+                      119,
+                      119,
+                      119,
+                      119
+                  ],
+        "use":  "element 화면 tab_element_wood"
+    },
+    {
+        "file":  "ui/meta/home/bg_home.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "home 화면 bg_home"
+    },
+    {
+        "file":  "ui/meta/home/chapter_plate.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "home 화면 chapter_plate"
+    },
+    {
+        "file":  "ui/meta/home/day_slot_done.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "home 화면 day_slot_done"
+    },
+    {
+        "file":  "ui/meta/home/day_slot_gift.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "home 화면 day_slot_gift"
+    },
+    {
+        "file":  "ui/meta/home/day_slot_locked.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "home 화면 day_slot_locked"
+    },
+    {
+        "file":  "ui/meta/home/icon_chest.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "home 화면 icon_chest"
+    },
+    {
+        "file":  "ui/meta/home/icon_codex.png",
+        "size":  [
+                     285,
+                     224
+                 ],
+        "slice":  null,
+        "use":  "home 화면 icon_codex"
+    },
+    {
+        "file":  "ui/meta/home/icon_event.png",
+        "size":  [
+                     255,
+                     265
+                 ],
+        "slice":  null,
+        "use":  "home 화면 icon_event"
+    },
+    {
+        "file":  "ui/meta/home/icon_mail.png",
+        "size":  [
+                     228,
+                     180
+                 ],
+        "slice":  null,
+        "use":  "home 화면 icon_mail"
+    },
+    {
+        "file":  "ui/meta/home/icon_quest.png",
+        "size":  [
+                     284,
+                     233
+                 ],
+        "slice":  null,
+        "use":  "home 화면 icon_quest"
+    },
+    {
+        "file":  "ui/meta/home/icon_scroll_quest.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "home 화면 icon_scroll_quest"
+    },
+    {
+        "file":  "ui/meta/home/icon_tree.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "home 화면 icon_tree"
+    },
+    {
+        "file":  "ui/meta/home/menu_tile.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "home 화면 menu_tile"
+    },
+    {
+        "file":  "ui/meta/home/portrait_hero.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "home 화면 portrait_hero"
+    },
+    {
+        "file":  "ui/meta/home/profile_frame.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "home 화면 profile_frame"
+    },
+    {
+        "file":  "ui/meta/home/stage_round.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "home 화면 stage_round"
+    },
+    {
+        "file":  "ui/meta/journey/bg_journey.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "journey 화면 bg_journey"
+    },
+    {
+        "file":  "ui/meta/journey/boss_card.png",
+        "size":  [
+                     349,
+                     240
+                 ],
+        "slice":  [
+                      105,
+                      105,
+                      72,
+                      72
+                  ],
+        "use":  "journey 화면 boss_card"
+    },
+    {
+        "file":  "ui/meta/journey/card_stage_locked.png",
+        "size":  [
+                     360,
+                     250
+                 ],
+        "slice":  [
+                      108,
+                      108,
+                      75,
+                      75
+                  ],
+        "use":  "journey 화면 card_stage_locked"
+    },
+    {
+        "file":  "ui/meta/journey/card_stage_open.png",
+        "size":  [
+                     253,
+                     249
+                 ],
+        "slice":  [
+                      76,
+                      76,
+                      75,
+                      75
+                  ],
+        "use":  "journey 화면 card_stage_open"
+    },
+    {
+        "file":  "ui/meta/journey/card_stage_selected.png",
+        "size":  [
+                     370,
+                     252
+                 ],
+        "slice":  [
+                      111,
+                      111,
+                      76,
+                      76
+                  ],
+        "use":  "journey 화면 card_stage_selected"
+    },
+    {
+        "file":  "ui/meta/journey/chapter_art.png",
+        "size":  [
+                     512,
+                     220
+                 ],
+        "slice":  null,
+        "use":  "journey 화면 chapter_art"
+    },
+    {
+        "file":  "ui/meta/journey/reward_node.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "journey 화면 reward_node"
+    },
+    {
+        "file":  "ui/meta/journey/reward_node_done.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "journey 화면 reward_node_done"
+    },
+    {
+        "file":  "ui/meta/journey/reward_track.png",
+        "size":  [
+                     362,
+                     216
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      65,
+                      65
+                  ],
+        "use":  "journey 화면 reward_track"
+    },
+    {
+        "file":  "ui/meta/map/bg_map.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "map 화면 bg_map"
+    },
+    {
+        "file":  "ui/meta/map/book_detail.png",
+        "size":  [
+                     370,
+                     257
+                 ],
+        "slice":  null,
+        "use":  "map 화면 book_detail"
+    },
+    {
+        "file":  "ui/meta/map/icon_chest_reward.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "map 화면 icon_chest_reward"
+    },
+    {
+        "file":  "ui/meta/map/node_boss.png",
+        "size":  [
+                     363,
+                     257
+                 ],
+        "slice":  null,
+        "use":  "map 화면 node_boss"
+    },
+    {
+        "file":  "ui/meta/map/node_clear.png",
+        "size":  [
+                     258,
+                     192
+                 ],
+        "slice":  null,
+        "use":  "map 화면 node_clear"
+    },
+    {
+        "file":  "ui/meta/map/node_current.png",
+        "size":  [
+                     257,
+                     231
+                 ],
+        "slice":  null,
+        "use":  "map 화면 node_current"
+    },
+    {
+        "file":  "ui/meta/map/node_locked.png",
+        "size":  [
+                     251,
+                     235
+                 ],
+        "slice":  null,
+        "use":  "map 화면 node_locked"
+    },
+    {
+        "file":  "ui/meta/map/stars_0.png",
+        "size":  [
+                     192,
+                     64
+                 ],
+        "slice":  null,
+        "use":  "map 화면 stars_0"
+    },
+    {
+        "file":  "ui/meta/map/stars_1.png",
+        "size":  [
+                     192,
+                     64
+                 ],
+        "slice":  null,
+        "use":  "map 화면 stars_1"
+    },
+    {
+        "file":  "ui/meta/map/stars_2.png",
+        "size":  [
+                     192,
+                     64
+                 ],
+        "slice":  null,
+        "use":  "map 화면 stars_2"
+    },
+    {
+        "file":  "ui/meta/map/stars_3.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "map 화면 stars_3"
+    },
+    {
+        "file":  "ui/meta/onboarding/bg_onboarding.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "onboarding 화면 bg_onboarding"
+    },
+    {
+        "file":  "ui/meta/onboarding/dropdown_arrow.png",
+        "size":  [
+                     343,
+                     246
+                 ],
+        "slice":  [
+                      103,
+                      103,
+                      74,
+                      74
+                  ],
+        "use":  "onboarding 화면 dropdown_arrow"
+    },
+    {
+        "file":  "ui/meta/onboarding/form_panel.png",
+        "size":  [
+                     370,
+                     253
+                 ],
+        "slice":  [
+                      111,
+                      111,
+                      76,
+                      76
+                  ],
+        "use":  "onboarding 화면 form_panel"
+    },
+    {
+        "file":  "ui/meta/onboarding/input_field.png",
+        "size":  [
+                     356,
+                     132
+                 ],
+        "slice":  [
+                      107,
+                      107,
+                      40,
+                      40
+                  ],
+        "use":  "onboarding 화면 input_field"
+    },
+    {
+        "file":  "ui/meta/onboarding/input_field_alt.png",
+        "size":  [
+                     266,
+                     90
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      27,
+                      27
+                  ],
+        "use":  "onboarding 화면 input_field_alt"
+    },
+    {
+        "file":  "ui/meta/onboarding/mascot_scribe.png",
+        "size":  [
+                     512,
+                     427
+                 ],
+        "slice":  null,
+        "use":  "onboarding 화면 mascot_scribe"
+    },
+    {
+        "file":  "ui/meta/onboarding/pillar_card_back.png",
+        "size":  [
+                     190,
+                     235
+                 ],
+        "slice":  [
+                      57,
+                      57,
+                      71,
+                      71
+                  ],
+        "use":  "onboarding 화면 pillar_card_back"
+    },
+    {
+        "file":  "ui/meta/onboarding/pillar_card_empty.png",
+        "size":  [
+                     247,
+                     265
+                 ],
+        "slice":  [
+                      75,
+                      75,
+                      80,
+                      80
+                  ],
+        "use":  "onboarding 화면 pillar_card_empty"
+    },
+    {
+        "file":  "ui/meta/onboarding/title_plate.png",
+        "size":  [
+                     344,
+                     242
+                 ],
+        "slice":  [
+                      104,
+                      104,
+                      73,
+                      73
+                  ],
+        "use":  "onboarding 화면 title_plate"
+    },
+    {
+        "file":  "ui/meta/shared/badge_red.png",
+        "size":  [
+                     153,
+                     156
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 badge_red"
+    },
+    {
+        "file":  "ui/meta/shared/bar_fill_gold.png",
+        "size":  [
+                     308,
+                     79
+                 ],
+        "slice":  [
+                      93,
+                      93,
+                      24,
+                      24
+                  ],
+        "use":  "shared 화면 bar_fill_gold"
+    },
+    {
+        "file":  "ui/meta/shared/bar_fill_green.png",
+        "size":  [
+                     303,
+                     78
+                 ],
+        "slice":  [
+                      91,
+                      91,
+                      24,
+                      24
+                  ],
+        "use":  "shared 화면 bar_fill_green"
+    },
+    {
+        "file":  "ui/meta/shared/bar_frame.png",
+        "size":  [
+                     312,
+                     84
+                 ],
+        "slice":  [
+                      94,
+                      94,
+                      26,
+                      26
+                  ],
+        "use":  "shared 화면 bar_frame"
+    },
+    {
+        "file":  "ui/meta/shared/btn_gold.png",
+        "size":  [
+                     269,
+                     247
+                 ],
+        "slice":  [
+                      81,
+                      81,
+                      75,
+                      75
+                  ],
+        "use":  "shared 화면 btn_gold"
+    },
+    {
+        "file":  "ui/meta/shared/btn_paper_small.png",
+        "size":  [
+                     235,
+                     131
+                 ],
+        "slice":  [
+                      71,
+                      71,
+                      40,
+                      40
+                  ],
+        "use":  "shared 화면 btn_paper_small"
+    },
+    {
+        "file":  "ui/meta/shared/btn_wood_arrow.png",
+        "size":  [
+                     360,
+                     171
+                 ],
+        "slice":  [
+                      108,
+                      108,
+                      52,
+                      52
+                  ],
+        "use":  "shared 화면 btn_wood_arrow"
+    },
+    {
+        "file":  "ui/meta/shared/btn_wood_big.png",
+        "size":  [
+                     362,
+                     157
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      48,
+                      48
+                  ],
+        "use":  "shared 화면 btn_wood_big"
+    },
+    {
+        "file":  "ui/meta/shared/icon_arrow_right.png",
+        "size":  [
+                     148,
+                     186
+                 ],
+        "slice":  [
+                      45,
+                      45,
+                      56,
+                      56
+                  ],
+        "use":  "shared 화면 icon_arrow_right"
+    },
+    {
+        "file":  "ui/meta/shared/icon_back.png",
+        "size":  [
+                     157,
+                     190
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_back"
+    },
+    {
+        "file":  "ui/meta/shared/icon_check.png",
+        "size":  [
+                     218,
+                     184
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_check"
+    },
+    {
+        "file":  "ui/meta/shared/icon_coin.png",
+        "size":  [
+                     226,
+                     229
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_coin"
+    },
+    {
+        "file":  "ui/meta/shared/icon_essence.png",
+        "size":  [
+                     195,
+                     242
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_essence"
+    },
+    {
+        "file":  "ui/meta/shared/icon_heart.png",
+        "size":  [
+                     245,
+                     217
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_heart"
+    },
+    {
+        "file":  "ui/meta/shared/icon_help.png",
+        "size":  [
+                     168,
+                     224
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_help"
+    },
+    {
+        "file":  "ui/meta/shared/icon_lock.png",
+        "size":  [
+                     214,
+                     231
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_lock"
+    },
+    {
+        "file":  "ui/meta/shared/icon_plus.png",
+        "size":  [
+                     218,
+                     217
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_plus"
+    },
+    {
+        "file":  "ui/meta/shared/icon_settings.png",
+        "size":  [
+                     244,
+                     237
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 icon_settings"
+    },
+    {
+        "file":  "ui/meta/shared/nav_bar.png",
+        "size":  [
+                     350,
+                     119
+                 ],
+        "slice":  [
+                      105,
+                      105,
+                      36,
+                      36
+                  ],
+        "use":  "shared 화면 nav_bar"
+    },
+    {
+        "file":  "ui/meta/shared/nav_glow.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 nav_glow"
+    },
+    {
+        "file":  "ui/meta/shared/nav_home.png",
+        "size":  [
+                     272,
+                     214
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 nav_home"
+    },
+    {
+        "file":  "ui/meta/shared/nav_label.png",
+        "size":  [
+                     360,
+                     127
+                 ],
+        "slice":  [
+                      108,
+                      108,
+                      39,
+                      39
+                  ],
+        "use":  "shared 화면 nav_label"
+    },
+    {
+        "file":  "ui/meta/shared/nav_map.png",
+        "size":  [
+                     265,
+                     200
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 nav_map"
+    },
+    {
+        "file":  "ui/meta/shared/nav_shop.png",
+        "size":  [
+                     250,
+                     213
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 nav_shop"
+    },
+    {
+        "file":  "ui/meta/shared/nav_traits.png",
+        "size":  [
+                     274,
+                     203
+                 ],
+        "slice":  null,
+        "use":  "shared 화면 nav_traits"
+    },
+    {
+        "file":  "ui/meta/shared/panel_paper.png",
+        "size":  [
+                     315,
+                     190
+                 ],
+        "slice":  [
+                      95,
+                      95,
+                      57,
+                      57
+                  ],
+        "use":  "shared 화면 panel_paper"
+    },
+    {
+        "file":  "ui/meta/shared/panel_paper_pinned.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "shared 화면 panel_paper_pinned"
+    },
+    {
+        "file":  "ui/meta/shared/res_slot.png",
+        "size":  [
+                     354,
+                     123
+                 ],
+        "slice":  [
+                      107,
+                      107,
+                      37,
+                      37
+                  ],
+        "use":  "shared 화면 res_slot"
+    },
+    {
+        "file":  "ui/meta/shared/sign_title.png",
+        "size":  [
+                     359,
+                     221
+                 ],
+        "slice":  [
+                      108,
+                      108,
+                      67,
+                      67
+                  ],
+        "use":  "shared 화면 sign_title"
+    },
+    {
+        "file":  "ui/meta/shared/tab_leaf_off.png",
+        "size":  [
+                     302,
+                     152
+                 ],
+        "slice":  [
+                      91,
+                      91,
+                      46,
+                      46
+                  ],
+        "use":  "shared 화면 tab_leaf_off"
+    },
+    {
+        "file":  "ui/meta/shared/tab_leaf_on.png",
+        "size":  [
+                     323,
+                     181
+                 ],
+        "slice":  [
+                      97,
+                      97,
+                      55,
+                      55
+                  ],
+        "use":  "shared 화면 tab_leaf_on"
+    },
+    {
+        "file":  "ui/meta/shared/top_bar.png",
+        "size":  [
+                     332,
+                     131
+                 ],
+        "slice":  [
+                      100,
+                      100,
+                      40,
+                      40
+                  ],
+        "use":  "shared 화면 top_bar"
+    },
+    {
+        "file":  "ui/meta/shop/bg_shop.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 bg_shop"
+    },
+    {
+        "file":  "ui/meta/shop/card_item.png",
+        "size":  [
+                     354,
+                     230
+                 ],
+        "slice":  [
+                      107,
+                      107,
+                      69,
+                      69
+                  ],
+        "use":  "shop 화면 card_item"
+    },
+    {
+        "file":  "ui/meta/shop/featured_panel.png",
+        "size":  [
+                     347,
+                     232
+                 ],
+        "slice":  [
+                      105,
+                      105,
+                      70,
+                      70
+                  ],
+        "use":  "shop 화면 featured_panel"
+    },
+    {
+        "file":  "ui/meta/shop/icon_chest_big.png",
+        "size":  [
+                     295,
+                     221
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 icon_chest_big"
+    },
+    {
+        "file":  "ui/meta/shop/icon_material_earth.png",
+        "size":  [
+                     177,
+                     158
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 icon_material_earth"
+    },
+    {
+        "file":  "ui/meta/shop/icon_material_fire.png",
+        "size":  [
+                     144,
+                     280
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 icon_material_fire"
+    },
+    {
+        "file":  "ui/meta/shop/icon_material_metal.png",
+        "size":  [
+                     196,
+                     164
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 icon_material_metal"
+    },
+    {
+        "file":  "ui/meta/shop/icon_material_water.png",
+        "size":  [
+                     142,
+                     226
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 icon_material_water"
+    },
+    {
+        "file":  "ui/meta/shop/icon_material_wood.png",
+        "size":  [
+                     185,
+                     280
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 icon_material_wood"
+    },
+    {
+        "file":  "ui/meta/shop/ribbon_gift.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "shop 화면 ribbon_gift"
+    },
+    {
+        "file":  "ui/meta/shop/tab_shop_off.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "shop 화면 tab_shop_off"
+    },
+    {
+        "file":  "ui/meta/shop/tab_shop_on.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "shop 화면 tab_shop_on"
+    },
+    {
+        "file":  "ui/meta/traits/badge_element_earth.png",
+        "size":  [
+                     396,
+                     397
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 badge_element_earth"
+    },
+    {
+        "file":  "ui/meta/traits/badge_element_fire.png",
+        "size":  [
+                     397,
+                     397
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 badge_element_fire"
+    },
+    {
+        "file":  "ui/meta/traits/badge_element_metal.png",
+        "size":  [
+                     397,
+                     397
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 badge_element_metal"
+    },
+    {
+        "file":  "ui/meta/traits/badge_element_water.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 badge_element_water"
+    },
+    {
+        "file":  "ui/meta/traits/badge_element_wood.png",
+        "size":  [
+                     396,
+                     397
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 badge_element_wood"
+    },
+    {
+        "file":  "ui/meta/traits/bg_traits.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 bg_traits"
+    },
+    {
+        "file":  "ui/meta/traits/book_panel.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "traits 화면 book_panel"
+    },
+    {
+        "file":  "ui/meta/traits/card_animal_off.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "traits 화면 card_animal_off"
+    },
+    {
+        "file":  "ui/meta/traits/card_animal_on.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "traits 화면 card_animal_on"
+    },
+    {
+        "file":  "ui/meta/traits/icon_attack.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 icon_attack"
+    },
+    {
+        "file":  "ui/meta/traits/icon_health.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 icon_health"
+    },
+    {
+        "file":  "ui/meta/traits/icon_speed.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 icon_speed"
+    },
+    {
+        "file":  "ui/meta/traits/level_pill.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "traits 화면 level_pill"
+    },
+    {
+        "file":  "ui/meta/traits/shrine_stage.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 shrine_stage"
+    },
+    {
+        "file":  "ui/meta/traits/shrine_stage_earth.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 shrine_stage_earth"
+    },
+    {
+        "file":  "ui/meta/traits/shrine_stage_fire.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 shrine_stage_fire"
+    },
+    {
+        "file":  "ui/meta/traits/shrine_stage_metal.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 shrine_stage_metal"
+    },
+    {
+        "file":  "ui/meta/traits/shrine_stage_water.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 shrine_stage_water"
+    },
+    {
+        "file":  "ui/meta/traits/shrine_stage_wood.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 shrine_stage_wood"
+    },
+    {
+        "file":  "ui/meta/traits/skill_icon_fang.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 skill_icon_fang"
+    },
+    {
+        "file":  "ui/meta/traits/skill_icon_strength.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 skill_icon_strength"
+    },
+    {
+        "file":  "ui/meta/traits/skill_icon_water.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  null,
+        "use":  "traits 화면 skill_icon_water"
+    },
+    {
+        "file":  "ui/meta/traits/skill_row.png",
+        "size":  [
+                     235,
+                     131
+                 ],
+        "slice":  [
+                      71,
+                      71,
+                      40,
+                      40
+                  ],
+        "use":  "traits 화면 skill_row"
+    },
+    {
+        "file":  "ui/meta/traits/skill_row_selected.png",
+        "size":  [
+                     323,
+                     181
+                 ],
+        "slice":  [
+                      97,
+                      97,
+                      55,
+                      55
+                  ],
+        "use":  "traits 화면 skill_row_selected"
+    },
+    {
+        "file":  "ui/meta/traits/stat_plate.png",
+        "size":  [
+                     362,
+                     271
+                 ],
+        "slice":  [
+                      109,
+                      109,
+                      82,
+                      82
+                  ],
+        "use":  "traits 화면 stat_plate"
+    }
+]
