@@ -1,12 +1,9 @@
 # HANDOFF
 
-- 날짜: 2026-12-10
-- 작업한 도구: Claude
-- 한 일 (사용자 요청):
-  - 충은 현상금 보스를 따라가지 않고 늘 한가운데로(대상 = 가운데 보스 또는 없음). 대신 두 자리 → 가운데 줄 위의 길 위 몬스터·현상금 보스를 모두 침(`RokRun.ClashLine`, 가운데 ×1 > 길 ×clashEdgeMult > 가장자리 ×clashSideMult). 숫자는 연결 모양으로 뜸(`clashHits`, Layout clashPathAt).
-  - 밸런스: 그대로면 클리어 0%라 clashDamage 2·clashLineWidth .05·clashEdgeMult .75로 38.5%(simulations 16).
-  - 받침대 빛: 여러 갈래 빛살 → 한 덩어리 그라데이션 번짐(연결 색 + 흰 속빛, 높이 예전 1/3쯤, Layout linkGlowBase·Width·Height, linkRay* 지움).
-  - 앞서(12-09): 연결 간격·이을 조건, 육합 음양 구슬 춤, 연결 데미지 숫자 모양, 끌어 놓아 풀기, 모두 버튼 끄기, 몬스터 체력 막대, 카운트다운, 치명타, 리롤 10·20·30.
-- 다음 할 일 (사용자): Play에서 받침대 빛 높이·진하기 확인(Layout.json linkGlow*·linkBeamAlpha 고쳐 저장하면 바로 반영). 쓰지 않는 `Resources/Art/field/battlefield.png` 지울지 알려 주기.
-- 다음 할 일 (Claude): 고급 몬스터·보스 전용 그림, 쏠림/태과 몬스터, 합성.
-- 알려진 문제: Unity 화면 미확인(배치 모드는 라이선스 오류, 스크립트는 Unity csproj를 dotnet으로 빌드해 오류 0). 충 줄 연출(번개가 지나는 길 위 몬스터에 숫자)은 화면 미확인. "첫 현상금 보스를 약한 충 하나로 잡는다"는 이제 보스가 충 줄을 지날 때만 맞아 지켜지는지 미확인. 시뮬은 사람의 드래그 선택을 흉내 내지 못함. 저장 없음.
+- 날짜: 2026-12-11
+- 작업한 도구: Codex
+- 한 일: 사용자 제공 8개 화면 PNG를 `ArtConcepts/2026-12-11_화면별페이지 시안/`에 보관하고 UI 조각 102개를 `rok/Assets/Resources/Art/ui/pages/`에 저장.
+- 분류: `shared/` 공통 상단·하단, `home/` 홈, `traits/` 수호동물 특성, `element/` 오행 특성, `element_alt/` 대체 시안, `shop/` 상점, `onboarding/` 첫 입력, `map/` 지도, `journey/` 여정 기록.
+- 확인: `ArtConcepts/2026-12-11_화면별페이지 시안/확인용-페이지에셋-분리모음.png`. 재분리: 같은 폴더 `에셋분리.ps1`(원본 941×1672 좌표).
+- 다음 할 일(Claude): 각 PNG를 독립 UI 요소로 배치하고 `Resources.Load("Art/ui/pages/<폴더>/<이름>")`으로 로드. 글자·숫자는 가능하면 코드로 다시 얹기. 기존 전투 코드의 미커밋 변경을 보존.
+- 알려진 문제: 원본이 합쳐진 화면이어서 카드·버튼 안 글자와 일부 주변 배경이 붙어 있음. 일부 동물 카드에 이웃 카드 가장자리가 보임. 투명 배경·개별 동물 완전 분리 원본은 없음. Unity 화면·컴파일 미확인.
