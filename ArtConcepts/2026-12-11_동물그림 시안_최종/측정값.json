@@ -1,0 +1,1025 @@
+{
+    "source_size":  "2172x724",
+    "output_size":  "512x512",
+    "common_scale":  0.611246,
+    "shadow_target":  {
+                          "x":  256,
+                          "y":  488
+                      },
+    "stages":  [
+                   "baby",
+                   "adult",
+                   "king",
+                   "spirit"
+               ],
+    "measurements":  [
+                         {
+                             "animal":  "rat",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  221,
+                                                   "y":  626
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  64,
+                                                   "y0":  377,
+                                                   "x1":  389,
+                                                   "y1":  625
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  398
+                                             },
+                             "opaque_pixels":  53504,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/rat"
+                         },
+                         {
+                             "animal":  "rat",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  687,
+                                                   "y":  630
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  468,
+                                                   "y0":  228,
+                                                   "x1":  940,
+                                                   "y1":  629
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  398,
+                                                 "x1":  949
+                                             },
+                             "opaque_pixels":  123573,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/rat"
+                         },
+                         {
+                             "animal":  "rat",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1245,
+                                                   "y":  642
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1009,
+                                                   "y0":  76,
+                                                   "x1":  1455,
+                                                   "y1":  641
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  949,
+                                                 "x1":  1464
+                                             },
+                             "opaque_pixels":  146371,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/rat"
+                         },
+                         {
+                             "animal":  "rat",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1826,
+                                                   "y":  657
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1568,
+                                                   "y0":  36,
+                                                   "x1":  2139,
+                                                   "y1":  656
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1464,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  204725,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/rat"
+                         },
+                         {
+                             "animal":  "ox",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  205,
+                                                   "y":  649
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  21,
+                                                   "y0":  382,
+                                                   "x1":  324,
+                                                   "y1":  648
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  333
+                                             },
+                             "opaque_pixels":  48432,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/ox"
+                         },
+                         {
+                             "animal":  "ox",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  591,
+                                                   "y":  654
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  345,
+                                                   "y0":  234,
+                                                   "x1":  832,
+                                                   "y1":  653
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  333,
+                                                 "x1":  833
+                                             },
+                             "opaque_pixels":  128275,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/ox"
+                         },
+                         {
+                             "animal":  "ox",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1168,
+                                                   "y":  659
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  833,
+                                                   "y0":  125,
+                                                   "x1":  1530,
+                                                   "y1":  658
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  833,
+                                                 "x1":  1531
+                                             },
+                             "opaque_pixels":  245551,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/ox"
+                         },
+                         {
+                             "animal":  "ox",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1806,
+                                                   "y":  651
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1531,
+                                                   "y0":  25,
+                                                   "x1":  2145,
+                                                   "y1":  634
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1531,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  186927,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/ox"
+                         },
+                         {
+                             "animal":  "tiger",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  194,
+                                                   "y":  652
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  46,
+                                                   "y0":  372,
+                                                   "x1":  351,
+                                                   "y1":  651
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  360
+                                             },
+                             "opaque_pixels":  56421,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/tiger"
+                         },
+                         {
+                             "animal":  "tiger",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  629,
+                                                   "y":  651
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  374,
+                                                   "y0":  100,
+                                                   "x1":  870,
+                                                   "y1":  650
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  360,
+                                                 "x1":  871
+                                             },
+                             "opaque_pixels":  130469,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/tiger"
+                         },
+                         {
+                             "animal":  "tiger",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1166,
+                                                   "y":  659
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  871,
+                                                   "y0":  28,
+                                                   "x1":  1413,
+                                                   "y1":  658
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  871,
+                                                 "x1":  1422
+                                             },
+                             "opaque_pixels":  215380,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/tiger"
+                         },
+                         {
+                             "animal":  "tiger",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1773,
+                                                   "y":  663
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1464,
+                                                   "y0":  12,
+                                                   "x1":  2153,
+                                                   "y1":  665
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1422,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  257899,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/tiger"
+                         },
+                         {
+                             "animal":  "rabbit",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  216,
+                                                   "y":  657
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  37,
+                                                   "y0":  309,
+                                                   "x1":  366,
+                                                   "y1":  656
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  375
+                                             },
+                             "opaque_pixels":  68398,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/rabbit"
+                         },
+                         {
+                             "animal":  "rabbit",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  654,
+                                                   "y":  656
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  455,
+                                                   "y0":  147,
+                                                   "x1":  880,
+                                                   "y1":  655
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  375,
+                                                 "x1":  881
+                                             },
+                             "opaque_pixels":  132933,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/rabbit"
+                         },
+                         {
+                             "animal":  "rabbit",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1141,
+                                                   "y":  660
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  881,
+                                                   "y0":  105,
+                                                   "x1":  1428,
+                                                   "y1":  659
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  881,
+                                                 "x1":  1437
+                                             },
+                             "opaque_pixels":  154219,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/rabbit"
+                         },
+                         {
+                             "animal":  "rabbit",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1774,
+                                                   "y":  650
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1495,
+                                                   "y0":  25,
+                                                   "x1":  2121,
+                                                   "y1":  612
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1437,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  201651,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/rabbit"
+                         },
+                         {
+                             "animal":  "dragon",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  201,
+                                                   "y":  651
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  23,
+                                                   "y0":  339,
+                                                   "x1":  333,
+                                                   "y1":  601
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  334
+                                             },
+                             "opaque_pixels":  39487,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/dragon"
+                         },
+                         {
+                             "animal":  "dragon",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  563,
+                                                   "y":  652
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  334,
+                                                   "y0":  182,
+                                                   "x1":  776,
+                                                   "y1":  608
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  334,
+                                                 "x1":  785
+                                             },
+                             "opaque_pixels":  99224,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/dragon"
+                         },
+                         {
+                             "animal":  "dragon",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1061,
+                                                   "y":  652
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  796,
+                                                   "y0":  69,
+                                                   "x1":  1347,
+                                                   "y1":  631
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  785,
+                                                 "x1":  1356
+                                             },
+                             "opaque_pixels":  204482,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/dragon"
+                         },
+                         {
+                             "animal":  "dragon",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1762,
+                                                   "y":  651
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1371,
+                                                   "y0":  56,
+                                                   "x1":  2155,
+                                                   "y1":  610
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1356,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  206515,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/dragon"
+                         },
+                         {
+                             "animal":  "snake",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  244,
+                                                   "y":  658
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  109,
+                                                   "y0":  394,
+                                                   "x1":  373,
+                                                   "y1":  657
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  382
+                                             },
+                             "opaque_pixels":  47592,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/snake"
+                         },
+                         {
+                             "animal":  "snake",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  634,
+                                                   "y":  659
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  455,
+                                                   "y0":  226,
+                                                   "x1":  812,
+                                                   "y1":  658
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  382,
+                                                 "x1":  821
+                                             },
+                             "opaque_pixels":  110021,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/snake"
+                         },
+                         {
+                             "animal":  "snake",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1168,
+                                                   "y":  663
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  851,
+                                                   "y0":  18,
+                                                   "x1":  1469,
+                                                   "y1":  662
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  821,
+                                                 "x1":  1470
+                                             },
+                             "opaque_pixels":  212119,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/snake"
+                         },
+                         {
+                             "animal":  "snake",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1783,
+                                                   "y":  662
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1470,
+                                                   "y0":  18,
+                                                   "x1":  2056,
+                                                   "y1":  647
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1470,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  185209,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/snake"
+                         },
+                         {
+                             "animal":  "horse",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  218,
+                                                   "y":  636
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  56,
+                                                   "y0":  341,
+                                                   "x1":  338,
+                                                   "y1":  635
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  347
+                                             },
+                             "opaque_pixels":  46252,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/horse"
+                         },
+                         {
+                             "animal":  "horse",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  579,
+                                                   "y":  638
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  359,
+                                                   "y0":  162,
+                                                   "x1":  796,
+                                                   "y1":  637
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  347,
+                                                 "x1":  805
+                                             },
+                             "opaque_pixels":  108386,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/horse"
+                         },
+                         {
+                             "animal":  "horse",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1119,
+                                                   "y":  643
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  813,
+                                                   "y0":  63,
+                                                   "x1":  1422,
+                                                   "y1":  642
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  805,
+                                                 "x1":  1431
+                                             },
+                             "opaque_pixels":  205677,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/horse"
+                         },
+                         {
+                             "animal":  "horse",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1751,
+                                                   "y":  626
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1463,
+                                                   "y0":  9,
+                                                   "x1":  2160,
+                                                   "y1":  597
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1431,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  201213,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/horse"
+                         },
+                         {
+                             "animal":  "goat",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  224,
+                                                   "y":  648
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  46,
+                                                   "y0":  354,
+                                                   "x1":  359,
+                                                   "y1":  647
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  368
+                                             },
+                             "opaque_pixels":  60890,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/goat"
+                         },
+                         {
+                             "animal":  "goat",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  631,
+                                                   "y":  650
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  405,
+                                                   "y0":  205,
+                                                   "x1":  859,
+                                                   "y1":  649
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  368,
+                                                 "x1":  868
+                                             },
+                             "opaque_pixels":  148111,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/goat"
+                         },
+                         {
+                             "animal":  "goat",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1207,
+                                                   "y":  655
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  914,
+                                                   "y0":  127,
+                                                   "x1":  1526,
+                                                   "y1":  654
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  868,
+                                                 "x1":  1535
+                                             },
+                             "opaque_pixels":  256508,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/goat"
+                         },
+                         {
+                             "animal":  "goat",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1806,
+                                                   "y":  638
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1578,
+                                                   "y0":  27,
+                                                   "x1":  2106,
+                                                   "y1":  616
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1535,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  207061,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/goat"
+                         },
+                         {
+                             "animal":  "monkey",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  201,
+                                                   "y":  651
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  58,
+                                                   "y0":  327,
+                                                   "x1":  390,
+                                                   "y1":  650
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  399
+                                             },
+                             "opaque_pixels":  40353,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/monkey"
+                         },
+                         {
+                             "animal":  "monkey",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  628,
+                                                   "y":  656
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  408,
+                                                   "y0":  204,
+                                                   "x1":  870,
+                                                   "y1":  655
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  399,
+                                                 "x1":  871
+                                             },
+                             "opaque_pixels":  129008,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/monkey"
+                         },
+                         {
+                             "animal":  "monkey",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1241,
+                                                   "y":  662
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  871,
+                                                   "y0":  64,
+                                                   "x1":  1483,
+                                                   "y1":  661
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  871,
+                                                 "x1":  1492
+                                             },
+                             "opaque_pixels":  236283,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/monkey"
+                         },
+                         {
+                             "animal":  "monkey",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1819,
+                                                   "y":  656
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1572,
+                                                   "y0":  6,
+                                                   "x1":  2131,
+                                                   "y1":  655
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1492,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  228859,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/monkey"
+                         },
+                         {
+                             "animal":  "rooster",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  198,
+                                                   "y":  667
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  42,
+                                                   "y0":  368,
+                                                   "x1":  296,
+                                                   "y1":  666
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  305
+                                             },
+                             "opaque_pixels":  48803,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/rooster"
+                         },
+                         {
+                             "animal":  "rooster",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  530,
+                                                   "y":  670
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  348,
+                                                   "y0":  189,
+                                                   "x1":  758,
+                                                   "y1":  669
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  305,
+                                                 "x1":  767
+                                             },
+                             "opaque_pixels":  111787,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/rooster"
+                         },
+                         {
+                             "animal":  "rooster",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1037,
+                                                   "y":  674
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  792,
+                                                   "y0":  124,
+                                                   "x1":  1422,
+                                                   "y1":  673
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  767,
+                                                 "x1":  1431
+                                             },
+                             "opaque_pixels":  213568,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/rooster"
+                         },
+                         {
+                             "animal":  "rooster",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1798,
+                                                   "y":  665
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1488,
+                                                   "y0":  13,
+                                                   "x1":  2128,
+                                                   "y1":  677
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1431,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  244012,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/rooster"
+                         },
+                         {
+                             "animal":  "dog",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  208,
+                                                   "y":  661
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  36,
+                                                   "y0":  398,
+                                                   "x1":  331,
+                                                   "y1":  660
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  337
+                                             },
+                             "opaque_pixels":  52007,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/dog"
+                         },
+                         {
+                             "animal":  "dog",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  596,
+                                                   "y":  663
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  345,
+                                                   "y0":  267,
+                                                   "x1":  788,
+                                                   "y1":  662
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  337,
+                                                 "x1":  797
+                                             },
+                             "opaque_pixels":  110637,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/dog"
+                         },
+                         {
+                             "animal":  "dog",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1145,
+                                                   "y":  667
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  819,
+                                                   "y0":  157,
+                                                   "x1":  1411,
+                                                   "y1":  666
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  797,
+                                                 "x1":  1420
+                                             },
+                             "opaque_pixels":  226955,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/dog"
+                         },
+                         {
+                             "animal":  "dog",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1788,
+                                                   "y":  656
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1471,
+                                                   "y0":  43,
+                                                   "x1":  2162,
+                                                   "y1":  642
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1420,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  248549,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/dog"
+                         },
+                         {
+                             "animal":  "pig",
+                             "stage":  "baby",
+                             "shadow_center":  {
+                                                   "x":  194,
+                                                   "y":  633
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  36,
+                                                   "y0":  411,
+                                                   "x1":  319,
+                                                   "y1":  632
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  0,
+                                                 "x1":  328
+                                             },
+                             "opaque_pixels":  42464,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/pig"
+                         },
+                         {
+                             "animal":  "pig",
+                             "stage":  "adult",
+                             "shadow_center":  {
+                                                   "x":  609,
+                                                   "y":  637
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  345,
+                                                   "y0":  265,
+                                                   "x1":  846,
+                                                   "y1":  636
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  328,
+                                                 "x1":  855
+                                             },
+                             "opaque_pixels":  129094,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/adult/pig"
+                         },
+                         {
+                             "animal":  "pig",
+                             "stage":  "king",
+                             "shadow_center":  {
+                                                   "x":  1210,
+                                                   "y":  643
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  871,
+                                                   "y0":  138,
+                                                   "x1":  1545,
+                                                   "y1":  642
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  855,
+                                                 "x1":  1552
+                                             },
+                             "opaque_pixels":  263404,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/king/pig"
+                         },
+                         {
+                             "animal":  "pig",
+                             "stage":  "spirit",
+                             "shadow_center":  {
+                                                   "x":  1787,
+                                                   "y":  632
+                                               },
+                             "source_bounds":  {
+                                                   "x0":  1559,
+                                                   "y0":  47,
+                                                   "x1":  2133,
+                                                   "y1":  631
+                                               },
+                             "sheet_range":  {
+                                                 "x0":  1552,
+                                                 "x1":  2172
+                                             },
+                             "opaque_pixels":  199522,
+                             "facing":  "left",
+                             "game_asset":  "Art/animals/spirit/pig"
+                         }
+                     ]
+}
