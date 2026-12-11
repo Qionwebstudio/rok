@@ -1041,6 +1041,7 @@ namespace Rok
             DrawBountyButton(s);
             DrawOrbs(s);
             DrawDragGuide(s);
+            DrawInfo(s); // 동물 정보창 (누른 동물)
 
             // 배속 (누를 때마다 1→2→…→최대→1)
             if (GUI.Button(speedRect, speedText, buttonStyle)) speed = speed % Mathf.Max(1, layout.maxSpeed) + 1;

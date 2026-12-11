@@ -567,7 +567,7 @@ namespace Rok
         }
 
         // 평타 간격: 손 결계는 빠르게, 저주는 느리게
-        float AttackGap(int s) => data.attackInterval / (wards[WardWind] ? 1f + data.wardHaste : 1f) * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
+        public float AttackGap(int s) => data.attackInterval / (wards[WardWind] ? 1f + data.wardHaste : 1f) * (1f + Math.Min(data.eliteCurseMax, data.eliteCurse * CurseCount(s)));
 
         // 현상금 보스를 잡으면 현상금(엽전)
         void BountyKilled()

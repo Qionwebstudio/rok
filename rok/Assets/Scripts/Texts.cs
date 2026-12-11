@@ -47,5 +47,27 @@ namespace Rok
         public static readonly string[] BranchReadings = { "자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해" };
         public static readonly string[] AnimalNames = { "쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지" };
         public const string BranchLabelFormat = "{0} · {1}"; // 유 · 닭
+
+        // 동물 정보창 (동물을 누르면 뜨고, 땅을 누르면 닫힘)
+        public static readonly string[] ElementNames = { "목", "화", "토", "금", "수" };
+        public const string InfoTitleFormat = "{0} {1}";          // 쥐 새끼
+        public const string InfoLevelFormat = "Lv{0}";
+        public const string InfoExpFormat = "경험치 {0}/{1}";
+        public const string InfoExpMax = "최고 레벨";
+        public const string InfoNextFormat = "다음 {0} Lv{1}";    // 다음 성체 Lv5
+        public const string InfoStats = "능력치";
+        public const string InfoTraits = "특성";
+        public static readonly string[] InfoStatNames = { "공격력", "공격 간격", "초당 피해", "마릿수", "치명타", "사거리" };
+        public const string InfoGapFormat = "{0:0.00}초";
+        public const string InfoCritFormat = "{0}% ×{1}";
+        public const string RangeNear = "눈앞";
+        public const string RangeBoss = "눈앞·보스";
+        public const string TraitElementFormat = "오행 {0} {1}";        // 오행 木 목
+        public const string TraitLinkFormat = "{0} {1}";               // 삼합 申子辰
+        public const string TraitNoLink = "연결 없음";
+        public const string TraitBossLater = "왕부터 보스 평타";
+        public const string TraitBoss = "보스 평타";
+        public const string TraitCurseFormat = "저주 {0} · 공격 느림 +{1}%";
+        public const string TraitHasteFormat = "손 결계 · 공격 빠름 +{0}%";
     }
 }

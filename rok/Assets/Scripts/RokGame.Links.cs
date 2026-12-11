@@ -60,6 +60,7 @@ namespace Rok
                 seatColumn[s] = MakeFx("SeatLight", softDot, 2980);    // 이을 때 동물 앞으로 솟는 빛기둥(짜잔)
                 seatLightT[s] = -1f;
             }
+            SetupInfo();
             // 연결마다 고정 색: 종류 안에서 차례대로 그 종류 색 목록에서 고른다
             int[] n = new int[3];
             for (int g = 0; g < 16; g++)
@@ -197,7 +198,12 @@ namespace Rok
                 {
                     if (run.lost || run.cleared) return;
                     int s = SeatAt(e.mousePosition);
-                    if (s < 0) return;
+                    if (s < 0)
+                    {
+                        // 땅을 누르면 동물 정보창이 닫힌다 (창 안을 누르면 아래로 새지 않게 먹는다)
+                        if (InfoTapOutside(e.mousePosition)) e.Use();
+                        return;
+                    }
                     dragging = true; dragN = 1; dragSeats[0] = s; dragLink = -1; dragPos = e.mousePosition;
                     e.Use();
                     break;
@@ -222,6 +228,8 @@ namespace Rok
                         int g = run.LinkOf(dragSeats[0]);
                         if (run.ClearLink(g)) foreach (var st in RokRun.Links[g]) Burst(SeatCenter(st), SeatEdge(st) * 2.4f, new Color(.75f, .72f, .7f));
                     }
+                    // 누르고 같은 동물에서 떼면 정보창 (끌어 잇지 않았을 때만)
+                    else if (dragN == 1 && SeatAt(e.mousePosition) == dragSeats[0]) TapSeat(dragSeats[0]);
                     dragN = 0; dragLink = -1;
                     e.Use();
                     break;
