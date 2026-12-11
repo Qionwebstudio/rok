@@ -20,3 +20,4 @@ Add-Type -Path tools/art/Sheet.cs -ReferencedAssemblies System.Drawing
 `arena/arena.json`의 숫자(전장 가운데·크기, 받침대 거리·크기, 자리마다 옮기기·크기·각도)를 고치고 `arena/make_arena.bat`을 두 번 누르면, `ArtConcepts/2026-12-04_원형전장시안/` 조각으로 `Resources/Art/field/battlefield.png`(1080×1920)를 다시 합성하고 `Layout.json`의 길·자리·전장 아래끝·레벨 글자 위치를 맞춘다. 받침대는 작은 원 세로선 기준 좌우 대칭, 돌리지 않는다.
 
 (2026-12-05) 게임은 이제 전장을 조각으로 그린다(`Resources/Art/field/meadow·arena·arena_outer·pedestal_*`). 배치는 Unity에서 직접 조절하는 것이 기본이고(AGENTS.md 화면 항목), 이 도구가 만드는 `battlefield.png`는 게임에서 쓰지 않는다(한 장짜리 확인용).
+- `paper_cut.cs` + `paper_cut_run.ps1`(2026-12-12, 신수 5마리): 투명도 없는 종이 배경 시트에서 캐릭터 떼기. 종이색을 위치마다 2차식으로 맞추고, 짙은 외곽선·진한 색을 벽으로 바깥 종이·그림자·흰 번짐을 지운 뒤, 안에 갇힌 종이 칸은 `구멍번호.png`를 보고 번호(`[C]::HoleIds`)로 골라 지운다. 칸 경계 x로 나눠 같은 배율(1:1) 그대로 같은 크기 캔버스 가운데에. 예: `powershell -File tools/art/paper_cut_run.ps1 "[C]::HoleIds='1,2'; [C]::Run(src,outDir,'445,870,1300,1745','a,b,c,d,e',440,0.06,0.45,600)"`

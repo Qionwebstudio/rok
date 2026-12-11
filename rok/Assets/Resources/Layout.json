@@ -129,7 +129,7 @@
   "evolveSeconds": 1.1,
   "guardianImages": ["Art/guardians/black_tortoise", "Art/guardians/azure_dragon", "Art/guardians/vermilion_bird", "Art/guardians/white_tiger"],
   "guardianRing": 0.594,
-  "guardianHeight": 120,
+  "guardianHeight": 140,
   "guardianAppearSeconds": 1.2,
   "guardianWaveSeconds": 0.5,
   "guardianFlip": [false, false, false, true],
