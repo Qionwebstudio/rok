@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 // 규칙 클래스: UnityEngine을 참조하지 않는다. 게임 상태와 규칙은 모두 여기에 둔다.
@@ -75,6 +75,9 @@ namespace Rok
         public int clashMinStage = 0;      // 충·육합: 0 = 새끼부터
         public int harmonyMinStage = 0;
         public float trineDamage = 1f, clashDamage = 1f, harmonyDamage = 1f;
+        // 충의 선(2026-12-09 사용자 요청): 선이 길을 지나는 너비(자리 각도에서 앞뒤 길 비율), 길 위 피해 배수(가운데 = 1),
+        // 선 가장자리 배수(선 한복판 = 1)
+        public float clashLineWidth = 0.03f, clashEdgeMult = 0.4f, clashSideMult = 0.6f;
         // 정면 보너스(2026-12-09): 삼합·육합이 친 고급 몬스터 칸이 연결 동물 자리에서 이 각도 이내면 피해 배수.
         // 못 치는 연결은 만들지 않고(거리 제한 없음), 고급 몬스터가 나온 쪽에 맞는 연결로 바꿀 이유만 준다.
         public float linkFacingAngle = 15f, linkFacingBonus = 1.2f;
@@ -139,6 +142,14 @@ namespace Rok
         public int link, target;
         public bool kill;
         public float dmg;   // 들어간 피해 (데미지 숫자)
+    }
+
+    // 연출용: 충의 선이 지나며 친 길 위 몬스터(또는 현상금 보스)
+    public struct ClashHit
+    {
+        public int link, id;   // id = 몬스터 차례 번호 (현상금 보스면 -1)
+        public float lap, dmg;
+        public bool kill, bounty;
     }
 
     // 연출용 공격 기록: 어느 자리가 길 어디(lap)의 몬스터를 쳤는지
@@ -212,6 +223,7 @@ namespace Rok
         [NonSerialized] public int lastResonance, lastMultiplier = 1, summonSerial;
         // 연출용: 이번 틱 연결 공격, 치유한 고급 몬스터 칸, 보스 결과(0 없음, 1 잡음, 2 시간 초과)와 깎인 라이프
         [NonSerialized] public readonly List<LinkShot> linkShots = new List<LinkShot>();
+        [NonSerialized] public readonly List<ClashHit> clashHits = new List<ClashHit>(); // 연출용: 이번 틱 충의 선이 친 길 위 몬스터
         [NonSerialized] public readonly List<int> eliteHeals = new List<int>();
         [NonSerialized] public int bossResult, lifeLost, bossCoins;
         [NonSerialized] public int bountyResult; // 이번 틱 현상금 보스 결과: 0 없음, 1 잡음(현상금 = bossCoins), 2 시간 초과
@@ -695,14 +707,18 @@ namespace Rok
                 if (linkCooldown[g] > 1e-4f) continue;
                 linkCooldown[g] += LinkInterval(g);
                 int kind = LinkKind(g);
-                int target = !LinkReady(g) ? -1 : kind == KindClash ? (bossKind >= 0 ? 8 : bountyOn ? 9 : -1) : EliteTarget(g);
-                if (target < 0) { linkShots.Add(new LinkShot { link = g, target = -1 }); continue; }
+                bool ready = LinkReady(g);
                 float sum = 0f;
-                foreach (var s in Links[g]) sum += Damage(s);
+                if (ready) foreach (var s in Links[g]) sum += Damage(s);
                 float dmg = sum * (kind == KindTrine ? data.trineDamage : kind == KindClash ? data.clashDamage : data.harmonyDamage);
+                if (wards[WardHeaven]) dmg *= 1f + data.wardLinkBonus; // 건(하늘) 결계
+                // 충(2026-12-09 사용자 요청): 늘 가운데로 모인다(현상금 보스를 따라가지 않음). 지나는 선 위의 길 몬스터·현상금 보스도 모두 치고,
+                // 한가운데(보스)가 가장 세며 가운데에서 멀수록 약하다.
+                if (kind == KindClash && ready) ClashLine(g, dmg);
+                int target = !ready ? -1 : kind == KindClash ? (bossKind >= 0 ? 8 : -1) : EliteTarget(g);
+                if (target < 0) { linkShots.Add(new LinkShot { link = g, target = -1 }); continue; }
                 // 정면 보너스: 고급 몬스터가 연결 동물 바로 앞쪽 칸(linkFacingAngle도 이내)이면 피해 ×linkFacingBonus
                 if (target < 8 && SlotAngle(g, target) <= data.linkFacingAngle + .01f) dmg *= data.linkFacingBonus;
-                if (wards[WardHeaven]) dmg *= 1f + data.wardLinkBonus; // 건(하늘) 결계
                 bool kill;
                 if (target == 8)
                 {
@@ -724,6 +740,44 @@ namespace Rok
                     if (kill) { eliteKind[target] = -1; coins += data.eliteCoins; }
                 }
                 linkShots.Add(new LinkShot { link = g, target = target, kill = kill, dmg = dmg });
+            }
+        }
+
+        // 충의 선: 두 동물 자리에서 한가운데로 가는 두 선이 길을 지나는 곳(자리 각도에서 앞뒤 clashLineWidth 안)의 몬스터를 모두 친다.
+        // 피해 = 충 피해 × (가운데 1 → 길 clashEdgeMult, 가운데에서 멀수록 약함) × (선 한복판 1 → 선 가장자리 clashSideMult). 수호 고급 몬스터 감소도 받는다.
+        // 회색 칸 고급 몬스터는 치지 않는다(삼합·육합 몫).
+        void ClashLine(int g, float dmg)
+        {
+            float w = Math.Max(.001f, data.clashLineWidth);
+            float armorMul = 1f - Math.Min(data.eliteArmorMax, data.eliteArmor * EliteCount(1));
+            foreach (var s in Links[g])
+            {
+                float at = s / 12f;
+                for (int i = monsters.Count - 1; i >= 0; i--)
+                {
+                    var m = monsters[i];
+                    float d = LapDistance(m.lap, at);
+                    if (d > w) continue;
+                    float hit = dmg * data.clashEdgeMult * (1f - (1f - data.clashSideMult) * d / w) * armorMul;
+                    m.hp -= hit;
+                    m.lastHit = tickCount;
+                    bool kill = m.hp <= 0f;
+                    clashHits.Add(new ClashHit { link = g, id = m.id, lap = m.lap, dmg = hit, kill = kill });
+                    if (kill) { monsters.RemoveAt(i); Killed(); }
+                }
+                if (bountyOn)
+                {
+                    float d = LapDistance(bountyLap, at);
+                    if (d <= w)
+                    {
+                        float hit = dmg * data.clashEdgeMult * (1f - (1f - data.clashSideMult) * d / w);
+                        bountyHp -= hit;
+                        bountyLastHit = tickCount;
+                        bool kill = bountyHp <= 0f;
+                        clashHits.Add(new ClashHit { link = g, id = -1, lap = bountyLap, dmg = hit, kill = kill, bounty = true });
+                        if (kill) BountyKilled();
+                    }
+                }
             }
         }
 
@@ -1005,6 +1059,7 @@ namespace Rok
             spawnedThisTick = 0;
             shots.Clear();
             linkShots.Clear();
+            clashHits.Clear();
             eliteHeals.Clear();
             bossResult = bountyResult = lifeLost = 0;
             guardianFired.Clear();

@@ -68,13 +68,14 @@ namespace Rok
         public float linkEdge;         // 받침대 큰 원 반지름 = pedestalSize × seatSize × 이 값 (선이 나가는 끝자락)
         // 받침대 땅 밑에서 부채꼴로 퍼져 오르는 빛살 (연결된 동안 늘 켜짐): 진하기, 시작 높이(받침대 반지름 배수만큼 가운데 아래),
         // 빛살 길이·굵기(받침대 반지름 배수), 퍼지는 각도(세로에서 좌우로, 도)
-        public float linkBeamAlpha, linkBeamBase, linkRayLength, linkRayWidth, linkRaySpread;
+        public float linkBeamAlpha, linkGlowBase, linkGlowWidth, linkGlowHeight; // 받침대 밑 빛 번짐: 진하기, 기준점(받침대 가운데 아래로 반지름×), 너비·높이(반지름×)
         // 연결마다 고유 색 r,g,b: 삼합 4개(申子辰·亥卯未·寅午戌·巳酉丑 순서는 RokRun.Links), 충 6개, 육합 6개
         public float[] linkTrineColors, linkClashColors, linkHarmonyColors;
         public float linkGlowSeconds;  // 이을 때 받침대 밑에서 솟는 빛기둥 시간(초)
         // 충 임팩트: 전체 시간, 가운데까지 가는 시간, 번개 굵기 배수, 임팩트 크기(전장 px)·시간, 화면 흔들림(전장 px)·시간
         public float clashSeconds, clashTravel, clashThick, clashImpactSize, clashImpactSeconds, clashShake, clashShakeSeconds;
-        public float clashIdleScale;   // 칠 보스가 없을 때 충 임팩트 크기 배수(흔들림 없음)
+        public float clashIdleScale;
+        public float clashPathAt;      // 충 번개가 길을 지나는 때(가운데까지 가는 시간 비율): 선 위 몬스터 숫자가 뜨는 때   // 칠 보스가 없을 때 충 임팩트 크기 배수(흔들림 없음)
         // 육합 "음양 구슬 춤" (RokGame.Harmony): 전체 시간(초), 구슬 크기(전장 px), 휘는 정도(거리 배수), 가운데에서 도는 바퀴 수, 잔상 간격(초)
         public float harmonySeconds, harmonyOrbSize, harmonyArc, harmonySpins, harmonyTrailGap;
         // 고급 몬스터(회색 칸)·보스(가운데): 위치(길 반지름 비율), 키(전장 px), 종류 색(치유·수호·저주 r,g,b), 그림 번호(enemies)

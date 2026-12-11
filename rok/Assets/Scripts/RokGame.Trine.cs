@@ -25,7 +25,7 @@ namespace Rok
         // 충 임팩트 (한가운데 하나)
         SpriteRenderer clashBurst, clashRing, clashRing2, clashGlow;
         float clashImpactT = -1f, shakeT = -1f;
-        Vector2 clashImpactAt; // 충 임팩트가 터지는 곳 (가운데 보스 또는 길 위 현상금 보스)
+        Vector2 clashImpactAt; // 충 임팩트가 터지는 곳 (늘 한가운데)
         float clashImpactScale = 1f; // 대상이 없을 때는 작게
 
         void SetupTrine()
@@ -150,7 +150,7 @@ namespace Rok
 
                 if (clash)
                 {
-                    // 붉은 번개가 두 받침대 끝자락에서 가운데 보스(또는 길 위 현상금 보스)로 달려가 부딪힌다
+                    // 붉은 번개가 두 받침대 끝자락에서 한가운데로 달려가 부딪힌다(지나는 길 위 몬스터도 맞음)
                     Vector2 center = TargetPos(linkFxTarget[g]);
                     float travel = layout.clashTravel;
                     float p = Mathf.Clamp01(t / travel);

@@ -77,6 +77,16 @@ namespace Rok
                 float wait = kind == RokRun.KindClash ? layout.clashTravel : kind == RokRun.KindHarmony ? HarmonyHitDelay : 0f; // 충은 번개가, 육합은 구슬이 닿을 때
                 AddHit(sh.target, sh.target, Vector2.zero, sh.dmg, sh.kill, 1 + kind, wait, false, sh.link);
             }
+            // 충의 선이 지나며 친 길 위 몬스터·현상금 보스: 번개가 길을 지날 때 뜬다
+            var ch = run.clashHits;
+            for (int i = 0; i < ch.Count; i++)
+            {
+                var h = ch[i];
+                if (!LinkShown(h.link)) continue;
+                float wait = layout.clashTravel * layout.clashPathAt;
+                if (h.bounty) AddHit(9, 9, Vector2.zero, h.dmg, h.kill, 2, wait, false, h.link);
+                else if (layout.hitMonsters) AddHit(-1, 1000 + h.id, MonsterCenter(h.lap), h.dmg, h.kill, 2, wait, false, h.link);
+            }
             var shots = run.shots;
             for (int i = 0; i < shots.Count; i++)
             {

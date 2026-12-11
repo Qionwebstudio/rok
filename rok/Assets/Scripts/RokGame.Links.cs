@@ -13,10 +13,9 @@ namespace Rok
     {
         readonly bool[] linkShown = new bool[16];
         readonly Color[] linkColors = new Color[16];         // 연결마다 고정 색
-        const int Rays = 9;                                  // 자리마다 땅 밑에서 퍼져 오르는 빛살 수
-        readonly SpriteRenderer[] seatHalo = new SpriteRenderer[12], seatPool = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12],
-                                  seatRay = new SpriteRenderer[12 * Rays];
-        Sprite beamSprite;
+        readonly SpriteRenderer[] seatGlow = new SpriteRenderer[12], seatCore = new SpriteRenderer[12], seatPool = new SpriteRenderer[12], seatColumn = new SpriteRenderer[12];
+        Sprite glowSprite;
+        const float GlowPivot = .3f;                         // 번짐 그림의 기준점 높이(아래에서 30%)
         readonly float[] seatLightT = new float[12];         // 빛기둥 연출 시간 (-1 = 끝)
 
         // 드래그
@@ -27,34 +26,36 @@ namespace Rok
 
         static readonly Color[] KindColors = { new Color(1f, .82f, .3f), new Color(1f, .3f, .22f), new Color(.45f, 1f, .55f) }; // 삼합·충·육합
 
-        // 위로 비추는 빛기둥 그림(월드 1×1, 아래 가운데가 기준점): 가로는 가운데가 밝고 양옆으로 부드럽게, 세로는 아래가 진하고 위로 갈수록 사라진다
-        static Sprite MakeBeam(int w, int h)
+        // 땅 밑에서 퍼지는 빛 번짐 그림(월드 1×1, 기준점 = 아래에서 GlowPivot): 기준점이 가장 밝고 사방으로 이어지며 흐려진다.
+        // 위쪽은 길게, 아래쪽은 짧게 번지는 달걀꼴이라 빛이 땅에서 위로 피어오르는 느낌이 난다 (빛살 없이 한 덩어리).
+        static Sprite MakeGlow(int w, int h)
         {
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             var px = new Color32[w * h];
+            float cx = (w - 1) / 2f, py = GlowPivot * (h - 1);
             for (int y = 0; y < h; y++)
             {
-                float v = y / (h - 1f);                          // 0 아래 ~ 1 위
-                float fy = Mathf.Pow(1f - v, 1.4f) * Mathf.Clamp01(v * 12f + .35f); // 맨 아래는 살짝 부드럽게
+                float dy = y >= py ? (y - py) / (h - 1 - py) : (py - y) / py;
                 for (int x = 0; x < w; x++)
                 {
-                    float u = Mathf.Abs(x - (w - 1) / 2f) / ((w - 1) / 2f);
-                    float fx = Mathf.Clamp01(1f - u); fx = fx * fx * (3f - 2f * fx);
-                    px[y * w + x] = new Color32(255, 255, 255, (byte)(fx * fy * 255f));
+                    float dx = (x - cx) / cx;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Pow(Mathf.Clamp01(1f - r), 1.8f);  // 가운데에서 바깥으로 갈수록 점점 어두워진다
+                    px[y * w + x] = new Color32(255, 255, 255, (byte)(a * 255f));
                 }
             }
             t.SetPixels32(px);
             t.Apply();
-            return Sprite.Create(t, new Rect(0, 0, w, h), new Vector2(.5f, 0f), w);
+            return Sprite.Create(t, new Rect(0, 0, w, h), new Vector2(.5f, GlowPivot), w);
         }
 
         void SetupLinks()
         {
-            beamSprite = MakeBeam(48, 192);
+            glowSprite = MakeGlow(128, 128);
             for (int s = 0; s < 12; s++)
             {
-                seatHalo[s] = MakeFx("SeatHalo", softDot, -2938);      // 받침대 뒤: 둘레로 빛이 번진다
-                for (int k = 0; k < Rays; k++) seatRay[s * Rays + k] = MakeFx("SeatRay", beamSprite, -2937); // 받침대 뒤: 땅 밑에서 부채꼴로 퍼져 오르는 빛살
+                seatGlow[s] = MakeFx("SeatGlow", glowSprite, -2938);   // 받침대 뒤: 땅 밑에서 퍼지는 연결 색 번짐
+                seatCore[s] = MakeFx("SeatGlowCore", glowSprite, -2937); // 받침대 뒤: 가운데 밝은 속빛
                 seatPool[s] = MakeFx("SeatPool", softDot, -2890);      // 받침대 위 빛 웅덩이
                 seatColumn[s] = MakeFx("SeatLight", softDot, 2980);    // 이을 때 동물 앞으로 솟는 빛기둥(짜잔)
                 seatLightT[s] = -1f;
@@ -104,11 +105,10 @@ namespace Rok
             for (int s = 0; s < 12; s++)
             {
                 int g = run.LinkOf(s);
-                var halo = seatHalo[s]; var col = seatColumn[s];
+                var glow = seatGlow[s]; var core = seatCore[s]; var col = seatColumn[s];
                 if (g < 0)
                 {
-                    halo.enabled = col.enabled = seatPool[s].enabled = false;
-                    for (int k = 0; k < Rays; k++) seatRay[s * Rays + k].enabled = false;
+                    glow.enabled = core.enabled = col.enabled = seatPool[s].enabled = false;
                     seatLightT[s] = -1f;
                     continue;
                 }
@@ -135,34 +135,24 @@ namespace Rok
                     }
                 }
                 else col.enabled = false;
-                // 받침대 둘레 빛: 연결된 동안 늘 켜져 있다 (2026-12-09 사용자 요청: 흐려지지 않고 계속 불이 들어온 상태)
-                halo.enabled = true;
-                halo.transform.position = center + new Vector2(0f, -edge * .1f);
-                float hs = edge * (2.9f + 1.2f * burst);
-                halo.transform.localScale = new Vector3(hs, hs * .85f, 1f);
-                c.a = .85f + .15f * burst;
-                halo.color = c;
-
-                // 받침대 땅 밑에서 부채꼴로 퍼져 오르는 빛살 (2026-12-09 사용자 요청: 하늘까지·동물 위로 올라가지 않게).
-                // 받침대 뒤에 그려 받침대 둘레로만 삐져나오고, 짧게(받침대 반지름 × linkRayLength) 끝난다. 빛살마다 길이가 따로 일렁인다.
+                // 받침대 땅 밑에서 퍼지는 빛 (2026-12-10 사용자 요청: 여러 갈래 빛살 말고 한 덩어리로 이어 퍼지고,
+                // 높이는 예전의 1/3쯤, 위로 갈수록 그라데이션으로 흐려짐). 받침대 뒤에 그려 둘레로만 삐져나오고, 연결된 동안 늘 켜져 있다.
                 var lc = LinkColor(g);
                 float flick = 1f + .06f * Mathf.Sin(Time.time * 9f + s * 1.7f) + .04f * Mathf.Sin(Time.time * 23f + s);
-                Vector2 basePos = center - new Vector2(0f, edge * layout.linkBeamBase);
-                float spread = layout.linkRaySpread;
-                for (int k = 0; k < Rays; k++)
-                {
-                    var ray = seatRay[s * Rays + k];
-                    float u = Rays == 1 ? 0f : k / (Rays - 1f) * 2f - 1f;            // -1 왼쪽 ~ 1 오른쪽
-                    float ang = u * spread;                                         // 세로에서 기운 각도(도)
-                    float wav = 1f + .18f * Mathf.Sin(Time.time * (5f + k * .7f) + k * 2.1f + s);
-                    float len = edge * layout.linkRayLength * (1f - .25f * Mathf.Abs(u)) * wav * (1f + .35f * burst);
-                    ray.enabled = true;
-                    ray.transform.SetPositionAndRotation(basePos, Quaternion.Euler(0f, 0f, -ang));
-                    ray.transform.localScale = new Vector3(edge * layout.linkRayWidth * (k % 2 == 0 ? 1f : .7f), len, 1f);
-                    var rc = k % 2 == 0 ? lc : Color.Lerp(lc, Color.white, .45f);   // 진한 빛살·밝은 빛살 번갈아
-                    rc.a = layout.linkBeamAlpha;
-                    ray.color = rc;
-                }
+                float breathe = 1f + .05f * Mathf.Sin(Time.time * 3f + s * 1.3f);   // 천천히 숨 쉬듯 일렁임
+                Vector2 basePos = center - new Vector2(0f, edge * layout.linkGlowBase);
+                float gw = edge * layout.linkGlowWidth * breathe * (1f + .25f * burst);
+                float gh = edge * layout.linkGlowHeight * breathe * (1f + .35f * burst);
+                glow.enabled = true;
+                glow.transform.position = basePos;
+                glow.transform.localScale = new Vector3(gw, gh, 1f);
+                c = lc; c.a = Mathf.Clamp01(layout.linkBeamAlpha + .15f * burst);
+                glow.color = c;
+                core.enabled = true;
+                core.transform.position = basePos;
+                core.transform.localScale = new Vector3(gw * .55f, gh * .6f, 1f);
+                var cc = Color.Lerp(lc, Color.white, .55f); cc.a = Mathf.Clamp01(layout.linkBeamAlpha * .9f + .1f * burst);
+                core.color = cc;
                 // 받침대 위 빛 웅덩이(납작한 타원)
                 var pool = seatPool[s];
                 pool.enabled = true;
