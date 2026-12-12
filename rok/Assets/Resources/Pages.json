@@ -1938,11 +1938,11 @@
           "piece": "shop2/sign_shop",
           "x": 540,
           "y": 140,
-          "w": 280,
-          "h": 150,
+          "w": 420,
+          "h": 110,
           "text": "상점",
           "size": 56,
-          "ty": 18,
+          "ty": 0,
           "color": "#ffe27a",
           "outline": "#5a3410"
         },
@@ -2008,7 +2008,8 @@
           "x": 540,
           "y": 910,
           "w": 1030,
-          "h": 866
+          "h": 866,
+          "in": "daily"
         },
         {
           "piece": "shop2/ribbon_title_blue",
@@ -2020,7 +2021,8 @@
           "size": 44,
           "ty": -4,
           "color": "#ffffff",
-          "outline": "#1a2a7a"
+          "outline": "#1a2a7a",
+          "in": "daily"
         },
         {
           "piece": "shop2/tag_pill",
@@ -2030,7 +2032,8 @@
           "h": 44,
           "text": "매일 00:00 갱신",
           "size": 26,
-          "color": "#3a2410"
+          "color": "#3a2410",
+          "in": "daily"
         },
         {
           "piece": "shop2/card_shop_item",
@@ -2039,7 +2042,8 @@
           "w": 312,
           "h": 362,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "piece": "shop2/card_shop_item",
@@ -2048,56 +2052,34 @@
           "w": 312,
           "h": 362,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "pieces": [
-            "shop2/puzzle_wood",
-            "shop2/puzzle_wood",
-            "shop2/puzzle_earth"
+            "shop2/puzzle_rabbit_face",
+            "shop2/puzzle_tiger_face",
+            "shop2/puzzle_dragon_face"
           ],
           "x": 211,
           "y": 669,
           "h": 150,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "pieces": [
-            "shop2/puzzle_water",
-            "shop2/puzzle_water",
-            "shop2/icon_coin_pile_m"
+            "shop2/puzzle_rat_face",
+            "shop2/puzzle_pig_face",
+            "shop2/icon_coin_three"
           ],
           "x": 211,
           "y": 1047,
           "h": 150,
           "n": 3,
-          "dx": 328
-        },
-        {
-          "sprites": [
-            "Art/animals/rabbit",
-            "Art/animals/tiger",
-            "Art/animals/dragon"
-          ],
-          "x": 211,
-          "y": 724,
-          "w": 330,
-          "py": 0.047,
-          "n": 3,
-          "dx": 328
-        },
-        {
-          "sprites": [
-            "Art/animals/rat",
-            "Art/animals/pig"
-          ],
-          "x": 211,
-          "y": 1102,
-          "w": 330,
-          "py": 0.047,
-          "n": 2,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "x": 211,
@@ -2106,11 +2088,12 @@
           "texts": [
             "토끼 조각 x5",
             "호랑이 조각 x5",
-            "용 조각 x2"
+            "청룡 조각 x2"
           ],
           "size": 38,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "x": 211,
@@ -2123,7 +2106,8 @@
           ],
           "size": 38,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "piece": "shop2/pill_limit",
@@ -2134,7 +2118,8 @@
           "text": "구매 한도 : 1/1",
           "size": 24,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "piece": "shop2/pill_limit",
@@ -2145,7 +2130,8 @@
           "text": "구매 한도 : 1/1",
           "size": 24,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "piece": "shared2/btn_blue_gold",
@@ -2159,7 +2145,8 @@
             "buy",
             "buy",
             "buy"
-          ]
+          ],
+          "in": "daily"
         },
         {
           "piece": "shared2/btn_blue_gold",
@@ -2173,7 +2160,8 @@
             "buy",
             "buy",
             "buy"
-          ]
+          ],
+          "in": "daily"
         },
         {
           "pieces": [
@@ -2185,7 +2173,8 @@
           "y": 885,
           "h": 46,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "pieces": [
@@ -2197,7 +2186,8 @@
           "y": 1263,
           "h": 46,
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "x": 230,
@@ -2212,7 +2202,8 @@
           "color": "#ffffff",
           "outline": "#0a1a5a",
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "x": 230,
@@ -2227,7 +2218,8 @@
           "color": "#ffffff",
           "outline": "#0a1a5a",
           "n": 3,
-          "dx": 328
+          "dx": 328,
+          "in": "daily"
         },
         {
           "x": 230,
@@ -2236,13 +2228,15 @@
           "text": "광고 보고 받기\n(1/1)",
           "size": 24,
           "color": "#ffffff",
-          "outline": "#0a1a5a"
+          "outline": "#0a1a5a",
+          "in": "daily"
         },
         {
           "piece": "shop2/laurel_left",
           "x": 115,
           "y": 1403,
-          "h": 70
+          "h": 70,
+          "in": "daily"
         },
         {
           "piece": "shop2/pill_refresh",
@@ -2250,31 +2244,36 @@
           "y": 1403,
           "w": 483,
           "h": 72,
-          "go": "refresh"
+          "go": "refresh",
+          "in": "daily"
         },
         {
           "piece": "shop2/icon_refresh",
           "x": 201,
           "y": 1403,
-          "h": 50
+          "h": 50,
+          "in": "daily"
         },
         {
           "x": 316,
           "y": 1403,
           "text": "새로고침",
-          "size": 36
+          "size": 36,
+          "in": "daily"
         },
         {
           "piece": "shared2/icon_coin2",
           "x": 453,
           "y": 1403,
-          "h": 40
+          "h": 40,
+          "in": "daily"
         },
         {
           "x": 534,
           "y": 1403,
           "text": "1,000",
-          "size": 32
+          "size": 32,
+          "in": "daily"
         },
         {
           "piece": "shop2/tag_pill",
@@ -2284,19 +2283,22 @@
           "h": 66,
           "text": "남은 횟수 3/3",
           "size": 32,
-          "color": "#3a2410"
+          "color": "#3a2410",
+          "in": "daily"
         },
         {
           "piece": "shop2/laurel_right",
           "x": 959,
           "y": 1403,
-          "h": 70
+          "h": 70,
+          "in": "daily"
         },
         {
           "piece": "shop2/panel_gacha",
           "x": 540,
           "y": 1665,
-          "w": 1030
+          "w": 1030,
+          "in": "daily"
         },
         {
           "piece": "shop2/ribbon_title_blue",
@@ -2308,7 +2310,8 @@
           "size": 44,
           "ty": -4,
           "color": "#ffffff",
-          "outline": "#1a2a7a"
+          "outline": "#1a2a7a",
+          "in": "daily"
         },
         {
           "piece": "shop2/tag_pill",
@@ -2318,26 +2321,36 @@
           "h": 44,
           "text": "확률 보기",
           "size": 26,
-          "color": "#3a2410"
+          "color": "#3a2410",
+          "in": "daily"
         },
         {
-          "sprites": [
-            "Art/animals/tiger",
-            "Art/animals/rabbit",
-            "Art/animals/dragon"
-          ],
-          "x": 420,
-          "y": 1712,
-          "w": 300,
-          "py": 0.047,
-          "n": 3,
-          "dx": 75
-        },
-        {
-          "piece": "shop2/chest_paw_open",
+          "piece": "shop2/chest_animal_puzzles",
           "x": 494,
           "y": 1690,
-          "h": 200
+          "h": 260,
+          "in": "daily"
+        },
+        {
+          "piece": "shared2/btn_blue_gold",
+          "x": 540,
+          "y": 1950,
+          "w": 500,
+          "h": 90,
+          "text": "1회 100",
+          "size": 40,
+          "go": "gacha",
+          "in": "daily"
+        }
+      ],
+      "scrolls": [
+        {
+          "id": "daily",
+          "x": 540,
+          "y": 1110,
+          "w": 1080,
+          "h": 1280,
+          "contentH": 1850
         }
       ]
     },

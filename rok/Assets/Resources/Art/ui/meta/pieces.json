@@ -1601,197 +1601,6 @@
       "h": 416
     },
     {
-      "name": "shop2/puzzle_rat_face",
-      "w": 315,
-      "h": 303
-    },
-    {
-      "name": "traits2/card_animal",
-      "w": 250,
-      "h": 291,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/card_animal_locked",
-      "w": 250,
-      "h": 291,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/card_select_glow",
-      "w": 257,
-      "h": 298,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/tab_tray",
-      "w": 395,
-      "h": 121,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/tab_on",
-      "w": 320,
-      "h": 125,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/tab_off",
-      "w": 319,
-      "h": 122,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/card_stat",
-      "w": 292,
-      "h": 181,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/panel_skill",
-      "w": 420,
-      "h": 187,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/row_trait",
-      "w": 407,
-      "h": 103,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/row_trait_locked",
-      "w": 405,
-      "h": 103,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/pill_lv_cyan",
-      "w": 249,
-      "h": 96,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/pill_lv_grey",
-      "w": 259,
-      "h": 99,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/btn_grey",
-      "w": 291,
-      "h": 117,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/btn_teal",
-      "w": 300,
-      "h": 118,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/panel_grid",
-      "w": 340,
-      "h": 209,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/panel_bottom",
-      "w": 428,
-      "h": 168,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/bg_traits_list",
-      "w": 1080,
-      "h": 1920
-    },
-    {
-      "name": "traits2/bg_traits_detail",
-      "w": 1080,
-      "h": 1920
-    },
-    {
       "name": "shop2/sign_shop",
       "w": 509,
       "h": 168,
@@ -1992,6 +1801,282 @@
       "name": "shop2/shop_scene_front",
       "w": 1054,
       "h": 526
+    },
+    {
+      "name": "traits2/skill_water_wave",
+      "w": 333,
+      "h": 235
+    },
+    {
+      "name": "traits2/skill_water_drop",
+      "w": 257,
+      "h": 234
+    },
+    {
+      "name": "traits2/icon_sword",
+      "w": 221,
+      "h": 196
+    },
+    {
+      "name": "traits2/icon_feather",
+      "w": 223,
+      "h": 208
+    },
+    {
+      "name": "traits2/icon_target",
+      "w": 232,
+      "h": 211
+    },
+    {
+      "name": "traits2/icon_star4",
+      "w": 226,
+      "h": 292
+    },
+    {
+      "name": "traits2/icon_arrow_up",
+      "w": 188,
+      "h": 213
+    },
+    {
+      "name": "traits2/icon_paw",
+      "w": 270,
+      "h": 205
+    },
+    {
+      "name": "traits2/icon_cloud_spirit",
+      "w": 279,
+      "h": 184
+    },
+    {
+      "name": "traits2/puzzle_rat_face",
+      "w": 293,
+      "h": 287
+    },
+    {
+      "name": "traits2/card_animal",
+      "w": 250,
+      "h": 291,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/card_animal_locked",
+      "w": 250,
+      "h": 291,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/card_select_glow",
+      "w": 257,
+      "h": 298,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/tab_tray",
+      "w": 395,
+      "h": 121,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/tab_on",
+      "w": 320,
+      "h": 125,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/tab_off",
+      "w": 319,
+      "h": 122,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/card_stat",
+      "w": 292,
+      "h": 181,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/panel_skill",
+      "w": 420,
+      "h": 187,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/row_trait",
+      "w": 407,
+      "h": 103,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/row_trait_locked",
+      "w": 405,
+      "h": 103,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/pill_lv_cyan",
+      "w": 249,
+      "h": 96,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/pill_lv_grey",
+      "w": 259,
+      "h": 99,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/btn_grey",
+      "w": 291,
+      "h": 117,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/btn_teal",
+      "w": 300,
+      "h": 118,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/panel_grid",
+      "w": 340,
+      "h": 209,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/panel_bottom",
+      "w": 428,
+      "h": 168,
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    {
+      "name": "traits2/bg_traits_list",
+      "w": 1080,
+      "h": 1920
+    },
+    {
+      "name": "traits2/bg_traits_detail",
+      "w": 1080,
+      "h": 1920
+    },
+    {
+      "name": "traits2/emblem_medallion",
+      "w": 377,
+      "h": 197
+    },
+    {
+      "name": "traits2/title_cloud_deco",
+      "w": 336,
+      "h": 138
+    },
+    {
+      "name": "shop2/puzzle_rabbit_face",
+      "w": 394,
+      "h": 372
+    },
+    {
+      "name": "shop2/puzzle_tiger_face",
+      "w": 401,
+      "h": 373
+    },
+    {
+      "name": "shop2/puzzle_dragon_face",
+      "w": 402,
+      "h": 373
+    },
+    {
+      "name": "shop2/puzzle_rat_face",
+      "w": 400,
+      "h": 375
+    },
+    {
+      "name": "shop2/puzzle_pig_face",
+      "w": 409,
+      "h": 376
+    },
+    {
+      "name": "shop2/icon_coin_three",
+      "w": 431,
+      "h": 328
     }
   ]
 }
