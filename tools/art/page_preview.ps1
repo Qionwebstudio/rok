@@ -46,7 +46,21 @@ function Draw($nodes) {
   }
   [PV]::Unclip()
 }
-Draw $pg.nodes
+$drawnScrolls = @{}
+foreach ($node in $pg.nodes) {
+  $window = $null
+  if ($node.in) { $window = $pg.scrolls | Where-Object { $_.id -eq $node.in } | Select-Object -First 1 }
+  if (-not $window) { Draw @($node); continue }
+  if ($drawnScrolls.ContainsKey($window.id)) { continue }
+  $drawnScrolls[$window.id] = $true
+  Draw @($pg.nodes | Where-Object { $_.in -eq $window.id })
+  if ($window.track -and $window.thumb) {
+    $barW = V $window 'barW' 16
+    $ratio = [Math]::Min(1, $window.h / [Math]::Max($window.h, $window.contentH))
+    Draw @([pscustomobject]@{piece=$window.track; x=$window.barX; y=$window.y; w=$barW; h=$window.h})
+    Draw @([pscustomobject]@{piece=$window.thumb; x=$window.barX; y=($window.y-$window.h/2+$window.h*$ratio/2); w=$barW; h=($window.h*$ratio)})
+  }
+}
 if ((V $pg 'top' $true)) { Draw @($d.top | ? { -not ($pg.bareTop -and $_.id -like 'topBar*') }) }
 if ((V $pg 'nav' $true)) {
   $np = $page; if ($pg.navAs) { $np = $pg.navAs }
