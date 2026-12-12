@@ -1,11 +1,9 @@
 ﻿# HANDOFF
 - 날짜: 2026-12-12
 - 작업한 도구: Codex
-- 한 일: 전체 페이지 시안 맞춤 요청서 확인. RokPages.cs에 한자 자동 글꼴·노드 font·PageScroll·ScrollRect·RectMask2D·Scrollbar 구현.
-- 한 일: page_preview.cs/ps1에 한자 글꼴 선택·스크롤 영역 잘림 추가. 본명조 Black 원본과 OFL을 Resources/Fonts/hanja.otf, OFL-hanja.txt에 저장.
-- 검증: Unity dotnet으로 Assembly-CSharp.csproj 빌드 성공(오류 0, 경고 6). 공통기능 홈 미리보기 생성. Unity 실행 화면과 터치 스크롤은 미확인.
-- 다음 할 일: 스크롤 터치 동작 Unity 확인. 특성 1080x1920 시안 2장 제작.
-- 다음 할 일: 요청서 순서대로 home → shop → shop_daily → shop_currency → traits → trait_detail → element → map → journey → onboarding. 페이지별 비교 그림·커밋·push 필수.
-- 알려진 문제: 페이지 시안 맞춤은 아직 시작하지 않음. 글꼴 602656바이트로 축소 완료. 미리보기의 스크롤 막대와 소속 노드 묶음 순서 보완 완료.
-- 알려진 문제: 기존 상점 상인의 계산대 가림·뽑기 동물 가림 등 그대로. 기존 ArtConcepts 삭제 5건은 사용자 작업으로 유지.
-
+- 한 일: 한자 자동 글꼴·세로 ScrollRect 구현 및 미리보기 보완. 본명조를 필요한 2483자로 축소(602656바이트). 컴파일 오류 0개.
+- 한 일: 특성 목록·상세의 1080x1920 기준 시안 두 장 저장. 커밋 be439a7.
+- 한 일: 홈 동물3·배너 용·석상과 판12·아이콘12를 시안 화풍으로 교체. Pages.json 홈 한자·배치 수정, 이전 조각 보관. 비교-home-나란히.png/겹침.png 생성.
+- 다음 할 일: 상점3 → 특성 목록/상세 → 오행 도감 → 지도 → 여정 → 첫 운명 기록. 요청서대로 페이지별 커밋·push.
+- 알려진 문제: 홈은 배경·기존 받침대·스크롤·하단 메뉴의 일부 장식이 원본과 다르며 10px 이내 일치 확정 아님. 마지막 전체 검수 때 보완.
+- 알려진 문제: Unity 실행·터치 스크롤 미확인. 기존 ArtConcepts 삭제5건은 사용자 변경이므로 유지.
