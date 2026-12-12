@@ -7,6 +7,13 @@ using System.Drawing.Text;
 public class PV
 {
     static Bitmap o; static Graphics g; static PrivateFontCollection pfc;
+    static PrivateFontCollection extra;
+    public static void Clip(float x, float y, float w, float h) { g.SetClip(new RectangleF(x-w/2, y-h/2, w, h)); }
+    public static void Unclip() { g.ResetClip(); }
+    public static void FontFile(string path) {
+        if (extra != null) { extra.Dispose(); extra = null; }
+        if (!string.IsNullOrEmpty(path)) { extra = new PrivateFontCollection(); extra.AddFontFile(path); }
+    }
     public static void Begin(string bg, string font) {
         o = new Bitmap(1080, 1920); g = Graphics.FromImage(o);
         g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.SmoothingMode = SmoothingMode.HighQuality;
@@ -38,7 +45,7 @@ public class PV
         }
     }
     public static void Text(string s, float x, float y, float size, string col, string outline, string align, float tw) {
-        var fam = pfc.Families[0];
+        var fam = extra == null ? pfc.Families[0] : extra.Families[0];
         using (var path = new GraphicsPath()) {
             var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center }; if (align == "left") { sf.Alignment = StringAlignment.Near; x -= tw / 2; } else if (align == "right") { sf.Alignment = StringAlignment.Far; x += tw / 2; }
             path.AddString(s, fam, 0, size, new PointF(x, y), sf);

@@ -15,6 +15,7 @@ namespace Rok
     [Serializable]
     public sealed class PageNode
     {
+        public string @in, font;
         public string id;
         public string piece;            // Art/ui/meta/ 아래 조각 이름 (예: shared/top_bar)
         public string sprite;           // 조각이 아닌 그림의 Resources 경로 (예: Art/animals/king/rat)
@@ -43,6 +44,7 @@ namespace Rok
     [Serializable]
     public sealed class PageDef
     {
+        public PageScroll[] scrolls;
         public string name;
         public string bg;
         public bool top = true, nav = true;
@@ -54,6 +56,7 @@ namespace Rok
     [Serializable]
     public sealed class PagesData
     {
+        public string hanjaFont = "Fonts/hanja";
         public string startPage = "home";   // battle이면 바로 전투
         public string font;
         public string textColor;
@@ -64,6 +67,11 @@ namespace Rok
         public PageDef[] pages;
     }
 
+    [Serializable] public sealed class PageScroll
+    {
+        public string id, anchor, track, thumb;
+        public float x, y, w, h, contentH, barX, barW = 16f;
+    }
     [Serializable] sealed class PieceInfo { public string name; public int w, h; public int[] slice; }
     [Serializable] sealed class PieceList { public PieceInfo[] pieces; }
 
@@ -161,7 +169,7 @@ namespace Rok
             if (page == null) { Debug.LogWarning("Pages.json에 없는 페이지: " + name); return; }
             if (!string.IsNullOrEmpty(page.bg)) Background(page.bg);
             var body = NewRect("내용", pageRoot);
-            Build(page.nodes, body);
+            BuildPage(page, body);
             if (page.top) Build(data.top, NewRect("위 정보줄", pageRoot), page.bareTop ? "topBar" : null);
             if (page.nav) { var nav = NewRect("아래 메뉴", pageRoot); Build(data.nav, nav); MarkNav(nav, string.IsNullOrEmpty(page.navAs) ? name : page.navAs); }
         }
@@ -170,6 +178,64 @@ namespace Rok
         {
             foreach (var p in data.pages) if (p.name == name) return p;
             return null;
+        }
+
+        // 첫 소속 노드 위치에 창을 만들어 앞뒤 순서를 보존한다.
+        void BuildPage(PageDef page, RectTransform body)
+        {
+            var contents = new Dictionary<string, RectTransform>();
+            if (page.nodes == null) return;
+            foreach (var nd in page.nodes) {
+                PageScroll def = null;
+                if (!string.IsNullOrEmpty(nd.@in) && page.scrolls != null)
+                    foreach (var s in page.scrolls) if (s.id == nd.@in) { def = s; break; }
+                var parent = body;
+                if (def != null) {
+                    if (!contents.TryGetValue(def.id, out parent)) {
+                        parent = MakeScroll(def, body); contents.Add(def.id, parent);
+                    }
+                }
+                for (int i = 0; i < Mathf.Max(1, nd.n); i++) {
+                    Node(nd, i, parent);
+                    if (def != null) {
+                        var rt = (RectTransform)parent.GetChild(parent.childCount - 1);
+                        rt.anchorMin = rt.anchorMax = new Vector2(.5f, 1f);
+                        rt.anchoredPosition = new Vector2(nd.x + nd.dx * i - def.x - nd.w * (1f - Mathf.Clamp01(nd.fill)) * .5f,
+                            -(nd.y + nd.dy * i - (def.y - def.h * .5f)));
+                    }
+                }
+            }
+        }
+
+        RectTransform MakeScroll(PageScroll s, RectTransform parent)
+        {
+            var root = NewRect(s.id, parent);
+            Place(root, s.anchor, s.x, s.y, s.w, s.h, .5f);
+            var viewport = NewRect("보이는 영역", root);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            viewport.gameObject.AddComponent<Image>().color = Color.clear;
+            var content = NewRect("스크롤 내용", viewport);
+            content.anchorMin = new Vector2(0f, 1f); content.anchorMax = Vector2.one;
+            content.pivot = new Vector2(.5f, 1f);
+            content.sizeDelta = new Vector2(0f, Mathf.Max(s.h, s.contentH));
+            content.anchoredPosition = Vector2.zero;
+            var scroll = root.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport; scroll.content = content;
+            scroll.horizontal = false; scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Elastic; scroll.inertia = true;
+            if (!string.IsNullOrEmpty(s.track) && !string.IsNullOrEmpty(s.thumb)) {
+                var bar = NewRect("스크롤 막대", root);
+                bar.anchorMin = bar.anchorMax = new Vector2(.5f, .5f);
+                bar.sizeDelta = new Vector2(s.barW, s.h);
+                bar.anchoredPosition = new Vector2(s.barX - s.x, 0f);
+                var track = bar.gameObject.AddComponent<Image>(); track.sprite = Piece(s.track); track.type = Image.Type.Sliced;
+                var handle = NewRect("손잡이", bar);
+                var thumb = handle.gameObject.AddComponent<Image>(); thumb.sprite = Piece(s.thumb); thumb.type = Image.Type.Sliced;
+                var sb = bar.gameObject.AddComponent<Scrollbar>();
+                sb.handleRect = handle; sb.targetGraphic = thumb; sb.direction = Scrollbar.Direction.BottomToTop;
+                scroll.verticalScrollbar = sb;
+            }
+            return content;
         }
 
         // 배경은 화면 전체(안전영역 밖까지)를 덮는다: 가로세로 비율을 지키며 꽉 채움
@@ -257,7 +323,10 @@ namespace Rok
             rt.anchoredPosition = new Vector2(nd.tx, -nd.ty); // 그림 가운데 기준
             if (nd.flip) rt.localScale = new Vector3(-1f, 1f, 1f);
             var t = rt.gameObject.AddComponent<Text>();
-            t.font = font; t.text = s; t.fontSize = Mathf.RoundToInt(nd.size > 0f ? nd.size : 36f);
+            string path = nd.font;
+            if (string.IsNullOrEmpty(path)) foreach (char c in s) if (c >= '\u4e00' && c <= '\u9fff') { path = data.hanjaFont; break; }
+            t.font = string.IsNullOrEmpty(path) ? font : Resources.Load<Font>(path) ?? font;
+            t.text = s; t.fontSize = Mathf.RoundToInt(nd.size > 0f ? nd.size : 36f);
             t.color = Hex(nd.color ?? data.textColor, new Color(.29f, .17f, .07f));
             t.alignment = nd.align == "left" ? TextAnchor.MiddleLeft : nd.align == "right" ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;

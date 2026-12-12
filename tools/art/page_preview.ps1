@@ -9,6 +9,11 @@ $pg = $d.pages | ? { $_.name -eq $page }
 function V($o, $n, $def) { if ($null -ne $o.$n) { $o.$n } else { $def } }
 function Draw($nodes) {
   foreach ($nd in $nodes) {
+    [PV]::Unclip()
+    if ($nd.in) {
+      $window = $pg.scrolls | Where-Object { $_.id -eq $nd.in } | Select-Object -First 1
+      if ($window) { [PV]::Clip($window.x, $window.y, $window.w, $window.h) }
+    }
     $n = [Math]::Max(1, (V $nd 'n' 1))
     for ($i = 0; $i -lt $n; $i++) {
       $pn = $nd.piece; if ($nd.pieces) { $pn = $nd.pieces[$i] }
@@ -27,11 +32,19 @@ function Draw($nodes) {
       if ($f) { [PV]::Img($f, $x, $y, $w, $h, $py, [bool](V $nd 'flip' $false), $sl[0], $sl[1], $sl[2], $sl[3]) }
       $t = $nd.text; if ($nd.texts) { $t = $nd.texts[$i] }
       if ($t) {
+        $fp = $nd.font
+        if (-not $fp -and $t -match '[\u4e00-\u9fff]') { $fp = V $d 'hanjaFont' 'Fonts/hanja' }
+        $fontFile = $null
+        if ($fp) {
+          foreach ($ext in @('.otf','.ttf')) { $candidate = Join-Path $res ($fp + $ext); if (Test-Path $candidate) { $fontFile = $candidate; break } }
+        }
+        [PV]::FontFile($fontFile)
         $cy = $y - ($py - 0.5) * $h
         [PV]::Text($t, $x + [double](V $nd 'tx' 0), $cy + [double](V $nd 'ty' 0), [double](V $nd 'size' 36) * 1.0, (V $nd 'color' $d.textColor), $nd.outline, $nd.align, [double](V $nd 'tw' $w))
       }
     }
   }
+  [PV]::Unclip()
 }
 Draw $pg.nodes
 if ((V $pg 'top' $true)) { Draw @($d.top | ? { -not ($pg.bareTop -and $_.id -like 'topBar*') }) }
