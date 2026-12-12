@@ -25,7 +25,7 @@
 - **Claude**: 이미지 생성을 뺀 모든 작업. 코드, 데이터, 문서, Unity 설정, 새 그림을 코드에 연결하는 일을 맡는다.
 - **GPT (Codex)**: 이미지 생성만 맡는다.
   - 코드, 데이터, 문서는 고치지 않는다. 단 `HANDOFF.md`는 갱신한다.
-  - **예외: 바깥 페이지 조립(2026-12-12 사용자 결정)**: 페이지 조각을 만든 뒤 그 조각으로 페이지를 맞추는 일까지 한다. 고칠 수 있는 파일은 `rok/Assets/Resources/Pages.json`(배치), `rok/Assets/Resources/Art/ui/meta/pieces.json`(조각 크기·9-slice), `ArtConcepts/`, `HANDOFF.md`. C# 코드(`*.cs`)는 고치지 않는다. 지금 `Pages.json` 기능(조각·그림·글자·반복·go 이동·anchor·flip·tint·fill)으로 안 되는 것은 HANDOFF "다음 할 일"에 Claude 몫으로 적는다. 배치는 `tools/art/page_preview.ps1` 미리보기를 시안과 나란히 놓고 비교해 맞추고, 비교 그림을 작업 폴더에 남긴다.
+  - **예외: 바깥 페이지 조립(2026-12-12 사용자 결정)**: 페이지 조각을 만든 뒤 그 조각으로 페이지를 맞추는 일까지 한다. 고칠 수 있는 파일은 `rok/Assets/Resources/Pages.json`(배치), `rok/Assets/Resources/Art/ui/meta/pieces.json`(조각 크기·9-slice), `ArtConcepts/`, `HANDOFF.md`. C# 코드(`*.cs`)는 고치지 않는다(단 2026-12-12 전체 페이지 시안 맞춤 작업에서는 한자 글꼴·스크롤 기능을 위해 `Pages/RokPages.cs`와 `tools/art/page_preview.*`, 글꼴 `Resources/Fonts/`만 고친다). 지금 `Pages.json` 기능(조각·그림·글자·반복·go 이동·anchor·flip·tint·fill)으로 안 되는 것은 HANDOFF "다음 할 일"에 Claude 몫으로 적는다. 배치는 `tools/art/page_preview.ps1` 미리보기를 시안과 나란히 놓고 비교해 맞추고, 비교 그림을 작업 폴더에 남긴다.
   - 그림은 PNG로 만들어 `Assets/Resources/Art/<종류>/`에 저장한다(아래 "그림 파일" 참고).
   - `HANDOFF.md`의 "한 일"에 추가한 파일 경로와 용도를 적는다. Claude가 그것을 보고 코드에 연결한다.
   - `docs/` 문서는 읽지 않아도 된다.
