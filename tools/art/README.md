@@ -21,3 +21,5 @@ Add-Type -Path tools/art/Sheet.cs -ReferencedAssemblies System.Drawing
 
 (2026-12-05) 게임은 이제 전장을 조각으로 그린다(`Resources/Art/field/meadow·arena·arena_outer·pedestal_*`). 배치는 Unity에서 직접 조절하는 것이 기본이고(AGENTS.md 화면 항목), 이 도구가 만드는 `battlefield.png`는 게임에서 쓰지 않는다(한 장짜리 확인용).
 - `paper_cut.cs` + `paper_cut_run.ps1`(2026-12-12, 신수 5마리): 투명도 없는 종이 배경 시트에서 캐릭터 떼기. 종이색을 위치마다 2차식으로 맞추고, 짙은 외곽선·진한 색을 벽으로 바깥 종이·그림자·흰 번짐을 지운 뒤, 안에 갇힌 종이 칸은 `구멍번호.png`를 보고 번호(`[C]::HoleIds`)로 골라 지운다. 칸 경계 x로 나눠 같은 배율(1:1) 그대로 같은 크기 캔버스 가운데에. 예: `powershell -File tools/art/paper_cut_run.ps1 "[C]::HoleIds='1,2'; [C]::Run(src,outDir,'445,870,1300,1745','a,b,c,d,e',440,0.06,0.45,600)"`
+- `piece_clean.cs`(2026-12-12, 페이지 조각): `[C]::Report(폴더)`로 그림마다 떨어진 덩어리를 세고, `[C]::Clean(파일, 0.4, 12, true)`로 큰 덩어리의 40% 미만이면서 가장자리에 닿거나 12px 넘게 떨어진 덩어리를 지운다. `[C]::Trim(파일, 4)`는 투명 여백을 4px만 남기고 자른다(9-slice 값은 잘라 낸 만큼 빼서 `pieces.json`에). `[C]::Edges`로 가장자리 잘림을 찾는다.
+- `page_preview.cs` + `page_preview.ps1`(2026-12-12): Unity 없이 `Pages.json` 한 페이지를 1080×1920 그림으로 합성(9-slice·주아체 글자 포함). 예: `powershell -File tools/art/page_preview.ps1 <rok 폴더> home out.png`

@@ -51,8 +51,8 @@
 │  ├─ <날짜>_<작업명>/       작업별 시안·합본·원본
 │  └─ INDEX.md             보관함 목록
 └─ rok/                    Unity 프로젝트 (6000.6.10f1, 2026-12-04 rokUnity에서 이름 바꿈)
-   └─ Assets/  Scripts/Rules/RokRun.cs(규칙), Scripts/RokGame.cs(화면·부트스트랩), Scripts/Texts.cs(문구),
-               Resources/WaveData.json(밸런스), Resources/Layout.json(연출·좌표·화면 배치), Resources/Art/(field·enemies·ui), Editor/ArtImport.cs
+   └─ Assets/  Scripts/Rules/RokRun.cs(규칙), Scripts/RokGame.cs(전투 화면), Scripts/Pages/RokPages.cs(바깥 페이지·시작), Scripts/Texts.cs(문구),
+               Resources/WaveData.json(밸런스), Resources/Layout.json(연출·좌표·화면 배치), Resources/Pages.json(페이지 배치), Resources/Art/(field·enemies·ui), Editor/ArtImport.cs
 ```
 
 ## 그림 파일
@@ -118,7 +118,7 @@
 - **세 겹 전장과 공격 대상(2026-12-09 사용자 결정)**: 바깥 주황 길 = 일반 몬스터(돈다) ← 12지 동물 일반 공격·스킬만, 사거리 1 정도(눈앞만). 단 **왕부터는 평타가 가운데 보스까지 닿는다**(2026-12-09, 보스가 있으면 보스 먼저). 평타 치명타(10%·×2)는 빨간 숫자, 나머지 데미지 숫자는 노랑. 다음 해 몬스터가 나오기 5초 전부터 소환문 위에 카운트다운 메달. 회색 8칸 = 고급 몬스터(버프/디버프, 제자리, 빈 칸에 랜덤, 중간 라운드부터 한두 마리 → 후반 많이) ← 삼합·육합만. 가운데 음양 = 보스(10라운드마다 자동) ← 충만. 현상금 보스(중간 보스, 소환 버튼 오른쪽 버튼으로 원할 때 부름, 5·15…년마다 1번씩 쌓임)는 **일반 몬스터 길에 나와 돌고**(2026-12-09) 머리 위에 남은 시간·체력 막대가 뜬다 ← 일반 공격 + 충 줄. **충은 늘 한가운데로 모인다**(2026-12-10, 현상금 보스를 따라가지 않음). 두 자리에서 가운데로 가는 줄 위의 길 위 몬스터·현상금 보스도 모두 맞고, 가운데(보스)가 가장 세고 멀어질수록 약하다(`WaveData.json` clashLineWidth·clashEdgeMult·clashSideMult). 충 연출 = 한가운데에서 부딪히는 붉은 임팩트, 삼합·육합보다 훨씬 크게.
 - **동물 정보창(2026-12-11 사용자 요청)**: 동물을 누르면(끌지 않고 같은 동물에서 뗌) 경험치·능력치·특성 창이 고른 동물 반대쪽 전장 절반에 뜨고, 땅(창 밖)을 누르면 닫힌다. 같은 동물을 다시 누르면 닫히고 다른 동물을 누르면 바뀐다. 능력치 = 공격력·공격 간격·초당 피해·마릿수·치명타·사거리, 특성 = 오행·연결·보스 평타·결계/저주(`RokGame.Info.cs`, 문구 `Texts.cs` Info*·Trait*).
 - **게임 이름(2026-12-12 사용자 결정)**: 일단 **천명록**. 저장소·폴더 이름(rok)은 그대로 둔다.
-- **바깥 화면 페이지(2026-12-12 사용자 결정)**: `ArtConcepts/2026-12-11_화면별페이지 시안/`의 시안(홈·수호동물 특성·오행 특성·상점·첫 운명 기록·지도·여정 기록)을 **페이지 모양만 먼저** 만든다(하트·정수·챕터·상점·도감·출석·임무 같은 시스템 기획은 나중). 시안을 오려 낸 조각(`Resources/Art/ui/pages/`)은 쓰지 않고, Codex가 **글자 없는 조각·UI 없는 배경판·투명 아이콘**을 다시 만든다(요청서 `ArtConcepts/2026-12-11_화면별페이지 시안/Codex요청-페이지조각.md`). 동물은 시안 그림이 아니라 **게임 동물 그림(`Resources/Art/animals/`) 그대로** 쓴다. 글자·숫자는 코드로 얹고, 페이지는 uGUI(Canvas)로 만든다.
+- **바깥 화면 페이지(2026-12-12 사용자 결정)**: `ArtConcepts/2026-12-11_화면별페이지 시안/`의 시안(홈·수호동물 특성·오행 특성·상점·첫 운명 기록·지도·여정 기록)을 **페이지 모양만 먼저** 만든다(하트·정수·챕터·상점·도감·출석·임무 같은 시스템 기획은 나중). 시안을 오려 낸 조각(`Resources/Art/ui/pages/`)은 쓰지 않고, Codex가 **글자 없는 조각·UI 없는 배경판·투명 아이콘**을 다시 만든다(요청서 `ArtConcepts/2026-12-11_화면별페이지 시안/Codex요청-페이지조각.md`). 동물은 시안 그림이 아니라 **게임 동물 그림(`Resources/Art/animals/`) 그대로** 쓴다. 글자·숫자는 코드로 얹고, 페이지는 uGUI(Canvas)로 만든다. **구조(2026-12-12)**: 게임은 홈 페이지부터 시작하고 "전투 시작"을 누르면 전투(RokGame)를 만든다(돌아오기는 아직 없음, 바로 전투는 `Pages.json` startPage "battle"). 코드 `Scripts/Pages/RokPages.cs`, 배치는 모두 `Resources/Pages.json`(기준 1080×1920, 좌표 = 조각 가운데, anchor top·bottom·mid로 긴 화면 대응, Play 중 저장하면 바로 다시 그림), 조각 크기·9-slice는 `Resources/Art/ui/meta/pieces.json`(Claude가 Codex `조각목록.json`과 맞춤). 글꼴은 주아체(`Resources/Fonts/jua.ttf`, OFL 상업 사용 가능, 2026-12-12 Claude 선택: 둥글고 굵어 그림체와 맞음, 다른 안 고운돋움). 글자는 지금 uGUI 기본 Text(TextMeshPro 기본 자원을 Editor에서 넣어야 해서 나중에 옮김). Unity 없이 보는 미리보기 `tools/art/page_preview.ps1`.
 - **만드는 순서**: 뼈대(원형 길·소환·구슬·1년 웨이브·오행 쏠림/태과)부터 만들고 나머지는 하나씩 얹는다.
 
 ### 폐기한 안

@@ -281,11 +281,8 @@ namespace Rok
         string yearText, countText, speedText, coinText;
         GUIStyle hudStyle, bigStyle, buttonStyle;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void Boot()
-        {
-            if (FindAnyObjectByType<RokGame>() == null) new GameObject("RokGame").AddComponent<RokGame>();
-        }
+        // 2026-12-12: 게임은 바깥 화면(RokPages, 홈)부터 시작하고 "전투 시작"을 누르면 이 클래스를 만든다.
+        // 바로 전투부터 보려면 Resources/Pages.json startPage를 "battle"로.
 
         void Awake()
         {
