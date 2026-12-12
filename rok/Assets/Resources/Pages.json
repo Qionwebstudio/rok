@@ -1494,44 +1494,44 @@
       "bareTop": true,
       "nodes": [
         {
-          "piece": "shop2/shop_scene_tall",
+          "piece": "shop2/shop_scene_back",
           "x": 540,
           "y": 500,
-          "w": 1000
+          "w": 1000,
+          "in": "products"
         },
         {
-          "id": "상인",
-          "sprite": "Art/animals/pig",
-          "x": 290,
-          "y": 562,
-          "w": 480,
-          "py": 0.047,
-          "flip": true
+          "piece": "shop2/animal_pig_merchant",
+          "x": 340,
+          "y": 570,
+          "w": 330,
+          "py": 0,
+          "in": "products"
         },
         {
-          "sprite": "Art/animals/rabbit",
-          "x": 430,
-          "y": 556,
-          "w": 230,
-          "py": 0.047,
-          "flip": true
-        },
-        {
-          "sprite": "Art/animals/tiger",
+          "piece": "shop2/chest_animal_puzzles",
           "x": 650,
-          "y": 556,
-          "w": 230,
-          "py": 0.047
+          "y": 550,
+          "w": 200,
+          "py": 0,
+          "in": "products"
+        },
+        {
+          "piece": "shop2/shop_scene_front",
+          "x": 540,
+          "y": 500,
+          "w": 1000,
+          "in": "products"
         },
         {
           "piece": "shop2/sign_shop",
           "x": 540,
           "y": 140,
-          "w": 280,
-          "h": 150,
+          "w": 420,
+          "h": 110,
           "text": "상점",
           "size": 56,
-          "ty": 18,
+          "ty": 0,
           "color": "#ffe27a",
           "outline": "#5a3410"
         },
@@ -1595,39 +1595,44 @@
           "id": "꾸러미1",
           "piece": "shop2/panel_package",
           "x": 540,
-          "y": 945,
-          "w": 1000
+          "y": 880,
+          "w": 1000,
+          "h": 400,
+          "in": "products"
         },
         {
           "piece": "shop2/ribbon_title_blue",
           "x": 540,
-          "y": 776,
+          "y": 711,
           "w": 420,
           "h": 96,
           "text": "첫 여정 꾸러미",
           "size": 44,
           "ty": -4,
           "color": "#ffffff",
-          "outline": "#1a2a7a"
+          "outline": "#1a2a7a",
+          "in": "products"
         },
         {
           "piece": "shop2/tag_pill",
           "x": 920,
-          "y": 800,
+          "y": 735,
           "w": 170,
           "h": 44,
           "text": "계정당 1회",
           "size": 26,
-          "color": "#3a2410"
+          "color": "#3a2410",
+          "in": "products"
         },
         {
           "piece": "shop2/card_slot",
           "x": 335,
-          "y": 936,
+          "y": 871,
           "w": 190,
           "h": 204,
           "n": 3,
-          "dx": 198
+          "dx": 198,
+          "in": "products"
         },
         {
           "pieces": [
@@ -1636,21 +1641,23 @@
             "shop2/puzzle_water"
           ],
           "x": 335,
-          "y": 898,
+          "y": 833,
           "h": 84,
           "n": 3,
-          "dx": 198
+          "dx": 198,
+          "in": "products"
         },
         {
-          "sprite": "Art/animals/rat",
           "x": 731,
-          "y": 930,
+          "y": 865,
           "w": 92,
-          "py": 0.047
+          "py": 0,
+          "piece": "shop2/puzzle_rat_face",
+          "in": "products"
         },
         {
           "x": 335,
-          "y": 978,
+          "y": 913,
           "tw": 180,
           "texts": [
             "블루젬\n300",
@@ -1659,90 +1666,76 @@
           ],
           "size": 30,
           "n": 3,
-          "dx": 198
+          "dx": 198,
+          "in": "products"
         },
         {
           "piece": "shared2/btn_blue_gold",
           "x": 540,
-          "y": 1092,
+          "y": 1027,
           "w": 330,
           "h": 76,
           "text": "3,000원",
           "size": 44,
           "color": "#ffffff",
           "outline": "#0a1a5a",
-          "go": "buy"
+          "go": "buy",
+          "in": "products"
         },
         {
-          "sprite": "Art/animals/adult/rat",
           "x": 140,
-          "y": 1080,
-          "w": 250,
-          "py": 0.047,
-          "flip": true
+          "y": 1015,
+          "w": 220,
+          "py": 0,
+          "piece": "shop2/animal_rat_package",
+          "in": "products"
         },
         {
-          "sprite": "Art/animals/pig",
           "x": 925,
-          "y": 1100,
-          "w": 320,
-          "py": 0.047
+          "y": 1035,
+          "w": 230,
+          "py": 0,
+          "piece": "shop2/animal_pig_package",
+          "in": "products"
         },
         {
           "id": "꾸러미2",
           "piece": "shop2/panel_package",
           "x": 540,
-          "y": 1352,
-          "w": 1000
+          "y": 1287,
+          "w": 1000,
+          "h": 400,
+          "in": "products"
         },
         {
           "piece": "shop2/ribbon_title_blue",
           "x": 540,
-          "y": 1180,
+          "y": 1115,
           "w": 420,
           "h": 96,
           "text": "동물 성장 꾸러미",
           "size": 44,
           "ty": -4,
           "color": "#ffffff",
-          "outline": "#1a2a7a"
+          "outline": "#1a2a7a",
+          "in": "products"
         },
         {
-          "piece": "shop2/chest_paw_open",
+          "piece": "shop2/chest_animal_puzzles",
           "x": 195,
-          "y": 1367,
-          "h": 260
-        },
-        {
-          "sprite": "Art/animals/tiger",
-          "x": 135,
-          "y": 1392,
-          "w": 260,
-          "py": 0.047,
-          "flip": true
-        },
-        {
-          "sprite": "Art/animals/rabbit",
-          "x": 200,
-          "y": 1384,
-          "w": 240,
-          "py": 0.047
-        },
-        {
-          "sprite": "Art/animals/dragon",
-          "x": 262,
-          "y": 1392,
-          "w": 260,
-          "py": 0.047
+          "y": 1302,
+          "h": 260,
+          "in": "products"
         },
         {
           "piece": "shop2/card_slot",
           "x": 445,
-          "y": 1344,
+          "y": 1279,
           "w": 202,
           "h": 210,
           "n": 2,
-          "dx": 216
+          "dx": 216,
+          "in": "products"
         },
         {
           "pieces": [
@@ -1750,14 +1743,15 @@
             "shop2/icon_coin_pile_m"
           ],
           "x": 445,
-          "y": 1298,
+          "y": 1233,
           "h": 84,
           "n": 2,
-          "dx": 216
+          "dx": 216,
+          "in": "products"
         },
         {
           "x": 445,
-          "y": 1392,
+          "y": 1327,
           "tw": 190,
           "texts": [
             "동물 조각\n선택 상자 x1",
@@ -1765,50 +1759,166 @@
           ],
           "size": 28,
           "n": 2,
-          "dx": 216
+          "dx": 216,
+          "in": "products"
         },
         {
           "piece": "shared2/btn_blue_gold",
           "x": 540,
-          "y": 1494,
+          "y": 1429,
           "w": 330,
           "h": 76,
           "text": "5,500원",
           "size": 44,
           "color": "#ffffff",
           "outline": "#0a1a5a",
-          "go": "buy"
+          "go": "buy",
+          "in": "products"
         },
         {
-          "sprite": "Art/animals/spirit/rabbit",
           "x": 900,
-          "y": 1492,
-          "w": 300,
-          "py": 0.047
+          "y": 1427,
+          "w": 280,
+          "py": 0,
+          "piece": "shop2/animal_fox_spirit",
+          "in": "products"
         },
         {
           "piece": "shop2/laurel_left",
           "x": 350,
-          "y": 1615,
-          "h": 70
+          "y": 1550,
+          "h": 70,
+          "in": "products"
         },
         {
           "piece": "shop2/laurel_right",
           "x": 730,
-          "y": 1615,
-          "h": 70
+          "y": 1550,
+          "h": 70,
+          "in": "products"
         },
         {
           "piece": "shop2/plaque_wood",
           "x": 540,
-          "y": 1615,
+          "y": 1550,
           "w": 330,
           "h": 76,
           "text": "일일 상점",
           "size": 40,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "go": "shop_daily"
+          "go": "shop_daily",
+          "in": "products"
+        },
+        {
+          "piece": "shop2/card_shop_item",
+          "x": 210,
+          "y": 1790,
+          "w": 310,
+          "h": 340,
+          "in": "products"
+        },
+        {
+          "x": 210,
+          "y": 1730,
+          "text": "토끼 조각",
+          "size": 34,
+          "in": "products"
+        },
+        {
+          "piece": "shop2/puzzle_rat_face",
+          "x": 210,
+          "y": 1810,
+          "h": 115,
+          "in": "products"
+        },
+        {
+          "piece": "shared2/btn_blue_gold",
+          "x": 210,
+          "y": 1900,
+          "w": 270,
+          "h": 70,
+          "text": "500",
+          "size": 36,
+          "go": "buy",
+          "in": "products"
+        },
+        {
+          "piece": "shop2/card_shop_item",
+          "x": 540,
+          "y": 1790,
+          "w": 310,
+          "h": 340,
+          "in": "products"
+        },
+        {
+          "x": 540,
+          "y": 1730,
+          "text": "호랑이 조각",
+          "size": 34,
+          "in": "products"
+        },
+        {
+          "piece": "shop2/puzzle_rat_face",
+          "x": 540,
+          "y": 1810,
+          "h": 115,
+          "in": "products"
+        },
+        {
+          "piece": "shared2/btn_blue_gold",
+          "x": 540,
+          "y": 1900,
+          "w": 270,
+          "h": 70,
+          "text": "500",
+          "size": 36,
+          "go": "buy",
+          "in": "products"
+        },
+        {
+          "piece": "shop2/card_shop_item",
+          "x": 870,
+          "y": 1790,
+          "w": 310,
+          "h": 340,
+          "in": "products"
+        },
+        {
+          "x": 870,
+          "y": 1730,
+          "text": "청룡 조각",
+          "size": 34,
+          "in": "products"
+        },
+        {
+          "piece": "shop2/puzzle_rat_face",
+          "x": 870,
+          "y": 1810,
+          "h": 115,
+          "in": "products"
+        },
+        {
+          "piece": "shared2/btn_blue_gold",
+          "x": 870,
+          "y": 1900,
+          "w": 270,
+          "h": 70,
+          "text": "500",
+          "size": 36,
+          "go": "buy",
+          "in": "products"
+        }
+      ],
+      "scrolls": [
+        {
+          "id": "products",
+          "x": 540,
+          "y": 1020,
+          "w": 1080,
+          "h": 1440,
+          "contentH": 1950,
+          "anchor": "top"
         }
       ]
     },
