@@ -46,6 +46,7 @@ namespace Rok
         public string bg;
         public bool top = true, nav = true;
         public string navAs;            // 아래 메뉴에서 이 페이지 대신 밝힐 칸 (예: 오행 특성 → traits)
+        public bool bareTop;            // 위 정보줄의 나무 띠(id가 topBar로 시작)를 빼고 재화만 (배경에 처마가 그려진 상점 등)
         public PageNode[] nodes;
     }
 
@@ -143,7 +144,7 @@ namespace Rok
             if (!string.IsNullOrEmpty(page.bg)) Background(page.bg);
             var body = NewRect("내용", pageRoot);
             Build(page.nodes, body);
-            if (page.top) Build(data.top, NewRect("위 정보줄", pageRoot));
+            if (page.top) Build(data.top, NewRect("위 정보줄", pageRoot), page.bareTop ? "topBar" : null);
             if (page.nav) { var nav = NewRect("아래 메뉴", pageRoot); Build(data.nav, nav); MarkNav(nav, string.IsNullOrEmpty(page.navAs) ? name : page.navAs); }
         }
 
@@ -165,11 +166,14 @@ namespace Rok
             fit.aspectRatio = img.sprite != null ? img.sprite.rect.width / img.sprite.rect.height : RefW / RefH;
         }
 
-        void Build(PageNode[] nodes, RectTransform parent)
+        void Build(PageNode[] nodes, RectTransform parent, string skipId = null)
         {
             if (nodes == null) return;
             foreach (var nd in nodes)
+            {
+                if (skipId != null && nd.id != null && nd.id.StartsWith(skipId)) continue;
                 for (int i = 0; i < Mathf.Max(1, nd.n); i++) Node(nd, i, parent);
+            }
         }
 
         void Node(PageNode nd, int i, RectTransform parent)

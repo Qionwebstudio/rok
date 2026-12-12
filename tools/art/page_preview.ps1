@@ -1,6 +1,6 @@
 param([string]$root, [string]$page, [string]$dst)
 Add-Type -AssemblyName System.Drawing
-Add-Type -ReferencedAssemblies System.Drawing -Path (Join-Path $PSScriptRoot "pv.cs")
+Add-Type -ReferencedAssemblies System.Drawing -Path (Join-Path $PSScriptRoot "page_preview.cs")
 $res = Join-Path $root "Assets/Resources"
 $d = Get-Content -Raw -Encoding UTF8 (Join-Path $res "Pages.json") | ConvertFrom-Json
 $pi = @{}; (Get-Content -Raw -Encoding UTF8 (Join-Path $res "Art/ui/meta/pieces.json") | ConvertFrom-Json).pieces | % { $pi[$_.name] = $_ }
@@ -34,7 +34,7 @@ function Draw($nodes) {
   }
 }
 Draw $pg.nodes
-if ((V $pg 'top' $true)) { Draw $d.top }
+if ((V $pg 'top' $true)) { Draw @($d.top | ? { -not ($pg.bareTop -and $_.id -like 'topBar*') }) }
 if ((V $pg 'nav' $true)) {
   $np = $page; if ($pg.navAs) { $np = $pg.navAs }
   $k = [Array]::IndexOf($d.navPages, $np)
