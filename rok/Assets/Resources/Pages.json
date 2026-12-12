@@ -38,11 +38,17 @@
         { "piece": "shared2/icon_plus_green", "x": 520, "y": 66, "h": 36, "n": 3, "dx": 216, "go": "shop" },
         { "piece": "shared2/btn_settings_round", "x": 1022, "y": 66, "h": 70, "go": "settings" },
 
-        { "pieces": ["home2/icon_attendance", "home2/icon_mail2"], "x": 92, "y": 214, "h": 92, "n": 2, "dy": 167, "gos": ["attend", "mail"] },
-        { "piece": "shared2/label_pill", "x": 92, "y": 279, "w": 134, "h": 48, "n": 2, "dy": 167, "texts": ["출석", "우편"], "size": 32, "gos": ["attend", "mail"] },
-        { "piece": "shared/badge_red", "x": 142, "y": 338, "h": 30 },
-        { "pieces": ["home2/icon_quest2", "home2/icon_event_gift"], "x": 985, "y": 214, "h": 92, "n": 2, "dy": 167, "gos": ["quest", "event"] },
-        { "piece": "shared2/label_pill", "x": 985, "y": 279, "w": 134, "h": 48, "n": 2, "dy": 167, "texts": ["임무", "이벤트"], "size": 32, "gos": ["quest", "event"] },
+        { "pieces": ["home2/icon_attendance", "home2/icon_mail2"], "x": 92, "y": 208, "h": 88, "n": 2, "dy": 150, "gos": ["attend", "mail"] },
+        { "piece": "shared2/label_pill", "x": 92, "y": 270, "w": 134, "h": 46, "n": 2, "dy": 150, "texts": ["출석", "우편"], "size": 32, "gos": ["attend", "mail"] },
+        { "id": "오행 도감", "piece": "element/emblem_wood", "x": 92, "y": 464, "h": 44, "go": "element" },
+        { "piece": "element/emblem_fire", "x": 124, "y": 487, "h": 44, "go": "element" },
+        { "piece": "element/emblem_earth", "x": 112, "y": 524, "h": 44, "go": "element" },
+        { "piece": "element/emblem_metal", "x": 72, "y": 524, "h": 44, "go": "element" },
+        { "piece": "element/emblem_water", "x": 60, "y": 487, "h": 44, "go": "element" },
+        { "piece": "shared2/label_pill", "x": 92, "y": 580, "w": 150, "h": 46, "text": "오행 도감", "size": 28, "go": "element" },
+        { "piece": "shared/badge_red", "x": 142, "y": 320, "h": 30 },
+        { "pieces": ["home2/icon_quest2", "home2/icon_event_gift"], "x": 985, "y": 208, "h": 88, "n": 2, "dy": 150, "gos": ["quest", "event"] },
+        { "piece": "shared2/label_pill", "x": 985, "y": 270, "w": 134, "h": 46, "n": 2, "dy": 150, "texts": ["임무", "이벤트"], "size": 32, "gos": ["quest", "event"] },
 
         { "id": "오늘의 도전", "piece": "home2/banner_challenge", "x": 540, "y": 221, "w": 600, "h": 124, "go": "challenge" },
         { "sprite": "Art/animals/adult/dragon", "x": 360, "y": 280, "w": 220, "py": 0.047 },
@@ -148,13 +154,13 @@
     },
 
     {
-      "name": "element", "bg": "element/bg_element", "navAs": "traits",
+      "name": "element", "bg": "element/bg_element", "navAs": "home",
       "nodes": [
         { "piece": "shared/btn_paper_small", "x": 103, "y": 201, "w": 120, "h": 96, "go": "back" },
         { "piece": "shared/icon_back", "x": 103, "y": 201, "h": 48 },
         { "piece": "shared/btn_paper_small", "x": 976, "y": 201, "w": 120, "h": 96, "go": "help" },
         { "piece": "shared/icon_help", "x": 976, "y": 201, "h": 52 },
-        { "piece": "shared/sign_title", "x": 540, "y": 190, "w": 500, "h": 170, "text": "오행 특성", "size": 58, "ty": 20 },
+        { "piece": "shared/sign_title", "x": 540, "y": 190, "w": 500, "h": 170, "text": "오행 도감", "size": 58, "ty": 20 },
 
         { "piece": "shared/nav_glow", "x": 937, "y": 333, "h": 150 },
         { "piece": "element/tab_all", "x": 172, "y": 333, "w": 150, "h": 100, "text": "전체", "size": 38 },

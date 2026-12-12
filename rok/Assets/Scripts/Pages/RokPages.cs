@@ -46,7 +46,7 @@ namespace Rok
         public string name;
         public string bg;
         public bool top = true, nav = true;
-        public string navAs;            // 아래 메뉴에서 이 페이지 대신 밝힐 칸 (예: 오행 특성 → traits)
+        public string navAs;            // 아래 메뉴에서 이 페이지 대신 밝힐 칸 (예: 오행 도감 → home)
         public bool bareTop;            // 위 정보줄의 나무 띠(id가 topBar로 시작)를 빼고 재화만 (배경에 처마가 그려진 상점 등)
         public PageNode[] nodes;
     }
