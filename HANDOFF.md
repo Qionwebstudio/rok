@@ -1,10 +1,11 @@
 # HANDOFF
 
 - 날짜: 2026-12-12
-- 작업한 도구: Codex
-- 한 일: `Codex재요청-조각정리.md`에 따라 `Resources/Art/ui/meta/` PNG 28장 교체. 빈 `map/stars_0`을 회색 별 3개로 채움.
-- 한 일: 가장자리 복원 — `home/{chapter_plate,day_slot_locked,portrait_hero,stage_round}`, `journey/reward_node`, `map/stars_3`, `shared/{nav_glow,panel_paper_pinned}`, `shop/{ribbon_gift,tab_shop_off}`, `traits/{book_panel,card_animal_on,icon_attack,icon_health,icon_speed,skill_icon_fang,stat_plate,shrine_stage,shrine_stage_wood,shrine_stage_fire,shrine_stage_earth,shrine_stage_metal,shrine_stage_water}`.
-- 한 일: 해상도 교체 — `home/stage_round` 1254px, 오행별 `traits/shrine_stage_*` 1455px, `element/element_wheel` 1220px, `onboarding/title_plate` 1482px, `journey/chapter_art` 2184px, `shop/featured_panel` 1523px. 새 원본 `ArtConcepts/2026-12-12_페이지조각/원본-재요청-*.png`; `조각목록.json` 크기·featured_panel 9-slice 갱신.
-- 확인: `ArtConcepts/2026-12-12_페이지조각/확인용-재요청-모음.png`.
-- 다음 할 일: Claude가 `Resources/Art/ui/meta/pieces.json`에 새 크기·9-slice를 반영하고 Unity Play에서 확대 배치 확인.
-- 알려진 문제: 오행별 무대 4종은 같은 원본의 물색을 바꿨으며 밝은 수면 하이라이트에 파란 픽셀이 소량 남음. Unity Editor 화면·컴파일 미확인.
+- 작업한 도구: Claude (같은 날 앞서 Codex: 재요청 28장 교체 `99f63ca`)
+- 한 일 (Claude): 바깥 페이지 7개 모두 조립 — 홈·수호동물 특성·오행 특성·상점·지도·여정 기록·첫 운명 기록. 배치는 전부 `rok/Assets/Resources/Pages.json`(Play 중 저장하면 바로 다시 그림). 이동: 아래 메뉴(홈·특성·맵·상점), 특성 이름판 물방울 → 오행, 홈 장 이름판 화살표 → 여정, 홈 초상화 → 첫 운명 기록, 뒤로 버튼, 전투 시작/도전 → 전투. 미리보기 7장 `ArtConcepts/2026-12-12_페이지조각/미리보기-*-페이지조립.png`.
+- 한 일 (Claude): 홈 수정(사용자 요청) — 가운데 원판 780 → 820px 폭(새 그림이 더 높아 면적 약 1.4배), 동물을 새 원판 자리 원에 맞춤, 전투 시작 760×205 → 580×156, 출석 보상·오늘의 임무 글자 34 → 44·42.
+- 한 일 (Claude): Codex 교체 28장 여백 4px로 자르고 크기·9-slice를 `pieces.json`에 반영, 한쪽으로 쏠린 9-slice 값 9개 바로잡음. 코드에 `sprites`(칸마다 다른 그림)·`navAs`(아래 메뉴 대신 밝힐 칸) 추가. `map/book_detail`은 오른쪽이 잘린 그림이라 안 쓰고 종이 판으로 대신함.
+- 다음 할 일 (사용자): Play로 7페이지 확인(배치·글자 크기·누르기). 숫자는 `Pages.json`에서 바로 고침.
+- 다음 할 일 (Claude): 전투에서 홈으로 돌아오기, 버튼 기능(시스템 기획 뒤), 전투 명식판 그림체 시안 4가지(`ArtConcepts/2026-12-12_전장명식판UI시안/`) 평가.
+- 다음 할 일 (Codex, 선택): `map/book_detail`(펼친 책 판) 오른쪽 잘림 다시 그리기 — 지금은 안 씀.
+- 알려진 문제: Unity 화면 미확인(합성 미리보기·dotnet 빌드 오류 0만). 주아체에 `·`·`→`·`×` 없음(AGENTS UI 문구 참고). JsonUtility 빈 칸 기본값(scale 1·py .5·n 1)을 믿고 짰음 — 조각이 한쪽에 몰리면 이것부터 의심. `ArtConcepts/2026-12-07_사신소환/확인용-신수4-여백정리.png`가 작업 폴더에서 지워져 있음(커밋 안 함, 사용자 확인 대기).

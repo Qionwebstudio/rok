@@ -37,10 +37,10 @@ public class PV
             g.Restore(st);
         }
     }
-    public static void Text(string s, float x, float y, float size, string col, string outline) {
+    public static void Text(string s, float x, float y, float size, string col, string outline, string align, float tw) {
         var fam = pfc.Families[0];
         using (var path = new GraphicsPath()) {
-            var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center }; if (align == "left") { sf.Alignment = StringAlignment.Near; x -= tw / 2; } else if (align == "right") { sf.Alignment = StringAlignment.Far; x += tw / 2; }
             path.AddString(s, fam, 0, size, new PointF(x, y), sf);
             if (!string.IsNullOrEmpty(outline)) using (var p = new Pen(ColorTranslator.FromHtml(outline), Math.Max(3f, size * .12f)) { LineJoin = LineJoin.Round }) g.DrawPath(p, path);
             using (var br = new SolidBrush(ColorTranslator.FromHtml(col))) g.FillPath(br, path);

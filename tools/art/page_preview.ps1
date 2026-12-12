@@ -14,6 +14,7 @@ function Draw($nodes) {
       $pn = $nd.piece; if ($nd.pieces) { $pn = $nd.pieces[$i] }
       $f = $null; $sl = @(0,0,0,0)
       if ($pn) { $f = Join-Path $res ("Art/ui/meta/" + $pn + ".png"); if ($pi[$pn].slice) { $sl = $pi[$pn].slice } }
+      elseif ($nd.sprites) { $f = Join-Path $res ($nd.sprites[$i] + ".png") }
       elseif ($nd.sprite) { $f = Join-Path $res ($nd.sprite + ".png") }
       $w = [double](V $nd 'w' 0); $h = [double](V $nd 'h' 0); $sc = [double](V $nd 'scale' 1)
       if ($f) {
@@ -27,7 +28,7 @@ function Draw($nodes) {
       $t = $nd.text; if ($nd.texts) { $t = $nd.texts[$i] }
       if ($t) {
         $cy = $y - ($py - 0.5) * $h
-        [PV]::Text($t, $x + [double](V $nd 'tx' 0), $cy + [double](V $nd 'ty' 0), [double](V $nd 'size' 36) * 1.0, (V $nd 'color' $d.textColor), $nd.outline)
+        [PV]::Text($t, $x + [double](V $nd 'tx' 0), $cy + [double](V $nd 'ty' 0), [double](V $nd 'size' 36) * 1.0, (V $nd 'color' $d.textColor), $nd.outline, $nd.align, [double](V $nd 'tw' $w))
       }
     }
   }
@@ -35,7 +36,8 @@ function Draw($nodes) {
 Draw $pg.nodes
 if ((V $pg 'top' $true)) { Draw $d.top }
 if ((V $pg 'nav' $true)) {
-  $k = [Array]::IndexOf($d.navPages, $page)
+  $np = $page; if ($pg.navAs) { $np = $pg.navAs }
+  $k = [Array]::IndexOf($d.navPages, $np)
   foreach ($nd in $d.nav) { if ($nd.id -eq 'navGlow') { if ($k -ge 0) { $nd.x = $d.navX[$k] } else { continue } } ; Draw @($nd) }
 }
 [PV]::End($dst)

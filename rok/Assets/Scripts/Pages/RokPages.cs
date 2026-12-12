@@ -18,6 +18,7 @@ namespace Rok
         public string piece;            // Art/ui/meta/ 아래 조각 이름 (예: shared/top_bar)
         public string sprite;           // 조각이 아닌 그림의 Resources 경로 (예: Art/animals/king/rat)
         public string[] pieces;         // 반복할 때 칸마다 다른 조각
+        public string[] sprites;        // 반복할 때 칸마다 다른 그림 (Resources 경로)
         public float x, y, w, h;        // w·h가 0이면 그림 크기 × scale
         public float scale = 1f;
         public float py = .5f;          // 그림 기준점 높이 (0 아래 ~ 1 위). 동물은 발끝
@@ -44,6 +45,7 @@ namespace Rok
         public string name;
         public string bg;
         public bool top = true, nav = true;
+        public string navAs;            // 아래 메뉴에서 이 페이지 대신 밝힐 칸 (예: 오행 특성 → traits)
         public PageNode[] nodes;
     }
 
@@ -142,7 +144,7 @@ namespace Rok
             var body = NewRect("내용", pageRoot);
             Build(page.nodes, body);
             if (page.top) Build(data.top, NewRect("위 정보줄", pageRoot));
-            if (page.nav) { var nav = NewRect("아래 메뉴", pageRoot); Build(data.nav, nav); MarkNav(nav, name); }
+            if (page.nav) { var nav = NewRect("아래 메뉴", pageRoot); Build(data.nav, nav); MarkNav(nav, string.IsNullOrEmpty(page.navAs) ? name : page.navAs); }
         }
 
         PageDef Find(string name)
@@ -173,7 +175,8 @@ namespace Rok
         void Node(PageNode nd, int i, RectTransform parent)
         {
             string pieceName = nd.pieces != null && i < nd.pieces.Length ? nd.pieces[i] : nd.piece;
-            Sprite sp = !string.IsNullOrEmpty(pieceName) ? Piece(pieceName) : !string.IsNullOrEmpty(nd.sprite) ? Plain(nd.sprite) : null;
+            string plain = nd.sprites != null && i < nd.sprites.Length ? nd.sprites[i] : nd.sprite;
+            Sprite sp = !string.IsNullOrEmpty(pieceName) ? Piece(pieceName) : !string.IsNullOrEmpty(plain) ? Plain(plain) : null;
             float w = nd.w, h = nd.h;
             if (sp != null) {
                 float sc = nd.scale > 0f ? nd.scale : 1f;
@@ -186,7 +189,7 @@ namespace Rok
             x -= (w - fw) * .5f; w = fw;
 
             string go = nd.gos != null && i < nd.gos.Length ? nd.gos[i] : nd.go;
-            var rt = NewRect(string.IsNullOrEmpty(nd.id) ? (pieceName ?? nd.sprite ?? "글자") : nd.id, parent);
+            var rt = NewRect(string.IsNullOrEmpty(nd.id) ? (pieceName ?? plain ?? "글자") : nd.id, parent);
             Place(rt, nd.anchor, x, y, w, h, sp != null ? nd.py : .5f);
             if (sp != null) {
                 var img = rt.gameObject.AddComponent<Image>();
