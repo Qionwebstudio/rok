@@ -130,6 +130,8 @@ namespace Rok
         public float gap;              // 원형 전장·명식판·소환 버튼 사이 최소 간격
         public float bottomMargin;     // 소환 버튼 아래 여백
         public float[] speedRect;      // 배속 버튼 x,y,w,h (전장 왼쪽 위 기준, 줄 너비 비율)
+        public float[] pauseRect;      // 일시정지 버튼 x,y,w,h (배속 버튼과 같은 기준)
+        public float[] pauseMenu;      // 일시정지 창: 버튼 너비, 버튼 높이, 버튼 사이 간격 (줄 너비 비율)
         // 카드형 명식판 (줄 너비 전체를 쓴다). 위→아래: 기둥 이름 / 음양 배지 / 천간 카드 / (공명 배지) / 지지 카드 / 기둥 리롤
         public float boardPad;         // 명식판 안쪽 여백
         public float boardRightW;      // 오른쪽 줄(명식·전체 리롤·줄 리롤) 너비
@@ -192,6 +194,7 @@ namespace Rok
         readonly System.Random rng = new System.Random();
         float acc;
         int speed = 1;
+        bool paused;   // 일시정지: 시간을 멈추고 계속·포기 창을 띄운다
 
         Camera cam;
         SpriteRenderer fieldR;
@@ -242,7 +245,7 @@ namespace Rok
 
         // 화면 배치 (픽셀, 위에서 아래)
         float colX, colW;
-        Rect hudRect, boardRect, speedRect, summonRect;
+        Rect hudRect, boardRect, speedRect, pauseRect, summonRect;
         float cardW, cardH;               // 카드 크기(화면 픽셀)
 
         // 명식판: 바뀐 칸 금테(기둥 × 천간·지지), 미리 만든 문구
@@ -641,6 +644,8 @@ namespace Rok
             boardRect = new Rect(colX, summonRect.y - layout.gap * colW - boardH, colW, boardH);
             var sr = layout.speedRect;
             speedRect = new Rect(colX + sr[0] * colW, sr[1] * colW, sr[2] * colW, sr[3] * colW);
+            var pr = layout.pauseRect;
+            pauseRect = new Rect(colX + pr[0] * colW, pr[1] * colW, pr[2] * colW, pr[3] * colW);
 
             float ppw = colW / FieldWidth; // 월드 1당 화면 픽셀
             float worldH = Screen.height / ppw;
@@ -683,7 +688,7 @@ namespace Rok
 #endif
 
             // 배속은 Time.timeScale로: 틱·연출이 함께 빨라진다.
-            Time.timeScale = speed;
+            Time.timeScale = paused ? 0f : speed;
             acc += Time.deltaTime;
             int guard = 0;
             while (acc >= data.tick && guard++ < 20)
@@ -1009,8 +1014,12 @@ namespace Rok
             hudStyle.fontSize = Mathf.RoundToInt(42 * s);
             bigStyle.fontSize = Mathf.RoundToInt(110 * s);
             buttonStyle.fontSize = Mathf.RoundToInt(48 * s);
-            HandleSacredTap(); // 신수·결계 칸 누르기
-            HandleDrag(); // 동물끼리 끌어 잇기 (버튼보다 먼저 손가락을 받는다)
+            if (!paused)
+            {
+                HandleSacredTap(); // 신수·결계 칸 누르기
+                HandleDrag(); // 동물끼리 끌어 잇기 (버튼보다 먼저 손가락을 받는다)
+            }
+            GUI.enabled = !paused; // 일시정지 중에는 아래 버튼을 막고 일시정지 창만 받는다
 
             int left = Mathf.CeilToInt(run.YearLeft);
             if (shownYear != run.year || shownLeft != left)
@@ -1059,6 +1068,10 @@ namespace Rok
 
             // 배속 (누를 때마다 1→2→…→최대→1)
             if (GUI.Button(speedRect, speedText, buttonStyle)) speed = speed % Mathf.Max(1, layout.maxSpeed) + 1;
+            if (GUI.Button(pauseRect, Texts.PauseButton, buttonStyle)) paused = true;
+            GUI.enabled = true;
+
+            if (paused) { DrawPauseMenu(s); return; }
 
             if (run.lost || run.cleared)
             {
@@ -1068,6 +1081,24 @@ namespace Rok
                 if (GUI.Button(btn, Texts.Retry, buttonStyle)) Restart();
             }
         }
+
+        // 일시정지 창: 화면을 어둡게 덮고 계속(위)·포기(아래) 버튼. 포기는 전투를 지우고 홈으로.
+        void DrawPauseMenu(float s)
+        {
+            GUI.color = new Color(0f, 0f, 0f, .6f);
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+            var pm = layout.pauseMenu;
+            float bw = pm[0] * colW, bh = pm[1] * colW, gap = pm[2] * colW;
+            float top = Screen.height * .5f - bh - gap * .5f;
+            GUI.Label(new Rect(colX, top - 200 * s, colW, 160 * s), Texts.Paused, bigStyle);
+            var bx = colX + (colW - bw) / 2f;
+            if (GUI.Button(new Rect(bx, top, bw, bh), Texts.Resume, buttonStyle)) paused = false;
+            if (GUI.Button(new Rect(bx, top + bh + gap, bw, bh), Texts.GiveUp, buttonStyle)) RokPages.BackToHome();
+        }
+
+        // 앱이 뒤로 가면(전화·홈 버튼) 저절로 일시정지
+        void OnApplicationPause(bool pause) { if (pause && !run.lost && !run.cleared) paused = true; }
 
         // 그림 영역 r보다 누르는 영역을 위아래로 넓혀 손가락 크기를 지킨다.
         Rect Touch(Rect r)

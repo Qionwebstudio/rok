@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Rok
@@ -91,9 +92,26 @@ namespace Rok
             data = JsonUtility.FromJson<PagesData>(Resources.Load<TextAsset>("Pages").text);
             foreach (var p in JsonUtility.FromJson<PieceList>(Resources.Load<TextAsset>("Art/ui/meta/pieces").text).pieces) info[p.name] = p;
             font = Resources.Load<Font>(data.font);
-            if (data.startPage == "battle") { StartBattle(); return; }
+            bool home = homeNext; homeNext = false;
+            if (data.startPage == "battle" && !home) { StartBattle(); return; }
             SetupCanvas();
-            Show(data.startPage, false);
+            Show(home ? "home" : data.startPage, false);
+        }
+
+        // 전투에서 포기: 장면을 다시 불러 전투가 만든 물체를 모두 지우고 홈 페이지를 띄운다.
+        static bool homeNext;
+        public static void BackToHome()
+        {
+            Time.timeScale = 1f;
+            homeNext = true;
+            SceneManager.sceneLoaded += OnHomeLoaded;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        static void OnHomeLoaded(Scene s, LoadSceneMode m)
+        {
+            SceneManager.sceneLoaded -= OnHomeLoaded;
+            if (FindAnyObjectByType<RokPages>() == null) new GameObject("RokPages").AddComponent<RokPages>();
         }
 
         void SetupCanvas()
@@ -269,7 +287,7 @@ namespace Rok
             Debug.Log("아직 없는 화면: " + go);
         }
 
-        // 전투 시작: 페이지를 지우고 전투(RokGame)를 띄운다. 돌아오기는 아직 없음.
+        // 전투 시작: 페이지를 지우고 전투(RokGame)를 띄운다. 돌아오기는 전투 일시정지 창의 포기(BackToHome).
         void StartBattle()
         {
             if (canvas != null) Destroy(canvas.gameObject);

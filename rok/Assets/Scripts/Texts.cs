@@ -35,6 +35,10 @@ namespace Rok
         public const string ExpGainMultFormat = "+{0} ×{1}"; // 같은 공명 겹침 배수가 붙었을 때
         public const string ResonanceFormat = "공명 {0} · 경험치 ×{1}";
         public const string SpeedFormat = "×{0}";   // 배속
+        public const string PauseButton = "II";     // 일시정지 버튼 (모양으로 알림)
+        public const string Paused = "일시정지";
+        public const string Resume = "계속";
+        public const string GiveUp = "포기";
 
         // 명식판
         public const string Board = "명식";

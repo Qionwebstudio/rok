@@ -169,6 +169,8 @@
   "gap": 0.01,
   "bottomMargin": 0.02,
   "speedRect": [0.02, 0.115, 0.16, 0.075],
+  "pauseRect": [0.19, 0.115, 0.1, 0.075],
+  "pauseMenu": [0.42, 0.11, 0.04],
   "boardPad": 0.02,
   "boardRightW": 0.1,
   "boardNameH": 0.045,
