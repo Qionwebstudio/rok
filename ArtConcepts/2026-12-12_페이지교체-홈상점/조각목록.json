@@ -1,0 +1,939 @@
+﻿[
+    {
+        "file":  "ui/meta/shared2/icon_plus_green.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "재화 추가 버튼"
+    },
+    {
+        "file":  "ui/meta/shared2/icon_heart2.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "하트 재화"
+    },
+    {
+        "file":  "ui/meta/shared2/icon_coin2.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "엽전 재화"
+    },
+    {
+        "file":  "ui/meta/shared2/icon_droplet.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "정수 재화"
+    },
+    {
+        "file":  "ui/meta/shared2/btn_settings_round.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "설정 버튼"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_codex.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "하단 도감 그림"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_traits.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "하단 특성 그림"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_home.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "하단 홈 그림"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_shop.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "하단 상점 그림"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_quest.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "하단 임무 그림"
+    },
+    {
+        "file":  "ui/meta/shared2/icon_ad.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "광고 영상 그림"
+    },
+    {
+        "file":  "ui/meta/shared2/icon_gem.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "보석 그림"
+    },
+    {
+        "file":  "ui/meta/shared2/icon_lock2.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "잠금 그림"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_star.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "추천 탭 별"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_calendar.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "일일 탭 빈 달력"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_puzzle.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "조각 탭 빈 퍼즐"
+    },
+    {
+        "file":  "ui/meta/shared2/res_pill.png",
+        "size":  [
+                     419,
+                     153
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      33,
+                      33
+                  ],
+        "use":  "상단 재화 수치 배경"
+    },
+    {
+        "file":  "ui/meta/shared2/top_bar_wood.png",
+        "size":  [
+                     424,
+                     143
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      31,
+                      31
+                  ],
+        "use":  "상점 상단 나무 정보줄"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_bar.png",
+        "size":  [
+                     419,
+                     143
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      31,
+                      31
+                  ],
+        "use":  "공통 다섯 칸 하단 메뉴 띠"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_tile_off.png",
+        "size":  [
+                     306,
+                     298
+                 ],
+        "slice":  [
+                      67,
+                      67,
+                      60,
+                      60
+                  ],
+        "use":  "하단 메뉴 비선택 칸"
+    },
+    {
+        "file":  "ui/meta/shared2/nav5_tile_on.png",
+        "size":  [
+                     316,
+                     309
+                 ],
+        "slice":  [
+                      69,
+                      69,
+                      60,
+                      60
+                  ],
+        "use":  "하단 메뉴 선택 칸"
+    },
+    {
+        "file":  "ui/meta/shared2/label_pill.png",
+        "size":  [
+                     389,
+                     138
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      30,
+                      30
+                  ],
+        "use":  "작은 이름표"
+    },
+    {
+        "file":  "ui/meta/shared2/label_pill_leaf.png",
+        "size":  [
+                     422,
+                     144
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      31,
+                      31
+                  ],
+        "use":  "잎 달린 이름표"
+    },
+    {
+        "file":  "ui/meta/shared2/btn_blue_gold.png",
+        "size":  [
+                     419,
+                     173
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      38,
+                      38
+                  ],
+        "use":  "파란 금테 버튼"
+    },
+    {
+        "file":  "ui/meta/shared2/btn_green.png",
+        "size":  [
+                     419,
+                     173
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      38,
+                      38
+                  ],
+        "use":  "초록 광고 버튼"
+    },
+    {
+        "file":  "ui/meta/home2/stage_cloud_ring.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "홈 가운데 동물 셋의 구름 무대"
+    },
+    {
+        "file":  "ui/meta/home2/pedestal_stone.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "웨이브 보상 및 명식 도감 돌 받침"
+    },
+    {
+        "file":  "ui/meta/home2/pedestal_statue.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "신수 석상 받침"
+    },
+    {
+        "file":  "ui/meta/home2/statue_guardian.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "신수 도감 돌 용 석상"
+    },
+    {
+        "file":  "ui/meta/home2/icon_chest_purple.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "보상용 보라 상자"
+    },
+    {
+        "file":  "ui/meta/home2/scroll_myeongsik_blank.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "빈 네 칸 명식 족자"
+    },
+    {
+        "file":  "ui/meta/home2/icon_attendance.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "출석 달력"
+    },
+    {
+        "file":  "ui/meta/home2/icon_mail2.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "우편 봉투"
+    },
+    {
+        "file":  "ui/meta/home2/icon_quest2.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "임무 클립보드"
+    },
+    {
+        "file":  "ui/meta/home2/icon_event_gift.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "이벤트 보라 선물"
+    },
+    {
+        "file":  "ui/meta/home2/chapter_thumb_forest.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "챕터 숲과 폭포 그림"
+    },
+    {
+        "file":  "ui/meta/home2/icon_map_pin.png",
+        "size":  [
+                     512,
+                     512
+                 ],
+        "slice":  null,
+        "use":  "맵 보기 지도 그림"
+    },
+    {
+        "file":  "ui/meta/home2/profile_card.png",
+        "size":  [
+                     393,
+                     229
+                 ],
+        "slice":  [
+                      160,
+                      40,
+                      50,
+                      50
+                  ],
+        "use":  "홈 상단 프로필 정보 카드"
+    },
+    {
+        "file":  "ui/meta/home2/portrait_frame.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "프로필 초상 테두리"
+    },
+    {
+        "file":  "ui/meta/home2/bar_frame_dark.png",
+        "size":  [
+                     328,
+                     75
+                 ],
+        "slice":  [
+                      72,
+                      72,
+                      16,
+                      16
+                  ],
+        "use":  "경험치 막대 어두운 틀"
+    },
+    {
+        "file":  "ui/meta/home2/bar_fill_cyan.png",
+        "size":  [
+                     322,
+                     75
+                 ],
+        "slice":  [
+                      70,
+                      70,
+                      16,
+                      16
+                  ],
+        "use":  "경험치 막대 청록 채움"
+    },
+    {
+        "file":  "ui/meta/home2/banner_challenge.png",
+        "size":  [
+                     400,
+                     265
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      58,
+                      58
+                  ],
+        "use":  "오늘의 도전 띠"
+    },
+    {
+        "file":  "ui/meta/home2/chapter_panel.png",
+        "size":  [
+                     430,
+                     220
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      60,
+                      60
+                  ],
+        "use":  "챕터 정보 판"
+    },
+    {
+        "file":  "ui/meta/home2/pill_purple.png",
+        "size":  [
+                     325,
+                     99
+                 ],
+        "slice":  [
+                      71,
+                      71,
+                      21,
+                      21
+                  ],
+        "use":  "챕터 길 이름 보라 칸"
+    },
+    {
+        "file":  "ui/meta/home2/icon_wave.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "웨이브 물결 그림"
+    },
+    {
+        "file":  "ui/meta/home2/divider_v.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "챕터 정보 세로 구분선"
+    },
+    {
+        "file":  "ui/meta/home2/btn_mode_on.png",
+        "size":  [
+                     374,
+                     278
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      60,
+                      60
+                  ],
+        "use":  "선택한 모드 버튼"
+    },
+    {
+        "file":  "ui/meta/home2/btn_mode_off.png",
+        "size":  [
+                     365,
+                     257
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      56,
+                      56
+                  ],
+        "use":  "선택하지 않은 모드 버튼"
+    },
+    {
+        "file":  "ui/meta/home2/icon_swords.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "일반 전투 교차 검"
+    },
+    {
+        "file":  "ui/meta/home2/btn_battle_gold.png",
+        "size":  [
+                     474,
+                     173
+                 ],
+        "slice":  [
+                      120,
+                      120,
+                      65,
+                      65
+                  ],
+        "use":  "전투 시작 큰 금색 버튼"
+    },
+    {
+        "file":  "ui/meta/home2/pill_dark.png",
+        "size":  [
+                     330,
+                     226
+                 ],
+        "slice":  [
+                      73,
+                      73,
+                      50,
+                      50
+                  ],
+        "use":  "전투 하트 비용 배경"
+    },
+    {
+        "file":  "ui/meta/shop2/sign_shop.png",
+        "size":  [
+                     363,
+                     254
+                 ],
+        "slice":  null,
+        "use":  "상점 빈 나무 간판"
+    },
+    {
+        "file":  "ui/meta/shop2/tab_pill_on.png",
+        "size":  [
+                     331,
+                     186
+                 ],
+        "slice":  [
+                      72,
+                      72,
+                      40,
+                      40
+                  ],
+        "use":  "상점 선택 탭"
+    },
+    {
+        "file":  "ui/meta/shop2/tab_pill_off.png",
+        "size":  [
+                     329,
+                     181
+                 ],
+        "slice":  [
+                      72,
+                      72,
+                      39,
+                      39
+                  ],
+        "use":  "상점 비선택 탭"
+    },
+    {
+        "file":  "ui/meta/shop2/panel_cream_gold.png",
+        "size":  [
+                     349,
+                     212
+                 ],
+        "slice":  [
+                      76,
+                      76,
+                      46,
+                      46
+                  ],
+        "use":  "일일 및 재화 상점 큰 크림 판"
+    },
+    {
+        "file":  "ui/meta/shop2/ribbon_title_blue.png",
+        "size":  [
+                     354,
+                     153
+                 ],
+        "slice":  [
+                      77,
+                      77,
+                      33,
+                      33
+                  ],
+        "use":  "상점 판 제목 파란 띠"
+    },
+    {
+        "file":  "ui/meta/shop2/tag_pill.png",
+        "size":  [
+                     341,
+                     109
+                 ],
+        "slice":  [
+                      75,
+                      75,
+                      23,
+                      23
+                  ],
+        "use":  "상점 조건 작은 꼬리표"
+    },
+    {
+        "file":  "ui/meta/shop2/card_slot.png",
+        "size":  [
+                     253,
+                     272
+                 ],
+        "slice":  [
+                      55,
+                      55,
+                      59,
+                      59
+                  ],
+        "use":  "꾸러미 상품 칸"
+    },
+    {
+        "file":  "ui/meta/shop2/card_shop_item.png",
+        "size":  [
+                     297,
+                     256
+                 ],
+        "slice":  [
+                      65,
+                      65,
+                      56,
+                      56
+                  ],
+        "use":  "일일 및 교환 상품 카드"
+    },
+    {
+        "file":  "ui/meta/shop2/pill_limit.png",
+        "size":  [
+                     284,
+                     101
+                 ],
+        "slice":  [
+                      62,
+                      62,
+                      22,
+                      22
+                  ],
+        "use":  "구매 한도 칸"
+    },
+    {
+        "file":  "ui/meta/shop2/pill_refresh.png",
+        "size":  [
+                     365,
+                     121
+                 ],
+        "slice":  [
+                      80,
+                      80,
+                      26,
+                      26
+                  ],
+        "use":  "새로고침 비용 칸"
+    },
+    {
+        "file":  "ui/meta/shop2/plaque_wood.png",
+        "size":  [
+                     315,
+                     129
+                 ],
+        "slice":  [
+                      69,
+                      69,
+                      28,
+                      28
+                  ],
+        "use":  "일일 상점 및 구매 복원 명판"
+    },
+    {
+        "file":  "ui/meta/shop2/laurel_left.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "왼쪽 금 월계수"
+    },
+    {
+        "file":  "ui/meta/shop2/laurel_right.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "오른쪽 금 월계수"
+    },
+    {
+        "file":  "ui/meta/shop2/badge_laurel.png",
+        "size":  [
+                     338,
+                     250
+                 ],
+        "slice":  null,
+        "use":  "조각 획득 금 월계 배지"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_refresh.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "새로고침 그림"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_coin_pile_s.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "작은 엽전 더미"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_coin_pile_m.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "중간 엽전 더미"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_coin_bag.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "엽전 주머니"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_gem_pile.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "보석 더미"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_gem_chest.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "보석 상자"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_chest_select.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "퍼즐 선택 보라 상자"
+    },
+    {
+        "file":  "ui/meta/shop2/chest_paw_open.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "내용물 없는 열린 발바닥 상자"
+    },
+    {
+        "file":  "ui/meta/shop2/puzzle_wood.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "얼굴 없는 나무색 퍼즐"
+    },
+    {
+        "file":  "ui/meta/shop2/puzzle_fire.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "얼굴 없는 불색 퍼즐"
+    },
+    {
+        "file":  "ui/meta/shop2/puzzle_earth.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "얼굴 없는 흙색 퍼즐"
+    },
+    {
+        "file":  "ui/meta/shop2/puzzle_metal.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "얼굴 없는 쇠색 퍼즐"
+    },
+    {
+        "file":  "ui/meta/shop2/puzzle_water.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "얼굴 없는 물색 퍼즐"
+    },
+    {
+        "file":  "ui/meta/shop2/fx_sparkle.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "상점 반짝임 효과"
+    },
+    {
+        "file":  "ui/meta/shop2/deco_cloud_left.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "왼쪽 구름 장식"
+    },
+    {
+        "file":  "ui/meta/shop2/deco_cloud_right.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "오른쪽 구름 장식"
+    },
+    {
+        "file":  "ui/meta/shop2/icon_coin_stack.png",
+        "size":  [
+                     256,
+                     256
+                 ],
+        "slice":  null,
+        "use":  "재화 탭 엽전 더미"
+    },
+    {
+        "file":  "ui/meta/home2/bg_home2.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "홈 배경 숲과 돌 광장"
+    },
+    {
+        "file":  "ui/meta/shop2/bg_shop2.png",
+        "size":  [
+                     1080,
+                     1920
+                 ],
+        "slice":  null,
+        "use":  "상점 나무 벽 배경"
+    },
+    {
+        "file":  "ui/meta/shop2/shop_scene_tall.png",
+        "size":  [
+                     1062,
+                     534
+                 ],
+        "slice":  null,
+        "use":  "추천 탭 위쪽 빈 진열대와 카운터"
+    },
+    {
+        "file":  "ui/meta/shop2/shop_scene_strip.png",
+        "size":  [
+                     1062,
+                     287
+                 ],
+        "slice":  null,
+        "use":  "일일 탭 위쪽 낮은 진열 띠"
+    },
+    {
+        "file":  "ui/meta/shop2/panel_package.png",
+        "size":  [
+                     1050,
+                     400
+                 ],
+        "slice":  null,
+        "use":  "추천 꾸러미 큰 빈 판"
+    },
+    {
+        "file":  "ui/meta/shop2/panel_gacha.png",
+        "size":  [
+                     1050,
+                     400
+                 ],
+        "slice":  null,
+        "use":  "조각 뽑기 큰 빈 판"
+    }
+]
