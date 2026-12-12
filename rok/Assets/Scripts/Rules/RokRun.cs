@@ -382,6 +382,8 @@ namespace Rok
 
         // 양(甲丙戊庚壬 / 子寅辰午申戌)이면 true
         public static bool IsYang(int sexagenary) => sexagenary % 2 == 0;
+        // 지지(0=子 … 11=亥)가 양이면 true: 子寅辰午申戌 양, 丑卯巳未酉亥 음
+        public static bool BranchYang(int branch) => branch % 2 == 0;
 
         public bool CanSummon => Playing && coins >= data.summonCost;
 

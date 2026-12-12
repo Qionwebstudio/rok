@@ -229,7 +229,7 @@ namespace Rok
                         if (run.ClearLink(g)) foreach (var st in RokRun.Links[g]) Burst(SeatCenter(st), SeatEdge(st) * 2.4f, new Color(.75f, .72f, .7f));
                     }
                     // 누르고 같은 동물에서 떼면 정보창 (끌어 잇지 않았을 때만)
-                    else if (dragN == 1 && SeatAt(e.mousePosition) == dragSeats[0]) TapSeat(dragSeats[0]);
+                    else if (dragN == 1 && SeatAt(e.mousePosition) == dragSeats[0]) TapSeat(dragSeats[0], e.mousePosition);
                     dragN = 0; dragLink = -1;
                     e.Use();
                     break;

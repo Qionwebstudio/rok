@@ -62,7 +62,9 @@ namespace Rok
         public const string InfoCritFormat = "{0}% ×{1}";
         public const string RangeNear = "눈앞";
         public const string RangeBoss = "눈앞·보스";
-        public const string TraitElementFormat = "오행 {0} {1}";        // 오행 木 목
+        public const string YangHanja = "陽", YinHanja = "陰";
+        public const string InfoYinYangFormat = "{0} {1}";   // 이름 옆 음양 배지: 陽 양
+        public const string InfoElementFormat = "{0} {1}";   // 이름 옆 오행 배지: 水 수
         public const string TraitLinkFormat = "{0} {1}";               // 삼합 申子辰
         public const string TraitNoLink = "연결 없음";
         public const string TraitBossLater = "왕부터 보스 평타";
