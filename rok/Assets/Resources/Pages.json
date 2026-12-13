@@ -4305,6 +4305,417 @@
           "outline": "#3a200c"
         }
       ]
+    },
+    {
+      "name": "trait_detail",
+      "bg": "traits2/bg_traits_detail",
+      "top": false,
+      "navAs": "traits",
+      "nodes": [
+        {
+          "piece": "shared2/label_pill",
+          "x": 180,
+          "y": 76,
+          "text": "< 목록으로",
+          "size": 32,
+          "go": "back",
+          "w": 250,
+          "h": 66
+        },
+        {
+          "piece": "shared2/label_pill",
+          "x": 540,
+          "y": 185,
+          "text": "쥐  水",
+          "size": 45,
+          "w": 380,
+          "h": 74
+        },
+        {
+          "piece": "traits2/icon_cloud_spirit",
+          "x": 540,
+          "y": 450,
+          "w": 390
+        },
+        {
+          "piece": "traits2/animal_rat_card",
+          "x": 540,
+          "y": 415,
+          "w": 230
+        },
+        {
+          "piece": "shared2/label_pill",
+          "x": 540,
+          "y": 525,
+          "text": "Lv.6",
+          "size": 32,
+          "w": 190,
+          "h": 55
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 540,
+          "y": 582,
+          "w": 410,
+          "h": 48
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 540,
+          "y": 582,
+          "fill": 0.64,
+          "w": 400,
+          "h": 38
+        },
+        {
+          "text": "32/50",
+          "x": 540,
+          "y": 582,
+          "size": 30,
+          "color": "#ffffff",
+          "outline": "#151329"
+        },
+        {
+          "piece": "traits2/tab_tray",
+          "x": 540,
+          "y": 675,
+          "w": 970,
+          "h": 90
+        },
+        {
+          "piece": "traits2/tab_off",
+          "x": 180,
+          "y": 675,
+          "text": "새끼",
+          "size": 36,
+          "color": "#191622",
+          "w": 233,
+          "h": 80
+        },
+        {
+          "piece": "traits2/tab_on",
+          "x": 420,
+          "y": 675,
+          "text": "성체",
+          "size": 36,
+          "color": "#ffffff",
+          "w": 233,
+          "h": 80
+        },
+        {
+          "piece": "traits2/tab_off",
+          "x": 660,
+          "y": 675,
+          "text": "왕",
+          "size": 36,
+          "color": "#191622",
+          "w": 233,
+          "h": 80
+        },
+        {
+          "piece": "shared2/icon_lock2",
+          "x": 740,
+          "y": 650,
+          "w": 35
+        },
+        {
+          "piece": "traits2/tab_off",
+          "x": 900,
+          "y": 675,
+          "text": "영수",
+          "size": 36,
+          "color": "#191622",
+          "w": 233,
+          "h": 80
+        },
+        {
+          "piece": "shared2/icon_lock2",
+          "x": 980,
+          "y": 650,
+          "w": 35
+        },
+        {
+          "piece": "traits2/card_stat",
+          "x": 210,
+          "y": 805,
+          "text": "공격력\n120",
+          "size": 32,
+          "w": 315,
+          "h": 125
+        },
+        {
+          "piece": "traits2/icon_sword",
+          "x": 140,
+          "y": 768,
+          "w": 44
+        },
+        {
+          "piece": "traits2/card_stat",
+          "x": 540,
+          "y": 805,
+          "text": "공격 속도\n0.8초",
+          "size": 32,
+          "w": 315,
+          "h": 125
+        },
+        {
+          "piece": "traits2/icon_feather",
+          "x": 470,
+          "y": 768,
+          "w": 44
+        },
+        {
+          "piece": "traits2/card_stat",
+          "x": 870,
+          "y": 805,
+          "text": "공격 범위\n원거리",
+          "size": 32,
+          "w": 315,
+          "h": 125
+        },
+        {
+          "piece": "traits2/icon_target",
+          "x": 800,
+          "y": 768,
+          "w": 44
+        },
+        {
+          "piece": "traits2/panel_skill",
+          "x": 540,
+          "y": 1005,
+          "w": 970,
+          "h": 230
+        },
+        {
+          "piece": "shared2/label_pill",
+          "x": 540,
+          "y": 892,
+          "text": "스킬",
+          "size": 34,
+          "w": 270,
+          "h": 50
+        },
+        {
+          "piece": "traits2/skill_water_wave",
+          "x": 350,
+          "y": 995,
+          "w": 165
+        },
+        {
+          "text": "물결 타격",
+          "x": 350,
+          "y": 1080,
+          "size": 30,
+          "color": "#191622"
+        },
+        {
+          "piece": "traits2/skill_water_drop",
+          "x": 730,
+          "y": 995,
+          "w": 165
+        },
+        {
+          "text": "물방울 탄",
+          "x": 730,
+          "y": 1080,
+          "size": 30,
+          "color": "#191622"
+        },
+        {
+          "piece": "shared2/label_pill",
+          "x": 540,
+          "y": 1165,
+          "text": "성장 특성",
+          "size": 36,
+          "w": 360,
+          "h": 55
+        },
+        {
+          "piece": "traits2/row_trait",
+          "x": 540,
+          "y": 1230,
+          "w": 970,
+          "h": 64
+        },
+        {
+          "piece": "traits2/icon_star4",
+          "x": 112,
+          "y": 1230,
+          "w": 35
+        },
+        {
+          "text": "공격력 +5%",
+          "x": 450,
+          "y": 1230,
+          "size": 30,
+          "tw": 580,
+          "align": "left",
+          "color": "#191622"
+        },
+        {
+          "piece": "traits2/pill_lv_cyan",
+          "x": 894,
+          "y": 1230,
+          "text": "Lv.3",
+          "size": 28,
+          "w": 160,
+          "h": 46
+        },
+        {
+          "piece": "traits2/row_trait",
+          "x": 540,
+          "y": 1300,
+          "w": 970,
+          "h": 64
+        },
+        {
+          "piece": "traits2/icon_star4",
+          "x": 112,
+          "y": 1300,
+          "w": 35
+        },
+        {
+          "text": "물결 타격 강화",
+          "x": 450,
+          "y": 1300,
+          "size": 30,
+          "tw": 580,
+          "align": "left",
+          "color": "#191622"
+        },
+        {
+          "piece": "traits2/pill_lv_cyan",
+          "x": 894,
+          "y": 1300,
+          "text": "Lv.6",
+          "size": 28,
+          "w": 160,
+          "h": 46
+        },
+        {
+          "piece": "traits2/row_trait_locked",
+          "x": 540,
+          "y": 1370,
+          "w": 970,
+          "h": 64
+        },
+        {
+          "piece": "traits2/icon_star4",
+          "x": 112,
+          "y": 1370,
+          "w": 35
+        },
+        {
+          "text": "공격 속도 +5%",
+          "x": 450,
+          "y": 1370,
+          "size": 30,
+          "tw": 580,
+          "align": "left",
+          "color": "#ffffff"
+        },
+        {
+          "piece": "traits2/pill_lv_grey",
+          "x": 894,
+          "y": 1370,
+          "text": "Lv.9",
+          "size": 28,
+          "w": 160,
+          "h": 46
+        },
+        {
+          "piece": "traits2/row_trait_locked",
+          "x": 540,
+          "y": 1440,
+          "w": 970,
+          "h": 64
+        },
+        {
+          "piece": "traits2/icon_star4",
+          "x": 112,
+          "y": 1440,
+          "w": 35
+        },
+        {
+          "text": "추가 타격 +1",
+          "x": 450,
+          "y": 1440,
+          "size": 30,
+          "tw": 580,
+          "align": "left",
+          "color": "#ffffff"
+        },
+        {
+          "piece": "traits2/pill_lv_grey",
+          "x": 894,
+          "y": 1440,
+          "text": "Lv.12",
+          "size": 28,
+          "w": 160,
+          "h": 46
+        },
+        {
+          "piece": "traits2/panel_bottom",
+          "x": 540,
+          "y": 1590,
+          "w": 990,
+          "h": 170
+        },
+        {
+          "piece": "traits2/puzzle_rat_face",
+          "x": 170,
+          "y": 1590,
+          "w": 135
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 450,
+          "y": 1555,
+          "w": 310,
+          "h": 38
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 450,
+          "y": 1555,
+          "fill": 0.64,
+          "w": 300,
+          "h": 30
+        },
+        {
+          "text": "32/50",
+          "x": 450,
+          "y": 1555,
+          "size": 28,
+          "color": "#191622"
+        },
+        {
+          "text": "18개 부족",
+          "x": 450,
+          "y": 1610,
+          "size": 28,
+          "color": "#d71919"
+        },
+        {
+          "piece": "traits2/btn_grey",
+          "x": 825,
+          "y": 1548,
+          "text": "업그레이드",
+          "size": 32,
+          "w": 330,
+          "h": 66
+        },
+        {
+          "piece": "traits2/btn_teal",
+          "x": 825,
+          "y": 1620,
+          "text": "조각 획득",
+          "size": 32,
+          "go": "shop_daily",
+          "w": 330,
+          "h": 66
+        }
+      ]
     }
   ]
 }

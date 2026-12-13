@@ -1734,16 +1734,6 @@
       "h": 526
     },
     {
-      "name": "traits2/skill_water_wave",
-      "w": 333,
-      "h": 235
-    },
-    {
-      "name": "traits2/skill_water_drop",
-      "w": 257,
-      "h": 234
-    },
-    {
       "name": "traits2/icon_sword",
       "w": 221,
       "h": 196
@@ -1888,7 +1878,7 @@
       "h": 103,
       "slice": [
         35,
-        35,
+        95,
         35,
         35
       ]
@@ -2102,22 +2092,46 @@
     {
       "name": "home2/bar_frame_dark",
       "w": 395,
-      "h": 138
+      "h": 138,
+      "slice": [
+        30,
+        30,
+        30,
+        30
+      ]
     },
     {
       "name": "home2/bar_fill_cyan",
       "w": 390,
-      "h": 139
+      "h": 139,
+      "slice": [
+        30,
+        30,
+        30,
+        30
+      ]
     },
     {
       "name": "traits2/bar_fill_green",
       "w": 441,
-      "h": 140
+      "h": 140,
+      "slice": [
+        30,
+        30,
+        30,
+        30
+      ]
     },
     {
       "name": "shared2/nav5_bar",
       "w": 453,
-      "h": 185
+      "h": 185,
+      "slice": [
+        80,
+        80,
+        25,
+        25
+      ]
     },
     {
       "name": "shop2/chest_six_puzzles",
@@ -2133,6 +2147,16 @@
       "name": "element/element_wheel",
       "w": 1175,
       "h": 1013
+    },
+    {
+      "name": "traits2/skill_water_wave",
+      "w": 256,
+      "h": 235
+    },
+    {
+      "name": "traits2/skill_water_drop",
+      "w": 257,
+      "h": 234
     }
   ]
 }

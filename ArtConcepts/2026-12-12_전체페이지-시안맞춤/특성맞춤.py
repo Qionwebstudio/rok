@@ -36,14 +36,15 @@ else:
     pg=dict(name=kind,bg='traits2/bg_traits_detail',top=False,navAs='traits',nodes=nodes)
     piece('shared2/label_pill',180,76,250,66,text='< 목록으로',size=32,go='back')
     piece('shared2/label_pill',540,185,380,74,text='쥐  水',size=45)
-    piece('traits2/animal_rat_card',540,415,350)
+    piece('traits2/icon_cloud_spirit',540,450,390)
+    piece('traits2/animal_rat_card',540,415,230)
     piece('shared2/label_pill',540,525,190,55,text='Lv.6',size=32)
     piece('home2/bar_frame_dark',540,582,410,48)
     piece('home2/bar_fill_cyan',540,582,400,38,fill=.64)
     nodes.append(dict(text='32/50',x=540,y=582,size=30,color='#ffffff',outline='#151329'))
     piece('traits2/tab_tray',540,675,970,90)
     for i,t in enumerate(['새끼','성체','왕','영수']):
-        piece('traits2/tab_on' if i==1 else 'traits2/tab_off',180+240*i,675,233,80,text=t,size=36)
+        piece('traits2/tab_on' if i==1 else 'traits2/tab_off',180+240*i,675,233,80,text=t,size=36,color='#ffffff' if i==1 else '#191622')
         if i>1:piece('shared2/icon_lock2',260+240*i,650,35)
     for i,(t,ic) in enumerate(zip(['공격력\n120','공격 속도\n0.8초','공격 범위\n원거리'],['sword','feather','target'])):
         piece('traits2/card_stat',210+i*330,805,315,125,text=t,size=32)
@@ -51,7 +52,7 @@ else:
     piece('traits2/panel_skill',540,1005,970,230)
     piece('shared2/label_pill',540,892,270,50,text='스킬',size=34)
     for i,(ic,t) in enumerate([('wave','물결 타격'),('drop','물방울 탄')]):
-        piece('traits2/skill_water_'+ic,350+i*380,995,125)
+        piece('traits2/skill_water_'+ic,350+i*380,995,165)
         text(t,350+i*380,1080,30)
     piece('shared2/label_pill',540,1165,360,55,text='성장 특성',size=36)
     for i,t in enumerate(['공격력 +5%','물결 타격 강화','공격 속도 +5%','추가 타격 +1']):
