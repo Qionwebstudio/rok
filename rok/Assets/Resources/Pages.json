@@ -1594,126 +1594,220 @@
         },
         {
           "piece": "element/element_wheel",
+          "x": 539,
+          "y": 771,
           "anchor": "mid",
-          "x": 540,
-          "y": 785,
-          "w": 820
+          "w": 1033,
+          "h": 792
         },
         {
-          "piece": "shared/nav_glow",
+          "piece": "element2/animal_deer_wood",
+          "x": 539,
+          "y": 410,
           "anchor": "mid",
-          "x": 332,
-          "y": 732,
-          "h": 120
+          "w": 115
+        },
+        {
+          "piece": "element2/animal_phoenix_fire",
+          "x": 860,
+          "y": 545,
+          "anchor": "mid",
+          "w": 195
+        },
+        {
+          "piece": "element2/animal_goat_earth",
+          "x": 844,
+          "y": 917,
+          "anchor": "mid",
+          "w": 161
+        },
+        {
+          "piece": "element2/animal_tiger_metal",
+          "x": 244,
+          "y": 920,
+          "anchor": "mid",
+          "w": 161
+        },
+        {
+          "piece": "element2/animal_dragon_water",
+          "x": 241,
+          "y": 557,
+          "anchor": "mid",
+          "w": 149
         },
         {
           "piece": "element/emblem_wood",
+          "x": 539,
+          "y": 494,
           "anchor": "mid",
-          "x": 544,
-          "y": 642,
-          "h": 70,
-          "n": 2,
-          "dx": 2,
-          "dy": -71
+          "h": 71
+        },
+        {
+          "piece": "element/emblem_wood",
+          "x": 539,
+          "y": 574,
+          "anchor": "mid",
+          "h": 71
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 539,
+          "y": 648,
+          "anchor": "mid",
+          "h": 71
         },
         {
           "piece": "element/emblem_fire",
+          "x": 791,
+          "y": 645,
           "anchor": "mid",
-          "x": 679,
-          "y": 749,
-          "h": 70,
-          "n": 2,
-          "dx": 69,
-          "dy": -17
+          "h": 71
+        },
+        {
+          "piece": "element/emblem_fire",
+          "x": 757,
+          "y": 728,
+          "anchor": "mid",
+          "h": 71
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 741,
+          "y": 810,
+          "anchor": "mid",
+          "h": 71
         },
         {
           "piece": "element/emblem_earth",
+          "x": 689,
+          "y": 901,
           "anchor": "mid",
-          "x": 630,
-          "y": 895,
-          "h": 70,
-          "n": 2,
-          "dx": 45,
-          "dy": 55
+          "h": 71
+        },
+        {
+          "piece": "element/emblem_earth",
+          "x": 701,
+          "y": 984,
+          "anchor": "mid",
+          "h": 71
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 714,
+          "y": 1071,
+          "anchor": "mid",
+          "h": 71
         },
         {
           "piece": "element/emblem_metal",
-          "anchor": "mid",
-          "x": 457,
+          "x": 395,
           "y": 901,
-          "h": 70,
-          "n": 2,
-          "dx": -41,
-          "dy": 57
+          "anchor": "mid",
+          "h": 71
+        },
+        {
+          "piece": "element/emblem_metal",
+          "x": 374,
+          "y": 984,
+          "anchor": "mid",
+          "h": 71
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 360,
+          "y": 1071,
+          "anchor": "mid",
+          "h": 71
         },
         {
           "piece": "element/emblem_water",
+          "x": 288,
+          "y": 645,
           "anchor": "mid",
-          "x": 401,
-          "y": 749,
-          "h": 70,
-          "n": 2,
-          "dx": -69,
-          "dy": -17
+          "h": 71
+        },
+        {
+          "piece": "element/emblem_water",
+          "x": 321,
+          "y": 728,
+          "anchor": "mid",
+          "h": 71
         },
         {
           "piece": "shared/icon_lock",
+          "x": 336,
+          "y": 810,
           "anchor": "mid",
-          "x": 549,
-          "y": 499,
-          "h": 54
+          "h": 71
         },
         {
-          "piece": "shared/icon_lock",
-          "anchor": "mid",
-          "x": 817,
-          "y": 714,
-          "h": 54
-        },
-        {
-          "piece": "shared/icon_lock",
-          "anchor": "mid",
-          "x": 720,
-          "y": 1005,
-          "h": 54
-        },
-        {
-          "piece": "shared/icon_lock",
-          "anchor": "mid",
-          "x": 374,
-          "y": 1017,
-          "h": 54
-        },
-        {
-          "piece": "shared/icon_lock",
-          "anchor": "mid",
-          "x": 263,
-          "y": 714,
-          "h": 54
-        },
-        {
-          "anchor": "mid",
-          "x": 540,
-          "y": 770,
-          "text": "특성 포인트",
-          "size": 24,
+          "text": "木",
+          "x": 438,
+          "y": 497,
+          "size": 42,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "anchor": "mid"
         },
         {
-          "anchor": "mid",
-          "x": 540,
-          "y": 812,
+          "text": "火",
+          "x": 894,
+          "y": 653,
+          "size": 42,
+          "color": "#fff3d6",
+          "outline": "#3a200c",
+          "anchor": "mid"
+        },
+        {
+          "text": "土",
+          "x": 846,
+          "y": 1016,
+          "size": 42,
+          "color": "#fff3d6",
+          "outline": "#3a200c",
+          "anchor": "mid"
+        },
+        {
+          "text": "金",
+          "x": 247,
+          "y": 1018,
+          "size": 42,
+          "color": "#fff3d6",
+          "outline": "#3a200c",
+          "anchor": "mid"
+        },
+        {
+          "text": "水",
+          "x": 189,
+          "y": 650,
+          "size": 42,
+          "color": "#fff3d6",
+          "outline": "#3a200c",
+          "anchor": "mid"
+        },
+        {
+          "text": "특성 포인트",
+          "x": 539,
+          "y": 799,
+          "size": 28,
+          "color": "#fff3d6",
+          "outline": "#3a200c",
+          "anchor": "mid"
+        },
+        {
           "text": "3",
-          "size": 52,
+          "x": 539,
+          "y": 852,
+          "size": 60,
           "color": "#ffe14d",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "anchor": "mid"
         },
         {
           "piece": "shared/panel_paper",
           "anchor": "mid",
           "x": 540,
-          "y": 1236,
+          "y": 1175,
           "w": 540,
           "h": 72
         },
@@ -1721,13 +1815,13 @@
           "piece": "shared/icon_coin",
           "anchor": "mid",
           "x": 365,
-          "y": 1236,
+          "y": 1175,
           "h": 36
         },
         {
           "anchor": "mid",
           "x": 420,
-          "y": 1236,
+          "y": 1175,
           "text": "습득",
           "size": 28
         },
@@ -1735,13 +1829,13 @@
           "piece": "shared/nav_glow",
           "anchor": "mid",
           "x": 515,
-          "y": 1236,
+          "y": 1175,
           "h": 56
         },
         {
           "anchor": "mid",
           "x": 575,
-          "y": 1236,
+          "y": 1175,
           "text": "선택",
           "size": 28
         },
@@ -1749,13 +1843,13 @@
           "piece": "shared/icon_lock",
           "anchor": "mid",
           "x": 660,
-          "y": 1236,
+          "y": 1175,
           "h": 36
         },
         {
           "anchor": "mid",
           "x": 715,
-          "y": 1236,
+          "y": 1175,
           "text": "잠김",
           "size": 28
         },
@@ -1765,7 +1859,7 @@
           "x": 540,
           "y": 1455,
           "w": 1010,
-          "h": 380
+          "h": 430
         },
         {
           "piece": "element/emblem_water",
@@ -1850,8 +1944,187 @@
           "color": "#fff3d6",
           "outline": "#3a200c",
           "go": "upgrade"
+        },
+        {
+          "piece": "shared/top_bar",
+          "x": 539,
+          "y": 49,
+          "w": 1080,
+          "h": 98
+        },
+        {
+          "text": "천명록",
+          "x": 129,
+          "y": 49,
+          "size": 46,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_heart",
+          "x": 304,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "30/30",
+          "x": 379,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 453,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_coin",
+          "x": 557,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "2,480",
+          "x": 631,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 694,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_essence",
+          "x": 809,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "120",
+          "x": 884,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 935,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_settings",
+          "x": 1016,
+          "y": 49,
+          "go": "settings",
+          "h": 63
+        },
+        {
+          "piece": "shared/nav_bar",
+          "x": 539,
+          "y": 1841,
+          "anchor": "bottom",
+          "w": 1080,
+          "h": 138
+        },
+        {
+          "piece": "shared/nav_glow",
+          "x": 419,
+          "y": 1819,
+          "anchor": "bottom",
+          "w": 230,
+          "h": 184
+        },
+        {
+          "piece": "shared/nav_home",
+          "x": 172,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "home",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 172,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "홈",
+          "size": 40,
+          "go": "home",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_traits",
+          "x": 419,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "traits",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 419,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "특성",
+          "size": 40,
+          "go": "traits",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_map",
+          "x": 666,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "map",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 666,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "맵",
+          "size": 40,
+          "go": "map",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_shop",
+          "x": 912,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "shop",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 912,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "상점",
+          "size": 40,
+          "go": "shop",
+          "w": 172,
+          "h": 67
         }
-      ]
+      ],
+      "top": false,
+      "nav": false
     },
     {
       "name": "shop",
