@@ -18,12 +18,6 @@
       ]
     },
     {
-      "name": "element/element_wheel",
-      "w": 1215,
-      "h": 1216,
-      "slice": null
-    },
-    {
       "name": "element/emblem_earth",
       "w": 257,
       "h": 224,
@@ -1029,36 +1023,6 @@
       ]
     },
     {
-      "name": "shared2/nav5_codex",
-      "w": 239,
-      "h": 195,
-      "slice": null
-    },
-    {
-      "name": "shared2/nav5_traits",
-      "w": 236,
-      "h": 204,
-      "slice": null
-    },
-    {
-      "name": "shared2/nav5_home",
-      "w": 238,
-      "h": 221,
-      "slice": null
-    },
-    {
-      "name": "shared2/nav5_shop",
-      "w": 238,
-      "h": 220,
-      "slice": null
-    },
-    {
-      "name": "shared2/nav5_quest",
-      "w": 207,
-      "h": 238,
-      "slice": null
-    },
-    {
       "name": "shared2/icon_ad",
       "w": 238,
       "h": 233,
@@ -1097,17 +1061,6 @@
     {
       "name": "shared2/top_bar_wood",
       "w": 412,
-      "h": 131,
-      "slice": [
-        74,
-        74,
-        25,
-        25
-      ]
-    },
-    {
-      "name": "shared2/nav5_bar",
-      "w": 407,
       "h": 131,
       "slice": [
         74,
@@ -1179,28 +1132,6 @@
       "w": 193,
       "h": 187,
       "slice": null
-    },
-    {
-      "name": "home2/bar_frame_dark",
-      "w": 316,
-      "h": 63,
-      "slice": [
-        66,
-        66,
-        10,
-        10
-      ]
-    },
-    {
-      "name": "home2/bar_fill_cyan",
-      "w": 310,
-      "h": 63,
-      "slice": [
-        64,
-        64,
-        10,
-        10
-      ]
     },
     {
       "name": "home2/icon_wave",
@@ -2077,6 +2008,131 @@
       "name": "shop2/icon_coin_three",
       "w": 431,
       "h": 328
+    },
+    {
+      "name": "map2/animal_dragon_scene",
+      "w": 312,
+      "h": 312
+    },
+    {
+      "name": "map2/animal_boar_scene",
+      "w": 343,
+      "h": 236
+    },
+    {
+      "name": "map2/animal_tiger_scene",
+      "w": 375,
+      "h": 268
+    },
+    {
+      "name": "map2/animal_rabbit_scene",
+      "w": 258,
+      "h": 300
+    },
+    {
+      "name": "map2/animal_goat_scene",
+      "w": 327,
+      "h": 276
+    },
+    {
+      "name": "map2/animal_phoenix_scene",
+      "w": 353,
+      "h": 325
+    },
+    {
+      "name": "map2/animal_monkey_scene",
+      "w": 332,
+      "h": 292
+    },
+    {
+      "name": "map2/animal_ox_scene",
+      "w": 382,
+      "h": 290
+    },
+    {
+      "name": "element2/animal_deer_wood",
+      "w": 338,
+      "h": 317
+    },
+    {
+      "name": "element2/animal_phoenix_fire",
+      "w": 399,
+      "h": 332
+    },
+    {
+      "name": "element2/animal_goat_earth",
+      "w": 319,
+      "h": 265
+    },
+    {
+      "name": "element2/animal_tiger_metal",
+      "w": 332,
+      "h": 304
+    },
+    {
+      "name": "element2/animal_dragon_water",
+      "w": 387,
+      "h": 304
+    },
+    {
+      "name": "shared2/nav5_codex",
+      "w": 308,
+      "h": 201
+    },
+    {
+      "name": "shared2/nav5_traits",
+      "w": 273,
+      "h": 215
+    },
+    {
+      "name": "shared2/nav5_home",
+      "w": 280,
+      "h": 232
+    },
+    {
+      "name": "shared2/nav5_shop",
+      "w": 280,
+      "h": 212
+    },
+    {
+      "name": "shared2/nav5_quest",
+      "w": 239,
+      "h": 235
+    },
+    {
+      "name": "home2/bar_frame_dark",
+      "w": 395,
+      "h": 138
+    },
+    {
+      "name": "home2/bar_fill_cyan",
+      "w": 390,
+      "h": 139
+    },
+    {
+      "name": "traits2/bar_fill_green",
+      "w": 441,
+      "h": 140
+    },
+    {
+      "name": "shared2/nav5_bar",
+      "w": 453,
+      "h": 185
+    },
+    {
+      "name": "shop2/chest_six_puzzles",
+      "w": 1224,
+      "h": 830
+    },
+    {
+      "name": "onboarding2/animal_rat_scribe",
+      "w": 989,
+      "h": 1006
+    },
+    {
+      "name": "element/element_wheel",
+      "w": 1175,
+      "h": 1013
     }
   ]
 }

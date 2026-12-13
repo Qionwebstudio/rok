@@ -52,7 +52,7 @@ elif name=='shop_currency':
     for n in nodes:
         if n.get('sprites') and n.get('y',0)<700:continue
         if n.get('pieces') and str(n['pieces'][0]).startswith('shop2/puzzle_'):continue
-        if n.get('piece')=='shop2/chest_paw_open':n.update(piece='shop2/chest_animal_puzzles',x=490,y=560,h=350)
+        if n.get('piece')=='shop2/chest_paw_open':n.update(piece='shop2/chest_six_puzzles',x=480,y=570,h=390)
         out.append(n)
     pg['nodes']=out
 for n in pg['nodes']:

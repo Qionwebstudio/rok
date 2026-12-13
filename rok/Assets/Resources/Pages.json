@@ -685,462 +685,827 @@
     },
     {
       "name": "traits",
-      "bg": "traits/bg_traits",
+      "bg": "traits2/bg_traits_list",
+      "bareTop": true,
       "nodes": [
         {
-          "piece": "shared/btn_paper_small",
-          "x": 143,
-          "y": 178,
-          "w": 180,
-          "h": 72,
-          "go": "back"
-        },
-        {
-          "piece": "shared/icon_back",
-          "x": 90,
-          "y": 178,
-          "h": 40
-        },
-        {
-          "x": 162,
-          "y": 178,
-          "text": "뒤로",
-          "size": 34
-        },
-        {
-          "piece": "shared/btn_paper_small",
-          "x": 937,
-          "y": 178,
-          "w": 200,
-          "h": 72,
-          "go": "help"
-        },
-        {
-          "piece": "shared/icon_help",
-          "x": 872,
-          "y": 178,
-          "h": 40
-        },
-        {
-          "x": 960,
-          "y": 178,
-          "text": "도움말",
-          "size": 32
-        },
-        {
-          "piece": "shared/sign_title",
+          "piece": "traits2/title_cloud_deco",
           "x": 540,
-          "y": 184,
-          "w": 500,
-          "h": 170,
-          "text": "수호동물 특성",
-          "size": 56,
-          "ty": 20
+          "y": 280,
+          "w": 350
         },
         {
-          "piece": "shared/panel_paper",
+          "text": "천명록",
           "x": 540,
-          "y": 412,
-          "w": 1010,
-          "h": 350
+          "y": 250,
+          "size": 78,
+          "color": "#191622",
+          "outline": "#faf2cb"
         },
         {
-          "piece": "traits/card_animal_on",
-          "x": 161,
-          "y": 333,
-          "w": 144,
-          "h": 144
-        },
-        {
-          "piece": "traits/card_animal_off",
-          "x": 314,
-          "y": 333,
-          "w": 144,
-          "h": 144,
-          "n": 5,
-          "dx": 153
-        },
-        {
-          "piece": "traits/card_animal_off",
-          "x": 161,
-          "y": 492,
-          "w": 144,
-          "h": 144,
-          "n": 6,
-          "dx": 153
-        },
-        {
-          "sprites": [
-            "Art/animals/rat",
-            "Art/animals/ox",
-            "Art/animals/tiger",
-            "Art/animals/rabbit",
-            "Art/animals/dragon",
-            "Art/animals/snake"
-          ],
-          "x": 161,
-          "y": 390,
-          "w": 230,
-          "py": 0.047,
-          "n": 6,
-          "dx": 153
-        },
-        {
-          "sprites": [
-            "Art/animals/horse",
-            "Art/animals/goat",
-            "Art/animals/monkey",
-            "Art/animals/rooster",
-            "Art/animals/dog",
-            "Art/animals/pig"
-          ],
-          "x": 161,
-          "y": 549,
-          "w": 230,
-          "py": 0.047,
-          "n": 6,
-          "dx": 153
-        },
-        {
-          "x": 132,
-          "y": 296,
-          "texts": [
-            "쥐",
-            "소",
-            "호랑이",
-            "토끼",
-            "용",
-            "뱀"
-          ],
-          "size": 26,
-          "color": "#fff3d6",
-          "outline": "#3a200c",
-          "n": 6,
-          "dx": 153
-        },
-        {
-          "x": 132,
-          "y": 455,
-          "texts": [
-            "말",
-            "양",
-            "원숭이",
-            "닭",
-            "개",
-            "돼지"
-          ],
-          "size": 26,
-          "color": "#fff3d6",
-          "outline": "#3a200c",
-          "n": 6,
-          "dx": 153
-        },
-        {
-          "pieces": [
-            "traits/badge_element_water",
-            "traits/badge_element_earth",
-            "traits/badge_element_wood",
-            "traits/badge_element_wood",
-            "traits/badge_element_earth",
-            "traits/badge_element_fire"
-          ],
-          "x": 203,
-          "y": 296,
-          "h": 36,
-          "n": 6,
-          "dx": 153
-        },
-        {
-          "pieces": [
-            "traits/badge_element_fire",
-            "traits/badge_element_earth",
-            "traits/badge_element_metal",
-            "traits/badge_element_metal",
-            "traits/badge_element_earth",
-            "traits/badge_element_water"
-          ],
-          "x": 203,
-          "y": 455,
-          "h": 36,
-          "n": 6,
-          "dx": 153
-        },
-        {
-          "piece": "traits/shrine_stage_water",
-          "anchor": "mid",
+          "piece": "shared2/label_pill",
           "x": 540,
-          "y": 800,
-          "w": 640
-        },
-        {
-          "id": "고른 동물",
-          "sprite": "Art/animals/adult/rat",
-          "anchor": "mid",
-          "x": 548,
-          "y": 842,
-          "w": 360,
-          "py": 0.047
-        },
-        {
-          "piece": "shared/btn_wood_big",
-          "anchor": "mid",
-          "x": 540,
-          "y": 960,
-          "w": 280,
-          "h": 84,
-          "text": "쥐  수",
-          "size": 44,
-          "tx": 22,
-          "color": "#fff3d6",
-          "outline": "#3a200c"
-        },
-        {
-          "piece": "shared/icon_essence",
-          "anchor": "mid",
-          "x": 455,
-          "y": 960,
-          "h": 46,
-          "go": "element"
-        },
-        {
-          "piece": "traits/level_pill",
-          "anchor": "mid",
-          "x": 540,
-          "y": 1022,
-          "w": 170,
-          "h": 56,
-          "text": "Lv.12",
-          "size": 34,
-          "color": "#fff3d6",
-          "outline": "#3a200c"
-        },
-        {
-          "piece": "shared/panel_paper",
-          "anchor": "bottom",
-          "x": 207,
-          "y": 1098,
-          "w": 310,
-          "h": 96,
-          "n": 3,
-          "dx": 333
-        },
-        {
-          "pieces": [
-            "traits/icon_attack",
-            "traits/icon_health",
-            "traits/icon_speed"
-          ],
-          "anchor": "bottom",
-          "x": 112,
-          "y": 1098,
-          "h": 58,
-          "n": 3,
-          "dx": 333
-        },
-        {
-          "anchor": "bottom",
-          "x": 235,
-          "y": 1098,
-          "texts": [
-            "공격  120",
-            "생명  480",
-            "속도  1.2"
-          ],
-          "size": 36,
-          "n": 3,
-          "dx": 333
-        },
-        {
-          "piece": "shared/panel_paper",
-          "anchor": "bottom",
-          "x": 540,
-          "y": 1385,
-          "w": 1030,
-          "h": 500
-        },
-        {
-          "piece": "traits/skill_row_selected",
-          "anchor": "bottom",
-          "x": 560,
-          "y": 1215,
-          "w": 880,
-          "h": 86
-        },
-        {
-          "piece": "traits/skill_row",
-          "anchor": "bottom",
-          "x": 560,
-          "y": 1300,
-          "w": 880,
-          "h": 78,
-          "n": 2,
-          "dy": 85
-        },
-        {
-          "pieces": [
-            "traits/skill_icon_fang",
-            "traits/skill_icon_water",
-            "traits/skill_icon_strength"
-          ],
-          "anchor": "bottom",
-          "x": 175,
-          "y": 1215,
-          "h": 64,
-          "n": 3,
-          "dy": 85
-        },
-        {
-          "piece": "shared/icon_lock",
-          "anchor": "bottom",
-          "x": 195,
-          "y": 1392,
-          "h": 32
-        },
-        {
-          "anchor": "bottom",
-          "x": 375,
-          "y": 1215,
-          "tw": 300,
-          "align": "left",
-          "texts": [
-            "날카로운 이빨",
-            "물의 가호",
-            "성체의 힘"
-          ],
-          "size": 38,
-          "n": 3,
-          "dy": 85
-        },
-        {
-          "piece": "traits/level_pill",
-          "anchor": "bottom",
-          "x": 560,
-          "y": 1215,
-          "w": 110,
-          "h": 46,
-          "texts": [
-            "Lv.2",
-            "Lv.1",
-            "잠김"
-          ],
-          "size": 28,
-          "color": "#fff3d6",
-          "outline": "#3a200c",
-          "n": 3,
-          "dy": 85
-        },
-        {
-          "piece": "shared/icon_arrow_right",
-          "anchor": "bottom",
-          "x": 950,
-          "y": 1215,
-          "h": 40,
-          "n": 3,
-          "dy": 85
-        },
-        {
-          "piece": "shared/panel_paper",
-          "anchor": "bottom",
-          "x": 540,
-          "y": 1520,
-          "w": 960,
-          "h": 160
-        },
-        {
-          "piece": "traits/skill_icon_fang",
-          "anchor": "bottom",
-          "x": 135,
-          "y": 1520,
-          "h": 96
-        },
-        {
-          "anchor": "bottom",
-          "x": 365,
-          "y": 1490,
-          "tw": 300,
-          "align": "left",
-          "text": "날카로운 이빨",
-          "size": 38
-        },
-        {
-          "piece": "traits/level_pill",
-          "anchor": "bottom",
-          "x": 560,
-          "y": 1490,
-          "w": 100,
-          "h": 42,
-          "text": "Lv.2",
-          "size": 26,
-          "color": "#fff3d6",
-          "outline": "#3a200c"
-        },
-        {
-          "anchor": "bottom",
-          "x": 425,
-          "y": 1550,
-          "tw": 420,
-          "align": "left",
-          "text": "일반 공격 피해 +8% > +12%",
-          "size": 28
-        },
-        {
-          "piece": "shared/icon_essence",
-          "anchor": "bottom",
-          "x": 790,
-          "y": 1480,
-          "h": 36
-        },
-        {
-          "anchor": "bottom",
-          "x": 865,
-          "y": 1480,
-          "text": "정수 40",
-          "size": 30
-        },
-        {
-          "piece": "shared/btn_wood_big",
-          "anchor": "bottom",
-          "x": 840,
-          "y": 1545,
-          "w": 250,
-          "h": 76,
-          "text": "강화",
-          "size": 44,
-          "color": "#fff3d6",
-          "outline": "#3a200c",
-          "go": "upgrade"
-        },
-        {
-          "piece": "shared/tab_leaf_off",
-          "anchor": "bottom",
-          "x": 200,
-          "y": 1665,
-          "w": 250,
-          "h": 76,
-          "text": "성장",
-          "size": 38,
-          "go": "grow"
-        },
-        {
-          "piece": "shared/tab_leaf_on",
-          "anchor": "bottom",
-          "x": 540,
-          "y": 1660,
-          "w": 290,
-          "h": 92,
+          "y": 360,
           "text": "특성",
-          "size": 42
+          "size": 44,
+          "w": 370,
+          "h": 64
         },
         {
-          "piece": "shared/tab_leaf_off",
-          "anchor": "bottom",
-          "x": 880,
-          "y": 1665,
-          "w": 250,
-          "h": 76,
-          "text": "진화",
-          "size": 38,
-          "go": "evolve"
+          "piece": "traits2/emblem_medallion",
+          "x": 540,
+          "y": 510,
+          "w": 400
+        },
+        {
+          "piece": "traits2/tab_tray",
+          "x": 540,
+          "y": 697,
+          "w": 950,
+          "h": 110
+        },
+        {
+          "piece": "traits2/tab_on",
+          "x": 310,
+          "y": 697,
+          "text": "지지 동물",
+          "size": 42,
+          "color": "#ffffff",
+          "outline": "#211752",
+          "w": 475,
+          "h": 100
+        },
+        {
+          "piece": "traits2/tab_off",
+          "x": 782,
+          "y": 697,
+          "text": "신수",
+          "size": 42,
+          "go": "guardian",
+          "w": 450,
+          "h": 90
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 168,
+          "y": 930,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/card_select_glow",
+          "x": 168,
+          "y": 930,
+          "in": "animals",
+          "w": 246,
+          "h": 303
+        },
+        {
+          "piece": "traits2/animal_rat_card",
+          "x": 168,
+          "y": 885,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.6",
+          "x": 168,
+          "y": 966,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 168,
+          "y": 1007,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 168,
+          "y": 1007,
+          "fill": 0.64,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "32/50",
+          "x": 168,
+          "y": 1008,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "쥐",
+          "x": 168,
+          "y": 1045,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/icon_arrow_up",
+          "x": 254,
+          "y": 995,
+          "in": "animals",
+          "w": 35
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 415,
+          "y": 930,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_ox_card",
+          "x": 415,
+          "y": 885,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.1",
+          "x": 415,
+          "y": 966,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 415,
+          "y": 1007,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 415,
+          "y": 1007,
+          "fill": 0.18,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "9/50",
+          "x": 415,
+          "y": 1008,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "소",
+          "x": 415,
+          "y": 1045,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 662,
+          "y": 930,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_tiger_card",
+          "x": 662,
+          "y": 885,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.6",
+          "x": 662,
+          "y": 966,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 662,
+          "y": 1007,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 662,
+          "y": 1007,
+          "fill": 1,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "70/70",
+          "x": 662,
+          "y": 1008,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "호랑이",
+          "x": 662,
+          "y": 1045,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/icon_arrow_up",
+          "x": 748,
+          "y": 995,
+          "in": "animals",
+          "w": 35
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 909,
+          "y": 930,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_rabbit_card",
+          "x": 909,
+          "y": 885,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.1",
+          "x": 909,
+          "y": 966,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 909,
+          "y": 1007,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 909,
+          "y": 1007,
+          "fill": 0.24,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "12/50",
+          "x": 909,
+          "y": 1008,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "토끼",
+          "x": 909,
+          "y": 1045,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 168,
+          "y": 1234,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_dragon_card",
+          "x": 168,
+          "y": 1189,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.6",
+          "x": 168,
+          "y": 1270,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 168,
+          "y": 1311,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 168,
+          "y": 1311,
+          "fill": 1,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "91/70",
+          "x": 168,
+          "y": 1312,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "용",
+          "x": 168,
+          "y": 1349,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/icon_arrow_up",
+          "x": 254,
+          "y": 1299,
+          "in": "animals",
+          "w": 35
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 415,
+          "y": 1234,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_snake_card",
+          "x": 415,
+          "y": 1189,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.1",
+          "x": 415,
+          "y": 1270,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 415,
+          "y": 1311,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 415,
+          "y": 1311,
+          "fill": 0.06,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "3/50",
+          "x": 415,
+          "y": 1312,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "뱀",
+          "x": 415,
+          "y": 1349,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/card_animal_locked",
+          "x": 662,
+          "y": 1234,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_horse_card",
+          "x": 662,
+          "y": 1189,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.1",
+          "x": 662,
+          "y": 1270,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 662,
+          "y": 1311,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 662,
+          "y": 1311,
+          "fill": 0.22,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "11/50",
+          "x": 662,
+          "y": 1312,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "말",
+          "x": 662,
+          "y": 1349,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "text": "미보유",
+          "x": 662,
+          "y": 1224,
+          "size": 26,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 909,
+          "y": 1234,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_goat_card",
+          "x": 909,
+          "y": 1189,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.6",
+          "x": 909,
+          "y": 1270,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 909,
+          "y": 1311,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 909,
+          "y": 1311,
+          "fill": 0.9714285714285714,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "68/70",
+          "x": 909,
+          "y": 1312,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "양",
+          "x": 909,
+          "y": 1349,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 168,
+          "y": 1538,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_monkey_card",
+          "x": 168,
+          "y": 1493,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.1",
+          "x": 168,
+          "y": 1574,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 168,
+          "y": 1615,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 168,
+          "y": 1615,
+          "fill": 0.14,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "7/50",
+          "x": 168,
+          "y": 1616,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "원숭이",
+          "x": 168,
+          "y": 1653,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 415,
+          "y": 1538,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_rooster_card",
+          "x": 415,
+          "y": 1493,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.6",
+          "x": 415,
+          "y": 1574,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 415,
+          "y": 1615,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 415,
+          "y": 1615,
+          "fill": 1,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "50/50",
+          "x": 415,
+          "y": 1616,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "닭",
+          "x": 415,
+          "y": 1653,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/icon_arrow_up",
+          "x": 501,
+          "y": 1603,
+          "in": "animals",
+          "w": 35
+        },
+        {
+          "piece": "traits2/card_animal_locked",
+          "x": 662,
+          "y": 1538,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_dog_card",
+          "x": 662,
+          "y": 1493,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.1",
+          "x": 662,
+          "y": 1574,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 662,
+          "y": 1615,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 662,
+          "y": 1615,
+          "fill": 0.0,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "0/50",
+          "x": 662,
+          "y": 1616,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "개",
+          "x": 662,
+          "y": 1653,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "text": "미보유",
+          "x": 662,
+          "y": 1528,
+          "size": 26,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "traits2/card_animal",
+          "x": 909,
+          "y": 1538,
+          "go": "trait_detail",
+          "in": "animals",
+          "w": 228,
+          "h": 285
+        },
+        {
+          "piece": "traits2/animal_pig_card",
+          "x": 909,
+          "y": 1493,
+          "in": "animals",
+          "w": 190
+        },
+        {
+          "text": "Lv.1",
+          "x": 909,
+          "y": 1574,
+          "size": 28,
+          "color": "#191622",
+          "in": "animals"
+        },
+        {
+          "piece": "home2/bar_frame_dark",
+          "x": 909,
+          "y": 1615,
+          "in": "animals",
+          "w": 170,
+          "h": 28
+        },
+        {
+          "piece": "home2/bar_fill_cyan",
+          "x": 909,
+          "y": 1615,
+          "fill": 0.36,
+          "in": "animals",
+          "w": 162,
+          "h": 22
+        },
+        {
+          "text": "18/50",
+          "x": 909,
+          "y": 1616,
+          "size": 23,
+          "color": "#ffffff",
+          "outline": "#1b1935",
+          "in": "animals"
+        },
+        {
+          "text": "돼지",
+          "x": 909,
+          "y": 1653,
+          "size": 30,
+          "color": "#191622",
+          "in": "animals"
+        }
+      ],
+      "scrolls": [
+        {
+          "id": "animals",
+          "x": 540,
+          "y": 1250,
+          "w": 1020,
+          "h": 1000,
+          "contentH": 1080,
+          "track": "shared2/res_pill",
+          "thumb": "home2/bar_fill_cyan",
+          "barX": 1035,
+          "barW": 12
         }
       ]
     },
@@ -2364,11 +2729,11 @@
           "piece": "shop2/sign_shop",
           "x": 540,
           "y": 140,
-          "w": 280,
-          "h": 150,
+          "w": 420,
+          "h": 110,
           "text": "상점",
           "size": 56,
-          "ty": 18,
+          "ty": 0,
           "color": "#ffe27a",
           "outline": "#5a3410"
         },
@@ -2459,58 +2824,10 @@
           "color": "#3a2410"
         },
         {
-          "pieces": [
-            "shop2/puzzle_wood",
-            "shop2/puzzle_fire",
-            "shop2/puzzle_earth"
-          ],
-          "x": 345,
-          "y": 462,
-          "h": 170,
-          "n": 3,
-          "dx": 158
-        },
-        {
-          "sprites": [
-            "Art/animals/rabbit",
-            "Art/animals/horse",
-            "Art/animals/dragon"
-          ],
-          "x": 345,
-          "y": 518,
-          "w": 330,
-          "py": 0.047,
-          "n": 3,
-          "dx": 158
-        },
-        {
-          "pieces": [
-            "shop2/puzzle_water",
-            "shop2/puzzle_metal"
-          ],
-          "x": 420,
-          "y": 560,
-          "h": 170,
-          "n": 2,
-          "dx": 165
-        },
-        {
-          "sprites": [
-            "Art/animals/rat",
-            "Art/animals/rooster"
-          ],
-          "x": 420,
-          "y": 616,
-          "w": 330,
-          "py": 0.047,
-          "n": 2,
-          "dx": 165
-        },
-        {
-          "piece": "shop2/chest_paw_open",
-          "x": 470,
-          "y": 660,
-          "h": 290
+          "piece": "shop2/chest_six_puzzles",
+          "x": 480,
+          "y": 570,
+          "h": 390
         },
         {
           "piece": "shop2/badge_laurel",
