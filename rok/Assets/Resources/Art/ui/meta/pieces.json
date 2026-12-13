@@ -1263,8 +1263,8 @@
     },
     {
       "name": "home2/animal_rat_spirit",
-      "w": 703,
-      "h": 642
+      "w": 512,
+      "h": 468
     },
     {
       "name": "home2/animal_pig_cloud",
@@ -1434,11 +1434,6 @@
       "name": "home2/icon_chest_purple",
       "w": 311,
       "h": 280
-    },
-    {
-      "name": "home2/animal_dragon_banner",
-      "w": 370,
-      "h": 282
     },
     {
       "name": "home2/statue_guardian",
@@ -2079,8 +2074,8 @@
     },
     {
       "name": "onboarding2/animal_rat_scribe",
-      "w": 989,
-      "h": 1006
+      "w": 503,
+      "h": 512
     },
     {
       "name": "element/element_wheel",
@@ -2109,31 +2104,6 @@
       ]
     },
     {
-      "name": "journey/chapter_art",
-      "w": 1088,
-      "h": 422
-    },
-    {
-      "name": "journey/boss_card",
-      "w": 1088,
-      "h": 377
-    },
-    {
-      "name": "journey/card_stage_open",
-      "w": 520,
-      "h": 226
-    },
-    {
-      "name": "journey/card_stage_selected",
-      "w": 520,
-      "h": 226
-    },
-    {
-      "name": "journey/card_stage_locked",
-      "w": 520,
-      "h": 235
-    },
-    {
       "name": "onboarding/pillar_card_empty",
       "w": 520,
       "h": 308,
@@ -2143,6 +2113,36 @@
         35,
         75
       ]
+    },
+    {
+      "name": "journey/chapter_art",
+      "w": 1088,
+      "h": 414
+    },
+    {
+      "name": "journey/boss_card",
+      "w": 1088,
+      "h": 215
+    },
+    {
+      "name": "journey/card_stage_open",
+      "w": 520,
+      "h": 216
+    },
+    {
+      "name": "journey/card_stage_selected",
+      "w": 520,
+      "h": 216
+    },
+    {
+      "name": "journey/card_stage_locked",
+      "w": 520,
+      "h": 214
+    },
+    {
+      "name": "home2/animal_dragon_banner",
+      "w": 334,
+      "h": 282
     }
   ]
 }

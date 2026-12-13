@@ -1,0 +1,26 @@
+{
+  "페이지수": 10,
+  "참조조각수": 216,
+  "한자": "午土子戊木水火甲辰金",
+  "오류": [],
+  "기능미구현이동": [
+    "buy",
+    "challenge",
+    "codex",
+    "elite",
+    "gacha",
+    "guardian",
+    "hard",
+    "help",
+    "nextChapter",
+    "prevChapter",
+    "refresh",
+    "reset",
+    "restore",
+    "reward",
+    "settings",
+    "sound",
+    "upgrade"
+  ],
+  "Unity실행검증": false
+}
