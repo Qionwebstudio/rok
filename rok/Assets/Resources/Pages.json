@@ -4117,9 +4117,9 @@
         {
           "piece": "journey/chapter_art",
           "x": 540,
-          "y": 370,
-          "w": 960,
-          "h": 380
+          "y": 402,
+          "w": 1060,
+          "h": 390
         },
         {
           "piece": "shared/sign_title",
@@ -4130,20 +4130,6 @@
           "text": "여정 기록",
           "size": 58,
           "ty": 18
-        },
-        {
-          "sprite": "Art/animals/rabbit",
-          "x": 230,
-          "y": 450,
-          "w": 180,
-          "py": 0.047
-        },
-        {
-          "sprite": "Art/animals/tiger",
-          "x": 860,
-          "y": 500,
-          "w": 200,
-          "py": 0.047
         },
         {
           "piece": "shared/icon_back",
@@ -4200,12 +4186,12 @@
           "go": "elite"
         },
         {
-          "piece": "shared/panel_paper",
+          "piece": "map2/book_detail",
           "anchor": "mid",
           "x": 540,
           "y": 1013,
           "w": 1040,
-          "h": 680
+          "h": 730
         },
         {
           "piece": "journey/card_stage_open",
@@ -4216,6 +4202,14 @@
           "h": 124,
           "n": 3,
           "dx": 285
+        },
+        {
+          "piece": "shared/nav_glow",
+          "x": 258,
+          "y": 918,
+          "w": 300,
+          "h": 150,
+          "anchor": "mid"
         },
         {
           "piece": "journey/card_stage_selected",
@@ -4534,8 +4528,211 @@
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
+        },
+        {
+          "piece": "map2/animal_rabbit_scene",
+          "x": 246,
+          "y": 378,
+          "w": 103
+        },
+        {
+          "piece": "map2/animal_tiger_scene",
+          "x": 853,
+          "y": 446,
+          "w": 126
+        },
+        {
+          "piece": "map2/animal_goat_scene",
+          "x": 137,
+          "y": 468,
+          "w": 103
+        },
+        {
+          "piece": "map2/animal_dragon_scene",
+          "x": 922,
+          "y": 356,
+          "w": 126
+        },
+        {
+          "piece": "shared/top_bar",
+          "x": 539,
+          "y": 49,
+          "w": 1080,
+          "h": 98
+        },
+        {
+          "text": "천명록",
+          "x": 129,
+          "y": 49,
+          "size": 46,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_heart",
+          "x": 304,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "30/30",
+          "x": 379,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 453,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_coin",
+          "x": 557,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "2,480",
+          "x": 631,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 694,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_essence",
+          "x": 809,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "120",
+          "x": 884,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 935,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_settings",
+          "x": 1016,
+          "y": 49,
+          "go": "settings",
+          "h": 63
+        },
+        {
+          "piece": "shared/nav_bar",
+          "x": 539,
+          "y": 1841,
+          "anchor": "bottom",
+          "w": 1080,
+          "h": 138
+        },
+        {
+          "piece": "shared/nav_glow",
+          "x": 666,
+          "y": 1819,
+          "anchor": "bottom",
+          "w": 230,
+          "h": 184
+        },
+        {
+          "piece": "shared/nav_home",
+          "x": 172,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "home",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 172,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "홈",
+          "size": 40,
+          "go": "home",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_traits",
+          "x": 419,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "traits",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 419,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "특성",
+          "size": 40,
+          "go": "traits",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_map",
+          "x": 666,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "map",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 666,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "맵",
+          "size": 40,
+          "go": "map",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_shop",
+          "x": 912,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "shop",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 912,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "상점",
+          "size": 40,
+          "go": "shop",
+          "w": 172,
+          "h": 67
         }
-      ]
+      ],
+      "top": false,
+      "nav": false
     },
     {
       "name": "onboarding",

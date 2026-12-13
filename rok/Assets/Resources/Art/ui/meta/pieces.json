@@ -241,56 +241,6 @@
       "slice": null
     },
     {
-      "name": "journey/boss_card",
-      "w": 349,
-      "h": 240,
-      "slice": [
-        105,
-        105,
-        72,
-        72
-      ]
-    },
-    {
-      "name": "journey/card_stage_locked",
-      "w": 262,
-      "h": 250,
-      "slice": [
-        76,
-        76,
-        75,
-        75
-      ]
-    },
-    {
-      "name": "journey/card_stage_open",
-      "w": 253,
-      "h": 249,
-      "slice": [
-        76,
-        76,
-        75,
-        75
-      ]
-    },
-    {
-      "name": "journey/card_stage_selected",
-      "w": 228,
-      "h": 252,
-      "slice": [
-        76,
-        76,
-        76,
-        76
-      ]
-    },
-    {
-      "name": "journey/chapter_art",
-      "w": 2180,
-      "h": 732,
-      "slice": null
-    },
-    {
       "name": "journey/reward_node",
       "w": 520,
       "h": 202,
@@ -2168,6 +2118,31 @@
         100,
         140
       ]
+    },
+    {
+      "name": "journey/chapter_art",
+      "w": 1088,
+      "h": 422
+    },
+    {
+      "name": "journey/boss_card",
+      "w": 1088,
+      "h": 377
+    },
+    {
+      "name": "journey/card_stage_open",
+      "w": 520,
+      "h": 226
+    },
+    {
+      "name": "journey/card_stage_selected",
+      "w": 520,
+      "h": 226
+    },
+    {
+      "name": "journey/card_stage_locked",
+      "w": 520,
+      "h": 235
     }
   ]
 }
