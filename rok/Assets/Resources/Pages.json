@@ -699,8 +699,8 @@
           "x": 540,
           "y": 250,
           "size": 78,
-          "color": "#191622",
-          "outline": "#faf2cb"
+          "color": "#ffd12b",
+          "outline": "#201323"
         },
         {
           "piece": "shared2/label_pill",
@@ -774,8 +774,8 @@
           "x": 168,
           "y": 966,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -808,8 +808,8 @@
           "x": 168,
           "y": 1045,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/icon_arrow_up",
@@ -839,8 +839,8 @@
           "x": 415,
           "y": 966,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -873,8 +873,8 @@
           "x": 415,
           "y": 1045,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/card_animal",
@@ -897,8 +897,8 @@
           "x": 662,
           "y": 966,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -931,8 +931,8 @@
           "x": 662,
           "y": 1045,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/icon_arrow_up",
@@ -962,8 +962,8 @@
           "x": 909,
           "y": 966,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -996,8 +996,8 @@
           "x": 909,
           "y": 1045,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/card_animal",
@@ -1020,8 +1020,8 @@
           "x": 168,
           "y": 1270,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1054,8 +1054,8 @@
           "x": 168,
           "y": 1349,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/icon_arrow_up",
@@ -1085,8 +1085,8 @@
           "x": 415,
           "y": 1270,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1119,8 +1119,8 @@
           "x": 415,
           "y": 1349,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/card_animal_locked",
@@ -1143,8 +1143,8 @@
           "x": 662,
           "y": 1270,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1177,16 +1177,16 @@
           "x": 662,
           "y": 1349,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "text": "미보유",
           "x": 662,
           "y": 1224,
           "size": 26,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/card_animal",
@@ -1209,8 +1209,8 @@
           "x": 909,
           "y": 1270,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1243,8 +1243,8 @@
           "x": 909,
           "y": 1349,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/card_animal",
@@ -1267,8 +1267,8 @@
           "x": 168,
           "y": 1574,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1301,8 +1301,8 @@
           "x": 168,
           "y": 1653,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/card_animal",
@@ -1325,8 +1325,8 @@
           "x": 415,
           "y": 1574,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1359,8 +1359,8 @@
           "x": 415,
           "y": 1653,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/icon_arrow_up",
@@ -1390,8 +1390,8 @@
           "x": 662,
           "y": 1574,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1424,16 +1424,16 @@
           "x": 662,
           "y": 1653,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "text": "미보유",
           "x": 662,
           "y": 1528,
           "size": 26,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "traits2/card_animal",
@@ -1456,8 +1456,8 @@
           "x": 909,
           "y": 1574,
           "size": 28,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         },
         {
           "piece": "home2/bar_frame_dark",
@@ -1490,8 +1490,8 @@
           "x": 909,
           "y": 1653,
           "size": 30,
-          "color": "#191622",
-          "in": "animals"
+          "in": "animals",
+          "color": "#191622"
         }
       ],
       "scrolls": [
@@ -1502,8 +1502,8 @@
           "w": 1020,
           "h": 1000,
           "contentH": 1080,
-          "track": "shared2/res_pill",
-          "thumb": "home2/bar_fill_cyan",
+          "track": "traits2/pill_lv_grey",
+          "thumb": "traits2/pill_lv_cyan",
           "barX": 1035,
           "barW": 12
         }
