@@ -36,14 +36,21 @@ elif name=='map':
         if n.get('piece')=='map/icon_chest_reward':n.update(x=round(505*S),y=round(653*S),h=110)
         if n.get('piece')=='shared/tab_leaf_on' and n.get('text')=='일반':n.update(x=390,y=1060)
         if n.get('piece')=='shared/tab_leaf_off' and n.get('text')=='도전':n.update(x=710,y=1068)
-        if n.get('piece')=='shared/panel_paper' and n.get('w')==1040:n.update(y=1380,h=590)
+        if n.get('piece')=='shared/panel_paper' and n.get('w')==1040:n.update(piece='map2/book_detail',y=1380,h=620)
+        if n.get('piece','').startswith('map/node_'):
+            n['w']=145 if n['piece']!='map/node_boss' else 170
+        if n.get('piece')=='shared/btn_wood_arrow':n.update(w=565,h=175)
     insert=[]
     for key,x,y,w in [('dragon',125,356,110),('boar',498,344,110),('tiger',651,498,125),('rabbit',833,479,100),('goat',80,677,130),('phoenix',266,632,140),('monkey',838,631,120),('ox',847,784,140)]:
         insert.append(dict(piece='map2/animal_'+key+'_scene',x=round(x*S),y=round(y*S),w=round(w*S),anchor='mid'))
     nodes[8:8]=insert
+    for n in list(nodes):
+        if n.get('piece') in ['map/node_clear','map/node_locked']:
+            nodes.append(dict(piece='shared/icon_check' if n['piece']=='map/node_clear' else 'shared/icon_lock',x=n['x'],y=n['y']-42,h=44,anchor='mid'))
     for i,key in enumerate(['boar','snake','goat']):
         path='traits2/animal_snake_card' if key=='snake' else 'map2/animal_'+key+'_scene'
         pic(path,130+135*i,1240,115,anchor='bottom')
+        pic('element/emblem_'+['fire','water','earth'][i],165+135*i,1170,0,40,anchor='bottom')
 elif name=='journey':
     nodes[:]=[n for n in nodes if not n.get('sprite')]
     for key,x,y,w in [('rabbit',214,329,90),('tiger',743,389,110),('goat',119,408,90),('dragon',803,310,110)]:pic('map2/animal_'+key+'_scene',x,y,w)

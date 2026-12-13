@@ -2157,6 +2157,17 @@
       "name": "traits2/skill_water_drop",
       "w": 257,
       "h": 234
+    },
+    {
+      "name": "map2/book_detail",
+      "w": 1088,
+      "h": 623,
+      "slice": [
+        140,
+        130,
+        100,
+        140
+      ]
     }
   ]
 }

@@ -3426,127 +3426,159 @@
           "color": "#2c4a14"
         },
         {
-          "sprite": "Art/animals/adult/dragon",
-          "anchor": "mid",
-          "x": 130,
-          "y": 470,
-          "w": 230,
-          "py": 0.047,
-          "flip": true
+          "piece": "map2/animal_dragon_scene",
+          "x": 143,
+          "y": 409,
+          "w": 126,
+          "anchor": "mid"
         },
         {
-          "sprite": "Art/animals/rabbit",
-          "anchor": "mid",
-          "x": 955,
-          "y": 640,
-          "w": 220,
-          "py": 0.047
+          "piece": "map2/animal_boar_scene",
+          "x": 572,
+          "y": 395,
+          "w": 126,
+          "anchor": "mid"
         },
         {
-          "sprite": "Art/animals/goat",
-          "anchor": "mid",
-          "x": 90,
-          "y": 870,
-          "w": 220,
-          "py": 0.047,
-          "flip": true
+          "piece": "map2/animal_tiger_scene",
+          "x": 747,
+          "y": 572,
+          "w": 143,
+          "anchor": "mid"
         },
         {
-          "sprite": "Art/animals/tiger",
-          "anchor": "mid",
-          "x": 700,
-          "y": 600,
-          "w": 220,
-          "py": 0.047
+          "piece": "map2/animal_rabbit_scene",
+          "x": 956,
+          "y": 550,
+          "w": 115,
+          "anchor": "mid"
+        },
+        {
+          "piece": "map2/animal_goat_scene",
+          "x": 92,
+          "y": 777,
+          "w": 149,
+          "anchor": "mid"
+        },
+        {
+          "piece": "map2/animal_phoenix_scene",
+          "x": 305,
+          "y": 725,
+          "w": 161,
+          "anchor": "mid"
+        },
+        {
+          "piece": "map2/animal_monkey_scene",
+          "x": 962,
+          "y": 724,
+          "w": 138,
+          "anchor": "mid"
+        },
+        {
+          "piece": "map2/animal_ox_scene",
+          "x": 972,
+          "y": 900,
+          "w": 161,
+          "anchor": "mid"
         },
         {
           "piece": "map/icon_chest_reward",
           "anchor": "mid",
-          "x": 600,
-          "y": 800,
-          "h": 90
+          "x": 580,
+          "y": 749,
+          "h": 110
         },
         {
           "piece": "map/node_clear",
           "anchor": "mid",
-          "x": 175,
-          "y": 1040,
-          "h": 104
+          "x": 187,
+          "y": 918,
+          "h": 104,
+          "w": 145
         },
         {
           "piece": "map/node_clear",
           "anchor": "mid",
-          "x": 330,
-          "y": 925,
-          "h": 104
+          "x": 384,
+          "y": 907,
+          "h": 104,
+          "w": 145
         },
         {
           "piece": "map/node_clear",
           "anchor": "mid",
-          "x": 560,
-          "y": 915,
-          "h": 104
+          "x": 574,
+          "y": 884,
+          "h": 104,
+          "w": 145
         },
         {
           "piece": "shared/nav_glow",
           "anchor": "mid",
-          "x": 800,
-          "y": 880,
+          "x": 761,
+          "y": 838,
           "h": 170
         },
         {
           "piece": "map/node_current",
           "anchor": "mid",
-          "x": 800,
-          "y": 880,
-          "h": 124
+          "x": 761,
+          "y": 838,
+          "h": 124,
+          "w": 145
         },
         {
           "piece": "map/node_locked",
           "anchor": "mid",
-          "x": 820,
-          "y": 740,
-          "h": 100
+          "x": 723,
+          "y": 677,
+          "h": 100,
+          "w": 145
         },
         {
           "piece": "map/node_locked",
           "anchor": "mid",
-          "x": 560,
-          "y": 680,
-          "h": 100
+          "x": 454,
+          "y": 631,
+          "h": 100,
+          "w": 145
         },
         {
           "piece": "map/node_locked",
           "anchor": "mid",
-          "x": 330,
-          "y": 620,
-          "h": 100
+          "x": 287,
+          "y": 539,
+          "h": 100,
+          "w": 145
         },
         {
           "piece": "map/node_locked",
           "anchor": "mid",
-          "x": 360,
-          "y": 505,
-          "h": 100
+          "x": 454,
+          "y": 475,
+          "h": 100,
+          "w": 145
         },
         {
           "piece": "map/node_locked",
           "anchor": "mid",
-          "x": 640,
-          "y": 465,
-          "h": 100
+          "x": 674,
+          "y": 443,
+          "h": 100,
+          "w": 145
         },
         {
           "piece": "map/node_boss",
           "anchor": "mid",
-          "x": 880,
-          "y": 470,
-          "h": 110
+          "x": 884,
+          "y": 379,
+          "h": 110,
+          "w": 170
         },
         {
           "anchor": "mid",
-          "x": 175,
-          "y": 1052,
+          "x": 187,
+          "y": 927,
           "text": "2-1",
           "size": 34,
           "color": "#fff3d6",
@@ -3554,8 +3586,8 @@
         },
         {
           "anchor": "mid",
-          "x": 330,
-          "y": 937,
+          "x": 384,
+          "y": 916,
           "text": "2-2",
           "size": 34,
           "color": "#fff3d6",
@@ -3563,8 +3595,8 @@
         },
         {
           "anchor": "mid",
-          "x": 560,
-          "y": 927,
+          "x": 574,
+          "y": 893,
           "text": "2-3",
           "size": 34,
           "color": "#fff3d6",
@@ -3572,8 +3604,8 @@
         },
         {
           "anchor": "mid",
-          "x": 800,
-          "y": 880,
+          "x": 761,
+          "y": 838,
           "text": "2-4",
           "size": 40,
           "color": "#ffffff",
@@ -3581,8 +3613,8 @@
         },
         {
           "anchor": "mid",
-          "x": 820,
-          "y": 786,
+          "x": 723,
+          "y": 677,
           "text": "2-5",
           "size": 32,
           "color": "#fff3d6",
@@ -3590,8 +3622,8 @@
         },
         {
           "anchor": "mid",
-          "x": 560,
-          "y": 726,
+          "x": 454,
+          "y": 631,
           "text": "2-6",
           "size": 32,
           "color": "#fff3d6",
@@ -3599,8 +3631,8 @@
         },
         {
           "anchor": "mid",
-          "x": 330,
-          "y": 666,
+          "x": 287,
+          "y": 539,
           "text": "2-7",
           "size": 32,
           "color": "#fff3d6",
@@ -3608,8 +3640,8 @@
         },
         {
           "anchor": "mid",
-          "x": 360,
-          "y": 551,
+          "x": 454,
+          "y": 475,
           "text": "2-8",
           "size": 32,
           "color": "#fff3d6",
@@ -3617,8 +3649,8 @@
         },
         {
           "anchor": "mid",
-          "x": 640,
-          "y": 511,
+          "x": 674,
+          "y": 443,
           "text": "2-9",
           "size": 32,
           "color": "#fff3d6",
@@ -3626,8 +3658,8 @@
         },
         {
           "anchor": "mid",
-          "x": 880,
-          "y": 500,
+          "x": 884,
+          "y": 379,
           "text": "2-10",
           "size": 36,
           "color": "#fff3d6",
@@ -3636,8 +3668,8 @@
         {
           "piece": "shared/tab_leaf_on",
           "anchor": "bottom",
-          "x": 379,
-          "y": 1110,
+          "x": 390,
+          "y": 1060,
           "w": 300,
           "h": 100,
           "text": "일반",
@@ -3647,8 +3679,8 @@
         {
           "piece": "shared/tab_leaf_off",
           "anchor": "bottom",
-          "x": 712,
-          "y": 1118,
+          "x": 710,
+          "y": 1068,
           "w": 270,
           "h": 88,
           "text": "도전",
@@ -3656,12 +3688,12 @@
           "go": "hard"
         },
         {
-          "piece": "shared/panel_paper",
+          "piece": "map2/book_detail",
           "anchor": "bottom",
           "x": 540,
-          "y": 1410,
+          "y": 1380,
           "w": 1040,
-          "h": 560
+          "h": 620
         },
         {
           "anchor": "bottom",
@@ -3687,19 +3719,6 @@
           "y": 1420,
           "w": 150,
           "h": 150,
-          "n": 3,
-          "dx": 155
-        },
-        {
-          "sprites": [
-            "Art/enemies/boar",
-            "Art/enemies/imp",
-            "Art/enemies/wisp"
-          ],
-          "anchor": "bottom",
-          "x": 149,
-          "y": 1420,
-          "h": 110,
           "n": 3,
           "dx": 155
         },
@@ -3782,8 +3801,8 @@
           "anchor": "bottom",
           "x": 545,
           "y": 1600,
-          "w": 520,
-          "h": 140,
+          "w": 565,
+          "h": 175,
           "go": "battle"
         },
         {
@@ -3810,8 +3829,285 @@
           "size": 54,
           "color": "#fff3d6",
           "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_check",
+          "x": 187,
+          "y": 876,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "shared/icon_check",
+          "x": 384,
+          "y": 865,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "shared/icon_check",
+          "x": 574,
+          "y": 842,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 723,
+          "y": 635,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 454,
+          "y": 589,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 287,
+          "y": 497,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 454,
+          "y": 433,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "shared/icon_lock",
+          "x": 674,
+          "y": 401,
+          "h": 44,
+          "anchor": "mid"
+        },
+        {
+          "piece": "map2/animal_boar_scene",
+          "x": 149,
+          "y": 1423,
+          "anchor": "bottom",
+          "w": 132
+        },
+        {
+          "piece": "element/emblem_fire",
+          "x": 189,
+          "y": 1343,
+          "anchor": "bottom",
+          "h": 46
+        },
+        {
+          "piece": "traits2/animal_snake_card",
+          "x": 304,
+          "y": 1423,
+          "anchor": "bottom",
+          "w": 132
+        },
+        {
+          "piece": "element/emblem_water",
+          "x": 344,
+          "y": 1343,
+          "anchor": "bottom",
+          "h": 46
+        },
+        {
+          "piece": "map2/animal_goat_scene",
+          "x": 459,
+          "y": 1423,
+          "anchor": "bottom",
+          "w": 132
+        },
+        {
+          "piece": "element/emblem_earth",
+          "x": 499,
+          "y": 1343,
+          "anchor": "bottom",
+          "h": 46
+        },
+        {
+          "piece": "shared/top_bar",
+          "x": 539,
+          "y": 49,
+          "w": 1080,
+          "h": 98
+        },
+        {
+          "text": "천명록",
+          "x": 129,
+          "y": 49,
+          "size": 46,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_heart",
+          "x": 304,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "30/30",
+          "x": 379,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 453,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_coin",
+          "x": 557,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "2,480",
+          "x": 631,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 694,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_essence",
+          "x": 809,
+          "y": 49,
+          "h": 46
+        },
+        {
+          "text": "120",
+          "x": 884,
+          "y": 49,
+          "size": 32,
+          "color": "#fff3d6",
+          "outline": "#3a200c"
+        },
+        {
+          "piece": "shared/icon_plus",
+          "x": 935,
+          "y": 49,
+          "go": "shop",
+          "h": 41
+        },
+        {
+          "piece": "shared/icon_settings",
+          "x": 1016,
+          "y": 49,
+          "go": "settings",
+          "h": 63
+        },
+        {
+          "piece": "shared/nav_bar",
+          "x": 539,
+          "y": 1841,
+          "anchor": "bottom",
+          "w": 1080,
+          "h": 138
+        },
+        {
+          "piece": "shared/nav_glow",
+          "x": 666,
+          "y": 1819,
+          "anchor": "bottom",
+          "w": 230,
+          "h": 184
+        },
+        {
+          "piece": "shared/nav_home",
+          "x": 172,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "home",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 172,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "홈",
+          "size": 40,
+          "go": "home",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_traits",
+          "x": 419,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "traits",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 419,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "특성",
+          "size": 40,
+          "go": "traits",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_map",
+          "x": 666,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "map",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 666,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "맵",
+          "size": 40,
+          "go": "map",
+          "w": 172,
+          "h": 67
+        },
+        {
+          "piece": "shared/nav_shop",
+          "x": 912,
+          "y": 1776,
+          "anchor": "bottom",
+          "go": "shop",
+          "w": 172
+        },
+        {
+          "piece": "shared/nav_label",
+          "x": 912,
+          "y": 1848,
+          "anchor": "bottom",
+          "text": "상점",
+          "size": 40,
+          "go": "shop",
+          "w": 172,
+          "h": 67
         }
-      ]
+      ],
+      "top": false,
+      "nav": false
     },
     {
       "name": "journey",
