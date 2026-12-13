@@ -54,15 +54,19 @@ elif name=='map':
 elif name=='journey':
     nodes[:]=[n for n in nodes if not n.get('sprite')]
     for key,x,y,w in [('rabbit',214,329,90),('tiger',743,389,110),('goat',119,408,90),('dragon',803,310,110)]:pic('map2/animal_'+key+'_scene',x,y,w)
-    for n in nodes:
+    for n in list(nodes):
         if n.get('piece')=='journey/chapter_art':n.update(y=402,h=390,w=1060)
         if n.get('piece')=='shared/panel_paper' and n.get('w')==1040:n.update(piece='map2/book_detail',h=730)
         if n.get('piece')=='journey/boss_card':n.update(w=940,h=170)
         if n.get('piece')=='journey/card_stage_selected':
             nodes.insert(nodes.index(n),dict(piece='shared/nav_glow',x=n['x'],y=n['y'],w=300,h=150,anchor='mid'))
-            break
 elif name=='onboarding':
     nodes[:]=[n for n in nodes if not n.get('sprite') and n.get('piece')!='onboarding/mascot_scribe']
+    arrows=[n for n in nodes if n.get('piece')=='onboarding/dropdown_arrow']
+    nodes[:]=[n for n in nodes if n not in arrows]
+    for n in nodes:
+        if n.get('piece')=='onboarding/pillar_card_empty':n.update(w=200,h=132)
+    nodes.extend(arrows)
     pic('onboarding2/animal_rat_scribe',824,760,210)
     txt('子',781,798,36)
 if name!='onboarding':

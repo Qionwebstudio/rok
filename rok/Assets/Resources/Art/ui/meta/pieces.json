@@ -397,17 +397,6 @@
       ]
     },
     {
-      "name": "onboarding/pillar_card_empty",
-      "w": 247,
-      "h": 265,
-      "slice": [
-        75,
-        75,
-        80,
-        80
-      ]
-    },
-    {
       "name": "onboarding/title_plate",
       "w": 1478,
       "h": 1016,
@@ -2143,6 +2132,17 @@
       "name": "journey/card_stage_locked",
       "w": 520,
       "h": 235
+    },
+    {
+      "name": "onboarding/pillar_card_empty",
+      "w": 520,
+      "h": 308,
+      "slice": [
+        42,
+        90,
+        35,
+        75
+      ]
     }
   ]
 }

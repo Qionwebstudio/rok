@@ -4868,28 +4868,6 @@
           "color": "#7a6a50"
         },
         {
-          "piece": "onboarding/dropdown_arrow",
-          "x": 506,
-          "y": 574,
-          "h": 34,
-          "n": 3,
-          "dx": 223
-        },
-        {
-          "piece": "onboarding/dropdown_arrow",
-          "x": 487,
-          "y": 727,
-          "h": 34,
-          "n": 2,
-          "dx": 202
-        },
-        {
-          "piece": "onboarding/dropdown_arrow",
-          "x": 755,
-          "y": 821,
-          "h": 34
-        },
-        {
           "piece": "shared/btn_gold",
           "x": 419,
           "y": 649,
@@ -4960,19 +4938,6 @@
           "tx": -30
         },
         {
-          "sprite": "Art/animals/rat",
-          "x": 880,
-          "y": 975,
-          "w": 300,
-          "py": 0.047
-        },
-        {
-          "piece": "onboarding/mascot_scribe",
-          "x": 795,
-          "y": 915,
-          "h": 110
-        },
-        {
           "piece": "shared/panel_paper_pinned",
           "x": 540,
           "y": 1277,
@@ -5014,7 +4979,8 @@
           "dx": 214,
           "text": "?",
           "size": 70,
-          "color": "#8a8a8a"
+          "color": "#8a8a8a",
+          "w": 200
         },
         {
           "piece": "onboarding/pillar_card_empty",
@@ -5025,7 +4991,8 @@
           "dx": 214,
           "text": "?",
           "size": 70,
-          "color": "#8a8a8a"
+          "color": "#8a8a8a",
+          "w": 200
         },
         {
           "piece": "onboarding/input_field_alt",
@@ -5069,6 +5036,40 @@
           "size": 28,
           "color": "#fff3d6",
           "outline": "#3a200c"
+        },
+        {
+          "piece": "onboarding/dropdown_arrow",
+          "x": 506,
+          "y": 574,
+          "h": 34,
+          "n": 3,
+          "dx": 223
+        },
+        {
+          "piece": "onboarding/dropdown_arrow",
+          "x": 487,
+          "y": 727,
+          "h": 34,
+          "n": 2,
+          "dx": 202
+        },
+        {
+          "piece": "onboarding/dropdown_arrow",
+          "x": 755,
+          "y": 821,
+          "h": 34
+        },
+        {
+          "piece": "onboarding2/animal_rat_scribe",
+          "x": 946,
+          "y": 872,
+          "w": 241
+        },
+        {
+          "text": "子",
+          "x": 896,
+          "y": 916,
+          "size": 36
         }
       ]
     },
