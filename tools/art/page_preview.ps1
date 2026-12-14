@@ -1,12 +1,19 @@
-param([string]$root, [string]$page, [string]$dst)
+# 쓰는 법: page_preview.ps1 -root <Unity 프로젝트 폴더> -page home -dst out.png [-mode all|notext|textonly]
+param([string]$root, [string]$page, [string]$dst, [string]$mode = "all")
 Add-Type -AssemblyName System.Drawing
-Add-Type -ReferencedAssemblies System.Drawing -Path (Join-Path $PSScriptRoot "page_preview.cs")
+if (-not ("PV" -as [type])) { Add-Type -ReferencedAssemblies System.Drawing -Path (Join-Path $PSScriptRoot "page_preview.cs") }
 $res = Join-Path $root "Assets/Resources"
 $d = Get-Content -Raw -Encoding UTF8 (Join-Path $res "Pages.json") | ConvertFrom-Json
 $pi = @{}; (Get-Content -Raw -Encoding UTF8 (Join-Path $res "Art/ui/meta/pieces.json") | ConvertFrom-Json).pieces | % { $pi[$_.name] = $_ }
 $pg = $d.pages | ? { $_.name -eq $page }
-[PV]::Begin((Join-Path $res ("Art/ui/meta/" + $pg.bg + ".png")), (Join-Path $res "Fonts/jua.ttf"))
+$styles = @{}; if ($d.styles) { $d.styles | % { $styles[$_.name] = $_ } }
+function FontPath($fp) { if (-not $fp) { return $null }; foreach ($ext in @('.otf','.ttf')) { $c = Join-Path $res ($fp + $ext); if (Test-Path $c) { return $c } }; $null }
+[PV]::Mode = $mode
+$baseFont = FontPath $d.font; if (-not $baseFont) { $baseFont = Join-Path $res "Fonts/jua.ttf" }
+[PV]::Begin((Join-Path $res ("Art/ui/meta/" + $pg.bg + ".png")), $baseFont)
 function V($o, $n, $def) { if ($null -ne $o.$n) { $o.$n } else { $def } }
+# 글자 스타일용: 비었거나 0이면 다음 값으로 넘어간다 (게임의 nd.size > 0 ? ... 과 같음)
+function S($o, $n, $def) { if ($null -ne $o -and $null -ne $o.$n -and "$($o.$n)" -ne '' -and "$($o.$n)" -ne '0') { $o.$n } else { $def } }
 function Draw($nodes) {
   foreach ($nd in $nodes) {
     [PV]::Unclip()
@@ -32,15 +39,19 @@ function Draw($nodes) {
       if ($f) { [PV]::Img($f, $x, $y, $w, $h, $py, [bool](V $nd 'flip' $false), $sl[0], $sl[1], $sl[2], $sl[3]) }
       $t = $nd.text; if ($nd.texts) { $t = $nd.texts[$i] }
       if ($t) {
+        # \uac8c\uc784(RokPages.Label)\uacfc \uac19\uc740 \uc21c\uc11c: \ub178\ub4dc \uac12 > \uc2a4\ud0c0\uc77c \uac12 > \uae30\ubcf8\uac12. \uae00\uaf34\uc740 \ub178\ub4dc > \ud55c\uc790 > \uc2a4\ud0c0\uc77c > \uae30\ubcf8
+        $sn = S $nd 'style' $d.textStyle; $st = $null; if ($sn) { $st = $styles[$sn] }
         $fp = $nd.font
         if (-not $fp -and $t -match '[\u4e00-\u9fff]') { $fp = V $d 'hanjaFont' 'Fonts/hanja' }
-        $fontFile = $null
-        if ($fp) {
-          foreach ($ext in @('.otf','.ttf')) { $candidate = Join-Path $res ($fp + $ext); if (Test-Path $candidate) { $fontFile = $candidate; break } }
-        }
-        [PV]::FontFile($fontFile)
+        if (-not $fp -and $st) { $fp = $st.font }
+        [PV]::FontFile((FontPath $fp))
         $cy = $y - ($py - 0.5) * $h
-        [PV]::Text($t, $x + [double](V $nd 'tx' 0), $cy + [double](V $nd 'ty' 0), [double](V $nd 'size' 36) * 1.0, (V $nd 'color' $d.textColor), $nd.outline, $nd.align, [double](V $nd 'tw' $w))
+        $size = [double](S $nd 'size' (S $st 'size' 36))
+        $col = S $nd 'color' (S $st 'color' $d.textColor)
+        $ol = S $nd 'outline' (S $st 'outline' $null)
+        $ow = [double](S $nd 'ow' (S $st 'ow' 0))
+        $sh = S $st 'shadow' $null
+        [PV]::Text($t, $x + [double](V $nd 'tx' 0), $cy + [double](V $nd 'ty' 0), $size, $col, $ol, $ow, $sh, [double](S $st 'sx' 0), [double](S $st 'sy' 0), $nd.align, [double](V $nd 'tw' $w))
       }
     }
   }

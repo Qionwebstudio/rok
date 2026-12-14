@@ -1,0 +1,33 @@
+home 16 크기·위치
+home 27 크기·위치
+home 28 글자 크기
+home 29 글자 크기
+home 41 크기·위치
+home 43 크기·위치
+traits 전체
+element 11 크기·위치
+element 29 글자 크기
+element 52 글자 크기
+element 69 크기·위치
+shop_daily 23 글자 크기
+shop_daily 34 글자 크기
+shop_currency 7 글자 크기
+shop_currency 9 글자 크기
+map 3 크기·위치
+map 4 크기·위치
+map 12 크기·위치
+map 21 크기·위치
+journey 2 크기·위치
+journey 3 크기·위치
+journey 15 크기·위치
+journey 25 글자 크기
+journey 27 글자 크기
+journey 28 크기·위치
+journey 29 크기·위치
+journey 31 글자 크기
+journey 64 크기·위치
+onboarding 10 글자 크기
+onboarding 14 크기·위치
+onboarding 17 크기·위치
+onboarding 22 크기·위치
+trait_detail 전체

@@ -1,6 +1,6 @@
 {
   "startPage": "home",
-  "font": "Fonts/jua",
+  "font": "Fonts/ui_bold",
   "textColor": "#4a2a12",
   "navPages": [
     "codex",
@@ -155,10 +155,10 @@
         {
           "id": "프로필",
           "piece": "home2/profile_card",
-          "x": 168,
-          "y": 88,
-          "w": 304,
-          "h": 138,
+          "x": 165.0,
+          "y": 86.0,
+          "w": 319.2,
+          "h": 144.9,
           "go": "onboarding"
         },
         {
@@ -170,21 +170,21 @@
         },
         {
           "id": "이름",
-          "x": 230,
-          "y": 85,
+          "x": 221.0,
+          "y": 79.0,
           "tw": 110,
           "text": "청운\nLv.12",
-          "size": 30,
+          "size": 36,
           "align": "left",
           "color": "#ffffff",
           "outline": "#191025"
         },
         {
           "piece": "shared2/res_pill",
-          "x": 445,
-          "y": 66,
-          "w": 205,
-          "h": 56,
+          "x": 442.0,
+          "y": 67.0,
+          "w": 194.8,
+          "h": 53.2,
           "n": 3,
           "dx": 216
         },
@@ -194,9 +194,9 @@
             "shared2/icon_coin2",
             "shared2/icon_droplet"
           ],
-          "x": 368,
-          "y": 66,
-          "h": 54,
+          "x": 368.0,
+          "y": 66.0,
+          "h": 59.4,
           "n": 3,
           "dx": 216
         },
@@ -218,18 +218,18 @@
         },
         {
           "piece": "shared2/icon_plus_green",
-          "x": 520,
-          "y": 66,
-          "h": 36,
+          "x": 514.0,
+          "y": 65.0,
+          "h": 45.0,
           "n": 3,
           "dx": 216,
           "go": "shop"
         },
         {
           "piece": "shared2/btn_settings_round",
-          "x": 1022,
-          "y": 66,
-          "h": 70,
+          "x": 1020.0,
+          "y": 65.0,
+          "h": 84.0,
           "go": "settings"
         },
         {
@@ -237,9 +237,9 @@
             "home2/icon_attendance",
             "home2/icon_mail2"
           ],
-          "x": 92,
-          "y": 208,
-          "h": 88,
+          "x": 99.0,
+          "y": 222.0,
+          "h": 92.0,
           "n": 2,
           "dy": 150,
           "gos": [
@@ -249,10 +249,10 @@
         },
         {
           "piece": "shared2/label_pill",
-          "x": 92,
-          "y": 270,
-          "w": 134,
-          "h": 46,
+          "x": 94.0,
+          "y": 289.0,
+          "w": 147.4,
+          "h": 50.6,
           "n": 2,
           "dy": 150,
           "texts": [
@@ -322,9 +322,9 @@
             "home2/icon_quest2",
             "home2/icon_event_gift"
           ],
-          "x": 985,
-          "y": 208,
-          "h": 88,
+          "x": 985.0,
+          "y": 224.0,
+          "h": 103.4,
           "n": 2,
           "dy": 150,
           "gos": [
@@ -334,10 +334,10 @@
         },
         {
           "piece": "shared2/label_pill",
-          "x": 985,
-          "y": 270,
-          "w": 134,
-          "h": 46,
+          "x": 985.0,
+          "y": 285.0,
+          "w": 147.4,
+          "h": 50.6,
           "n": 2,
           "dy": 150,
           "texts": [
@@ -353,10 +353,10 @@
         {
           "id": "오늘의 도전",
           "piece": "home2/banner_challenge",
-          "x": 540,
-          "y": 221,
-          "w": 600,
-          "h": 132,
+          "x": 527.0,
+          "y": 226.0,
+          "w": 660.0,
+          "h": 145.2,
           "go": "challenge"
         },
         {
@@ -367,13 +367,14 @@
           "piece": "home2/animal_dragon_banner"
         },
         {
-          "x": 572,
-          "y": 214,
+          "x": 572.0,
+          "y": 219.0,
           "tw": 300,
           "text": "오늘의 도전",
           "size": 42,
           "color": "#fff3b3",
-          "outline": "#19101f"
+          "outline": "#19101f",
+          "style": "title"
         },
         {
           "piece": "home2/icon_chest_purple",
@@ -384,24 +385,24 @@
         {
           "piece": "home2/pedestal_stone",
           "anchor": "mid",
-          "x": 201,
-          "y": 725,
-          "w": 240
+          "x": 202.0,
+          "y": 727.0,
+          "w": 228.0
         },
         {
           "piece": "home2/icon_chest_purple",
           "anchor": "mid",
-          "x": 198,
-          "y": 646,
-          "h": 138
+          "x": 190.0,
+          "y": 649.0,
+          "h": 144.9
         },
         {
           "piece": "shared2/label_pill",
           "anchor": "mid",
-          "x": 201,
-          "y": 752,
-          "w": 230,
-          "h": 56,
+          "x": 203.0,
+          "y": 753.0,
+          "w": 207.6,
+          "h": 50.5,
           "text": "웨이브 보상",
           "size": 32,
           "go": "reward"
@@ -423,8 +424,8 @@
         {
           "id": "명식 글자",
           "anchor": "mid",
-          "x": 858,
-          "y": 614,
+          "x": 850.0,
+          "y": 615.0,
           "texts": [
             "甲",
             "午"
@@ -436,8 +437,8 @@
         },
         {
           "anchor": "mid",
-          "x": 858,
-          "y": 666,
+          "x": 845.0,
+          "y": 652.0,
           "texts": [
             "戊",
             "辰"
@@ -487,9 +488,9 @@
         {
           "id": "돼지",
           "anchor": "mid",
-          "x": 674,
-          "y": 870,
-          "w": 190,
+          "x": 678.0,
+          "y": 878.3,
+          "w": 180.5,
           "py": 0,
           "piece": "home2/animal_pig_cloud"
         },
@@ -510,10 +511,10 @@
         {
           "piece": "shared2/label_pill",
           "anchor": "mid",
-          "x": 540,
-          "y": 1100,
-          "w": 230,
-          "h": 56,
+          "x": 537.0,
+          "y": 1089.0,
+          "w": 265.7,
+          "h": 64.7,
           "text": "신수 도감",
           "size": 32,
           "go": "guardian"
@@ -530,18 +531,18 @@
         {
           "id": "장 이름",
           "anchor": "bottom",
-          "x": 575,
-          "y": 1222,
+          "x": 581.0,
+          "y": 1220.0,
           "tw": 360,
-          "text": "제2장  푸른 숲",
+          "text": "제2장 · 푸른 숲",
           "size": 42,
           "color": "#2a1a50"
         },
         {
           "piece": "home2/pill_purple",
           "anchor": "bottom",
-          "x": 571,
-          "y": 1266,
+          "x": 577.0,
+          "y": 1263.0,
           "w": 281,
           "h": 46,
           "text": "2-4 수호의 길",
@@ -557,11 +558,11 @@
         },
         {
           "anchor": "bottom",
-          "x": 608,
-          "y": 1310,
+          "x": 609.0,
+          "y": 1320.0,
           "tw": 300,
           "text": "최고 18 / 20 웨이브",
-          "size": 34,
+          "size": 31,
           "color": "#2a1a50"
         },
         {
@@ -582,10 +583,10 @@
         {
           "piece": "shared2/label_pill",
           "anchor": "bottom",
-          "x": 901,
-          "y": 1309,
-          "w": 166,
-          "h": 48,
+          "x": 904.0,
+          "y": 1313.0,
+          "w": 149.8,
+          "h": 43.3,
           "text": "맵 보기",
           "size": 32,
           "go": "map"
@@ -593,90 +594,93 @@
         {
           "piece": "home2/btn_mode_on",
           "anchor": "bottom",
-          "x": 385,
-          "y": 1418,
+          "x": 388.0,
+          "y": 1423.0,
           "w": 287,
           "h": 82
         },
         {
           "piece": "home2/icon_swords",
           "anchor": "bottom",
-          "x": 330,
-          "y": 1418,
-          "h": 50
+          "x": 328.0,
+          "y": 1419.0,
+          "h": 62.5
         },
         {
           "anchor": "bottom",
-          "x": 424,
-          "y": 1418,
+          "x": 427.0,
+          "y": 1424.0,
           "text": "일반",
           "size": 44,
           "color": "#ffffff",
-          "outline": "#0b3c7c"
+          "outline": "#0b3c7c",
+          "style": "title"
         },
         {
           "piece": "home2/btn_mode_off",
           "anchor": "bottom",
-          "x": 691,
-          "y": 1418,
-          "w": 281,
-          "h": 80,
+          "x": 702.0,
+          "y": 1421.0,
+          "w": 323.1,
+          "h": 92.0,
           "go": "challenge"
         },
         {
           "piece": "shared2/icon_lock2",
           "anchor": "bottom",
-          "x": 630,
-          "y": 1418,
-          "h": 48
+          "x": 630.0,
+          "y": 1421.0,
+          "h": 55.2
         },
         {
           "anchor": "bottom",
-          "x": 728,
-          "y": 1418,
+          "x": 729.0,
+          "y": 1424.0,
           "text": "도전",
           "size": 44,
           "color": "#ffffff",
-          "outline": "#3a3a48"
+          "outline": "#3a3a48",
+          "style": "title"
         },
         {
           "id": "전투 시작",
           "piece": "home2/btn_battle_gold",
           "anchor": "bottom",
-          "x": 540,
-          "y": 1573,
-          "w": 712,
-          "h": 196,
+          "x": 540.0,
+          "y": 1573.0,
+          "w": 747.6,
+          "h": 205.8,
           "go": "battle"
         },
         {
           "anchor": "bottom",
-          "x": 540,
-          "y": 1563,
+          "x": 539.0,
+          "y": 1553.0,
           "text": "전투 시작",
           "size": 72,
           "color": "#ffffff",
-          "outline": "#110d19"
+          "outline": "#110d19",
+          "style": "title"
         },
         {
           "piece": "home2/pill_dark",
           "anchor": "bottom",
-          "x": 540,
-          "y": 1620,
-          "w": 165,
-          "h": 50
+          "x": 539.0,
+          "y": 1615.0,
+          "w": 190.6,
+          "h": 57.8
         },
         {
           "piece": "shared2/icon_heart2",
           "anchor": "bottom",
-          "x": 510,
-          "y": 1620,
-          "h": 38
+          "x": 507.0,
+          "y": 1619.0,
+          "h": 52.3
         },
         {
           "anchor": "bottom",
-          "x": 560,
-          "y": 1620,
+          "x": 569.0,
+          "y": 1624.0,
           "text": "5",
           "size": 36,
           "color": "#ffffff"
@@ -835,7 +839,8 @@
           "outline": "#20152d",
           "w": 475,
           "h": 88,
-          "font": "Fonts/ui_bold"
+          "font": "Fonts/ui_bold",
+          "style": "title"
         },
         {
           "piece": "traits2/tab_off",
@@ -2181,22 +2186,22 @@
       "nodes": [
         {
           "piece": "shared/btn_paper_small",
-          "x": 103,
-          "y": 201,
+          "x": 103.0,
+          "y": 204.0,
           "w": 120,
           "h": 96,
           "go": "back"
         },
         {
           "piece": "shared/icon_back",
-          "x": 103,
-          "y": 201,
-          "h": 48
+          "x": 141.0,
+          "y": 202.0,
+          "h": 43.2
         },
         {
           "piece": "shared/btn_paper_small",
-          "x": 976,
-          "y": 201,
+          "x": 981.0,
+          "y": 203.0,
           "w": 120,
           "h": 96,
           "go": "help"
@@ -2214,8 +2219,9 @@
           "w": 500,
           "h": 170,
           "text": "오행 도감",
-          "size": 58,
-          "ty": 20
+          "size": 75,
+          "ty": 5.0,
+          "tx": 1.0
         },
         {
           "piece": "shared/nav_glow",
@@ -2225,10 +2231,10 @@
         },
         {
           "piece": "element/tab_all",
-          "x": 172,
-          "y": 333,
-          "w": 150,
-          "h": 100,
+          "x": 176.0,
+          "y": 334.0,
+          "w": 165.0,
+          "h": 110.0,
           "text": "전체",
           "size": 38
         },
@@ -2255,7 +2261,8 @@
           ],
           "size": 46,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "element/element_wheel",
@@ -2267,10 +2274,10 @@
         },
         {
           "piece": "element2/animal_deer_wood",
-          "x": 539,
-          "y": 410,
+          "x": 547.0,
+          "y": 416.0,
           "anchor": "mid",
-          "w": 115
+          "w": 132.2
         },
         {
           "piece": "element2/animal_phoenix_fire",
@@ -2288,10 +2295,10 @@
         },
         {
           "piece": "element2/animal_tiger_metal",
-          "x": 244,
-          "y": 920,
+          "x": 234.0,
+          "y": 914.0,
           "anchor": "mid",
-          "w": 161
+          "w": 144.9
         },
         {
           "piece": "element2/animal_dragon_water",
@@ -2302,10 +2309,10 @@
         },
         {
           "piece": "element/emblem_wood",
-          "x": 539,
-          "y": 494,
+          "x": 538.0,
+          "y": 492.0,
           "anchor": "mid",
-          "h": 71
+          "h": 78.1
         },
         {
           "piece": "element/emblem_wood",
@@ -2323,17 +2330,17 @@
         },
         {
           "piece": "element/emblem_fire",
-          "x": 791,
-          "y": 645,
+          "x": 789.0,
+          "y": 642.0,
           "anchor": "mid",
-          "h": 71
+          "h": 78.1
         },
         {
           "piece": "element/emblem_fire",
-          "x": 757,
-          "y": 728,
+          "x": 758.0,
+          "y": 724.0,
           "anchor": "mid",
-          "h": 71
+          "h": 81.6
         },
         {
           "piece": "shared/icon_lock",
@@ -2344,17 +2351,17 @@
         },
         {
           "piece": "element/emblem_earth",
-          "x": 689,
-          "y": 901,
+          "x": 693.0,
+          "y": 899.0,
           "anchor": "mid",
-          "h": 71
+          "h": 81.6
         },
         {
           "piece": "element/emblem_earth",
-          "x": 701,
-          "y": 984,
+          "x": 700.0,
+          "y": 982.0,
           "anchor": "mid",
-          "h": 71
+          "h": 85.7
         },
         {
           "piece": "shared/icon_lock",
@@ -2372,10 +2379,10 @@
         },
         {
           "piece": "element/emblem_metal",
-          "x": 374,
-          "y": 984,
+          "x": 371.0,
+          "y": 987.0,
           "anchor": "mid",
-          "h": 71
+          "h": 74.5
         },
         {
           "piece": "shared/icon_lock",
@@ -2412,48 +2419,53 @@
           "size": 42,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "anchor": "mid"
+          "anchor": "mid",
+          "style": "title"
         },
         {
           "text": "火",
           "x": 894,
           "y": 653,
-          "size": 42,
+          "size": 38,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "anchor": "mid"
+          "anchor": "mid",
+          "style": "title"
         },
         {
           "text": "土",
           "x": 846,
           "y": 1016,
-          "size": 42,
+          "size": 38,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "anchor": "mid"
+          "anchor": "mid",
+          "style": "title"
         },
         {
           "text": "金",
-          "x": 247,
-          "y": 1018,
+          "x": 243.0,
+          "y": 1020.0,
           "size": 42,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "anchor": "mid"
+          "anchor": "mid",
+          "style": "title"
         },
         {
           "text": "水",
           "x": 189,
           "y": 650,
-          "size": 42,
+          "size": 36,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "anchor": "mid"
+          "anchor": "mid",
+          "style": "title"
         },
         {
           "text": "특성 포인트",
-          "x": 539,
-          "y": 799,
+          "x": 543.0,
+          "y": 800.0,
           "size": 28,
           "color": "#fff3d6",
           "outline": "#3a200c",
@@ -2461,62 +2473,63 @@
         },
         {
           "text": "3",
-          "x": 539,
-          "y": 852,
+          "x": 543.0,
+          "y": 852.0,
           "size": 60,
           "color": "#ffe14d",
           "outline": "#3a200c",
-          "anchor": "mid"
+          "anchor": "mid",
+          "style": "title"
         },
         {
           "piece": "shared/panel_paper",
           "anchor": "mid",
-          "x": 540,
-          "y": 1175,
-          "w": 540,
-          "h": 72
+          "x": 524.0,
+          "y": 1181.0,
+          "w": 621.0,
+          "h": 82.8
         },
         {
           "piece": "shared/icon_coin",
           "anchor": "mid",
-          "x": 365,
-          "y": 1175,
-          "h": 36
+          "x": 319.0,
+          "y": 1178.0,
+          "h": 47.2
         },
         {
           "anchor": "mid",
           "x": 420,
           "y": 1175,
           "text": "습득",
-          "size": 28
+          "size": 32
         },
         {
           "piece": "shared/nav_glow",
           "anchor": "mid",
-          "x": 515,
-          "y": 1175,
-          "h": 56
+          "x": 469.0,
+          "y": 1180.0,
+          "h": 64.4
         },
         {
           "anchor": "mid",
           "x": 575,
           "y": 1175,
           "text": "선택",
-          "size": 28
+          "size": 32
         },
         {
           "piece": "shared/icon_lock",
           "anchor": "mid",
-          "x": 660,
-          "y": 1175,
-          "h": 36
+          "x": 683.0,
+          "y": 1177.0,
+          "h": 47.2
         },
         {
           "anchor": "mid",
-          "x": 715,
-          "y": 1175,
+          "x": 698.0,
+          "y": 1181.0,
           "text": "잠김",
-          "size": 28
+          "size": 32
         },
         {
           "piece": "shared/panel_paper_pinned",
@@ -2529,8 +2542,8 @@
         {
           "piece": "element/emblem_water",
           "anchor": "bottom",
-          "x": 185,
-          "y": 1400,
+          "x": 179.0,
+          "y": 1364.0,
           "h": 170
         },
         {
@@ -2540,21 +2553,21 @@
           "tw": 300,
           "align": "left",
           "text": "물결의 힘",
-          "size": 48
+          "size": 55
         },
         {
           "anchor": "bottom",
           "x": 760,
           "y": 1378,
-          "text": "Lv.2 > Lv.3",
-          "size": 38
+          "text": "Lv.2 → Lv.3",
+          "size": 42
         },
         {
           "anchor": "bottom",
-          "x": 580,
-          "y": 1440,
-          "text": "물속성 공격력 +6% > +9%",
-          "size": 36
+          "x": 560.0,
+          "y": 1420.0,
+          "text": "물속성 공격력 +6% → +9%",
+          "size": 43
         },
         {
           "piece": "shared/btn_paper_small",
@@ -2564,8 +2577,10 @@
           "w": 200,
           "h": 80,
           "text": "초기화",
-          "size": 34,
-          "go": "reset"
+          "size": 37,
+          "go": "reset",
+          "tx": 22.0,
+          "ty": 1.0
         },
         {
           "piece": "shared/btn_paper_small",
@@ -2577,16 +2592,16 @@
         },
         {
           "anchor": "bottom",
-          "x": 380,
-          "y": 1560,
+          "x": 392.0,
+          "y": 1562.0,
           "text": "비용",
-          "size": 30
+          "size": 27
         },
         {
           "piece": "shared/icon_essence",
           "anchor": "bottom",
-          "x": 450,
-          "y": 1560,
+          "x": 465.0,
+          "y": 1557.0,
           "h": 44
         },
         {
@@ -2604,11 +2619,12 @@
           "w": 330,
           "h": 110,
           "text": "강화",
-          "size": 56,
+          "size": 78,
           "tx": -16,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "go": "upgrade"
+          "go": "upgrade",
+          "style": "title"
         },
         {
           "piece": "shared/top_bar",
@@ -2619,79 +2635,80 @@
         },
         {
           "text": "천명록",
-          "x": 129,
-          "y": 49,
+          "x": 130.0,
+          "y": 56.0,
           "size": 46,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "shared/icon_heart",
-          "x": 304,
-          "y": 49,
-          "h": 46
+          "x": 304.0,
+          "y": 55.0,
+          "h": 48.3
         },
         {
           "text": "30/30",
-          "x": 379,
-          "y": 49,
+          "x": 384.0,
+          "y": 55.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 453,
-          "y": 49,
+          "x": 451.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 47.1
         },
         {
           "piece": "shared/icon_coin",
-          "x": 557,
-          "y": 49,
-          "h": 46
+          "x": 555.0,
+          "y": 52.0,
+          "h": 52.9
         },
         {
           "text": "2,480",
-          "x": 631,
-          "y": 49,
+          "x": 637.0,
+          "y": 55.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 694,
-          "y": 49,
+          "x": 710.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 47.1
         },
         {
           "piece": "shared/icon_essence",
-          "x": 809,
-          "y": 49,
-          "h": 46
+          "x": 811.0,
+          "y": 49.0,
+          "h": 60.4
         },
         {
           "text": "120",
-          "x": 884,
-          "y": 49,
+          "x": 880.0,
+          "y": 54.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 935,
-          "y": 49,
+          "x": 931.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 47.1
         },
         {
           "piece": "shared/icon_settings",
-          "x": 1016,
-          "y": 49,
+          "x": 1016.0,
+          "y": 53.0,
           "go": "settings",
           "h": 63
         },
@@ -2713,8 +2730,8 @@
         },
         {
           "piece": "shared/nav_home",
-          "x": 172,
-          "y": 1776,
+          "x": 173.0,
+          "y": 1764.0,
           "anchor": "bottom",
           "go": "home",
           "w": 172
@@ -2725,7 +2742,7 @@
           "y": 1848,
           "anchor": "bottom",
           "text": "홈",
-          "size": 40,
+          "size": 44,
           "go": "home",
           "w": 172,
           "h": 67
@@ -2744,10 +2761,12 @@
           "y": 1848,
           "anchor": "bottom",
           "text": "특성",
-          "size": 40,
+          "size": 44,
           "go": "traits",
           "w": 172,
-          "h": 67
+          "h": 67,
+          "tx": 0.0,
+          "ty": 6.0
         },
         {
           "piece": "shared/nav_map",
@@ -2759,27 +2778,27 @@
         },
         {
           "piece": "shared/nav_label",
-          "x": 666,
-          "y": 1848,
+          "x": 657.0,
+          "y": 1857.0,
           "anchor": "bottom",
           "text": "맵",
-          "size": 40,
+          "size": 46,
           "go": "map",
           "w": 172,
           "h": 67
         },
         {
           "piece": "shared/nav_shop",
-          "x": 912,
-          "y": 1776,
+          "x": 898.0,
+          "y": 1761.0,
           "anchor": "bottom",
           "go": "shop",
-          "w": 172
+          "w": 163.4
         },
         {
           "piece": "shared/nav_label",
-          "x": 912,
-          "y": 1848,
+          "x": 908.0,
+          "y": 1856.0,
           "anchor": "bottom",
           "text": "상점",
           "size": 40,
@@ -2805,9 +2824,9 @@
         },
         {
           "piece": "shop2/animal_pig_merchant",
-          "x": 340,
-          "y": 570,
-          "w": 330,
+          "x": 366.0,
+          "y": 601.2,
+          "w": 379.5,
           "py": 0,
           "in": "products"
         },
@@ -2828,15 +2847,16 @@
         },
         {
           "piece": "shop2/sign_shop",
-          "x": 540,
-          "y": 140,
-          "w": 420,
-          "h": 110,
+          "x": 540.0,
+          "y": 141.0,
+          "w": 441.0,
+          "h": 115.5,
           "text": "상점",
-          "size": 56,
+          "size": 73,
           "ty": 0,
           "color": "#ffe27a",
-          "outline": "#5a3410"
+          "outline": "#5a3410",
+          "style": "title"
         },
         {
           "pieces": [
@@ -2845,8 +2865,8 @@
             "shop2/tab_pill_off",
             "shop2/tab_pill_off"
           ],
-          "x": 192,
-          "y": 243,
+          "x": 197.0,
+          "y": 242.0,
           "w": 236,
           "h": 84,
           "n": 4,
@@ -2865,15 +2885,15 @@
             "shop2/icon_puzzle",
             "shop2/icon_coin_stack"
           ],
-          "x": 128,
-          "y": 243,
+          "x": 155.0,
+          "y": 242.0,
           "h": 50,
           "n": 4,
           "dx": 239
         },
         {
-          "x": 220,
-          "y": 247,
+          "x": 232.0,
+          "y": 246.0,
           "tw": 130,
           "texts": [
             "",
@@ -2910,16 +2930,18 @@
           "w": 420,
           "h": 96,
           "text": "첫 여정 꾸러미",
-          "size": 44,
-          "ty": -4,
+          "size": 48,
+          "ty": 14.0,
           "color": "#ffffff",
           "outline": "#1a2a7a",
-          "in": "products"
+          "in": "products",
+          "style": "title",
+          "tx": 2.0
         },
         {
           "piece": "shop2/tag_pill",
-          "x": 920,
-          "y": 735,
+          "x": 936.0,
+          "y": 743.0,
           "w": 170,
           "h": 44,
           "text": "계정당 1회",
@@ -2965,7 +2987,7 @@
           "texts": [
             "블루젬\n300",
             "엽전\n5,000",
-            "쥐 조각\nx20"
+            "쥐 조각\n×20"
           ],
           "size": 30,
           "n": 3,
@@ -2974,16 +2996,17 @@
         },
         {
           "piece": "shared2/btn_blue_gold",
-          "x": 540,
-          "y": 1027,
-          "w": 330,
-          "h": 76,
-          "text": "3,000원",
+          "x": 539.0,
+          "y": 1041.0,
+          "w": 363.8,
+          "h": 83.8,
+          "text": "₩3,000",
           "size": 44,
           "color": "#ffffff",
           "outline": "#0a1a5a",
           "go": "buy",
-          "in": "products"
+          "in": "products",
+          "style": "title"
         },
         {
           "x": 140,
@@ -2994,9 +3017,9 @@
           "in": "products"
         },
         {
-          "x": 925,
-          "y": 1035,
-          "w": 230,
+          "x": 951.0,
+          "y": 1055.2,
+          "w": 253.0,
           "py": 0,
           "piece": "shop2/animal_pig_package",
           "in": "products"
@@ -3004,8 +3027,8 @@
         {
           "id": "꾸러미2",
           "piece": "shop2/panel_package",
-          "x": 540,
-          "y": 1287,
+          "x": 537.0,
+          "y": 1326.0,
           "w": 1000,
           "h": 400,
           "in": "products"
@@ -3021,13 +3044,14 @@
           "ty": -4,
           "color": "#ffffff",
           "outline": "#1a2a7a",
-          "in": "products"
+          "in": "products",
+          "style": "title"
         },
         {
           "piece": "shop2/chest_animal_puzzles",
-          "x": 195,
-          "y": 1302,
-          "h": 260,
+          "x": 189.0,
+          "y": 1345.0,
+          "h": 286.0,
           "in": "products"
         },
         {
@@ -3045,8 +3069,8 @@
             "shop2/icon_chest_select",
             "shop2/icon_coin_pile_m"
           ],
-          "x": 445,
-          "y": 1233,
+          "x": 480.0,
+          "y": 1269.0,
           "h": 84,
           "n": 2,
           "dx": 216,
@@ -3057,26 +3081,27 @@
           "y": 1327,
           "tw": 190,
           "texts": [
-            "동물 조각\n선택 상자 x1",
-            "엽전\nx10,000"
+            "동물 조각\n선택 상자 ×1",
+            "엽전\n×10,000"
           ],
-          "size": 28,
+          "size": 31,
           "n": 2,
           "dx": 216,
           "in": "products"
         },
         {
           "piece": "shared2/btn_blue_gold",
-          "x": 540,
-          "y": 1429,
-          "w": 330,
-          "h": 76,
-          "text": "5,500원",
+          "x": 540.0,
+          "y": 1474.0,
+          "w": 344.8,
+          "h": 79.4,
+          "text": "₩5,500",
           "size": 44,
           "color": "#ffffff",
           "outline": "#0a1a5a",
           "go": "buy",
-          "in": "products"
+          "in": "products",
+          "style": "title"
         },
         {
           "x": 900,
@@ -3102,10 +3127,10 @@
         },
         {
           "piece": "shop2/plaque_wood",
-          "x": 540,
-          "y": 1550,
-          "w": 330,
-          "h": 76,
+          "x": 539.0,
+          "y": 1583.0,
+          "w": 363.8,
+          "h": 83.8,
           "text": "일일 상점",
           "size": 40,
           "color": "#fff3d6",
@@ -3125,7 +3150,7 @@
           "x": 210,
           "y": 1730,
           "text": "토끼 조각",
-          "size": 34,
+          "size": 31,
           "in": "products"
         },
         {
@@ -3191,7 +3216,7 @@
           "x": 870,
           "y": 1730,
           "text": "청룡 조각",
-          "size": 34,
+          "size": 30,
           "in": "products"
         },
         {
@@ -3239,15 +3264,16 @@
         },
         {
           "piece": "shop2/sign_shop",
-          "x": 540,
-          "y": 140,
-          "w": 420,
-          "h": 110,
+          "x": 540.0,
+          "y": 141.0,
+          "w": 441.0,
+          "h": 115.5,
           "text": "상점",
-          "size": 56,
+          "size": 73,
           "ty": 0,
           "color": "#ffe27a",
-          "outline": "#5a3410"
+          "outline": "#5a3410",
+          "style": "title"
         },
         {
           "pieces": [
@@ -3256,8 +3282,8 @@
             "shop2/tab_pill_off",
             "shop2/tab_pill_off"
           ],
-          "x": 192,
-          "y": 243,
+          "x": 201.0,
+          "y": 242.0,
           "w": 236,
           "h": 84,
           "n": 4,
@@ -3276,15 +3302,15 @@
             "shop2/icon_puzzle",
             "shop2/icon_coin_stack"
           ],
-          "x": 128,
-          "y": 243,
-          "h": 50,
+          "x": 160.0,
+          "y": 242.0,
+          "h": 56.2,
           "n": 4,
           "dx": 239
         },
         {
-          "x": 220,
-          "y": 247,
+          "x": 228.0,
+          "y": 246.0,
           "tw": 130,
           "texts": [
             "추천",
@@ -3297,8 +3323,8 @@
           "dx": 239
         },
         {
-          "x": 459,
-          "y": 247,
+          "x": 474.0,
+          "y": 245.0,
           "tw": 130,
           "text": "일일",
           "size": 36,
@@ -3308,31 +3334,32 @@
         {
           "id": "일일 판",
           "piece": "shop2/panel_cream_gold",
-          "x": 540,
-          "y": 910,
+          "x": 545.0,
+          "y": 915.0,
           "w": 1030,
           "h": 866,
           "in": "daily"
         },
         {
           "piece": "shop2/ribbon_title_blue",
-          "x": 540,
-          "y": 511,
-          "w": 420,
-          "h": 96,
+          "x": 541.0,
+          "y": 515.0,
+          "w": 462.0,
+          "h": 105.6,
           "text": "일일 상점",
-          "size": 44,
+          "size": 51,
           "ty": -4,
           "color": "#ffffff",
           "outline": "#1a2a7a",
-          "in": "daily"
+          "in": "daily",
+          "style": "title"
         },
         {
           "piece": "shop2/tag_pill",
-          "x": 900,
-          "y": 528,
-          "w": 236,
-          "h": 44,
+          "x": 902.0,
+          "y": 530.0,
+          "w": 260.2,
+          "h": 48.5,
           "text": "매일 00:00 갱신",
           "size": 26,
           "color": "#3a2410",
@@ -3340,20 +3367,20 @@
         },
         {
           "piece": "shop2/card_shop_item",
-          "x": 211,
-          "y": 755,
-          "w": 312,
-          "h": 362,
+          "x": 212.0,
+          "y": 757.0,
+          "w": 327.6,
+          "h": 380.1,
           "n": 3,
           "dx": 328,
           "in": "daily"
         },
         {
           "piece": "shop2/card_shop_item",
-          "x": 211,
-          "y": 1133,
-          "w": 312,
-          "h": 362,
+          "x": 212.0,
+          "y": 1135.0,
+          "w": 327.6,
+          "h": 380.1,
           "n": 3,
           "dx": 328,
           "in": "daily"
@@ -3364,9 +3391,9 @@
             "shop2/puzzle_tiger_face",
             "shop2/puzzle_dragon_face"
           ],
-          "x": 211,
-          "y": 669,
-          "h": 150,
+          "x": 209.0,
+          "y": 665.0,
+          "h": 172.5,
           "n": 3,
           "dx": 328,
           "in": "daily"
@@ -3377,21 +3404,21 @@
             "shop2/puzzle_pig_face",
             "shop2/icon_coin_three"
           ],
-          "x": 211,
-          "y": 1047,
-          "h": 150,
+          "x": 214.0,
+          "y": 1046.0,
+          "h": 159.6,
           "n": 3,
           "dx": 328,
           "in": "daily"
         },
         {
-          "x": 211,
-          "y": 766,
+          "x": 211.0,
+          "y": 770.0,
           "tw": 300,
           "texts": [
-            "토끼 조각 x5",
-            "호랑이 조각 x5",
-            "청룡 조각 x2"
+            "토끼 조각 ×5",
+            "호랑이 조각 ×5",
+            "청룡 조각 ×2"
           ],
           "size": 38,
           "n": 3,
@@ -3403,9 +3430,9 @@
           "y": 1144,
           "tw": 300,
           "texts": [
-            "쥐 조각 x5",
-            "돼지 조각 x5",
-            "엽전 x2,000"
+            "쥐 조각 ×5",
+            "돼지 조각 ×5",
+            "엽전 ×2,000"
           ],
           "size": 38,
           "n": 3,
@@ -3414,8 +3441,8 @@
         },
         {
           "piece": "shop2/pill_limit",
-          "x": 211,
-          "y": 816,
+          "x": 215.0,
+          "y": 818.0,
           "w": 218,
           "h": 36,
           "text": "구매 한도 : 1/1",
@@ -3426,8 +3453,8 @@
         },
         {
           "piece": "shop2/pill_limit",
-          "x": 211,
-          "y": 1194,
+          "x": 215.0,
+          "y": 1193.0,
           "w": 218,
           "h": 36,
           "text": "구매 한도 : 1/1",
@@ -3438,10 +3465,10 @@
         },
         {
           "piece": "shared2/btn_blue_gold",
-          "x": 211,
-          "y": 885,
-          "w": 281,
-          "h": 75,
+          "x": 226.0,
+          "y": 886.0,
+          "w": 323.1,
+          "h": 86.2,
           "n": 3,
           "dx": 328,
           "gos": [
@@ -3453,10 +3480,10 @@
         },
         {
           "piece": "shared2/btn_blue_gold",
-          "x": 211,
-          "y": 1263,
-          "w": 281,
-          "h": 75,
+          "x": 228.0,
+          "y": 1265.0,
+          "w": 337.2,
+          "h": 90.0,
           "n": 3,
           "dx": 328,
           "gos": [
@@ -3472,9 +3499,9 @@
             "shared2/icon_coin2",
             "shared2/icon_gem"
           ],
-          "x": 160,
-          "y": 885,
-          "h": 46,
+          "x": 166.0,
+          "y": 884.0,
+          "h": 60.4,
           "n": 3,
           "dx": 328,
           "in": "daily"
@@ -3485,16 +3512,16 @@
             "shared2/icon_coin2",
             "shared2/icon_gem"
           ],
-          "x": 130,
-          "y": 1263,
-          "h": 46,
+          "x": 174.0,
+          "y": 1262.0,
+          "h": 45.9,
           "n": 3,
           "dx": 328,
           "in": "daily"
         },
         {
-          "x": 230,
-          "y": 885,
+          "x": 250.0,
+          "y": 889.0,
           "tw": 160,
           "texts": [
             "500",
@@ -3509,8 +3536,8 @@
           "in": "daily"
         },
         {
-          "x": 230,
-          "y": 1263,
+          "x": 253.0,
+          "y": 1266.0,
           "tw": 190,
           "texts": [
             "",
@@ -3525,8 +3552,8 @@
           "in": "daily"
         },
         {
-          "x": 230,
-          "y": 1263,
+          "x": 249.0,
+          "y": 1269.0,
           "tw": 190,
           "text": "광고 보고 받기\n(1/1)",
           "size": 24,
@@ -3536,25 +3563,25 @@
         },
         {
           "piece": "shop2/laurel_left",
-          "x": 115,
-          "y": 1403,
+          "x": 163.0,
+          "y": 1403.0,
           "h": 70,
           "in": "daily"
         },
         {
           "piece": "shop2/pill_refresh",
-          "x": 385,
-          "y": 1403,
-          "w": 483,
-          "h": 72,
+          "x": 371.0,
+          "y": 1403.0,
+          "w": 579.6,
+          "h": 86.4,
           "go": "refresh",
           "in": "daily"
         },
         {
           "piece": "shop2/icon_refresh",
-          "x": 201,
-          "y": 1403,
-          "h": 50,
+          "x": 206.0,
+          "y": 1402.0,
+          "h": 62.5,
           "in": "daily"
         },
         {
@@ -3566,9 +3593,9 @@
         },
         {
           "piece": "shared2/icon_coin2",
-          "x": 453,
-          "y": 1403,
-          "h": 40,
+          "x": 454.0,
+          "y": 1403.0,
+          "h": 52.5,
           "in": "daily"
         },
         {
@@ -3587,7 +3614,9 @@
           "text": "남은 횟수 3/3",
           "size": 32,
           "color": "#3a2410",
-          "in": "daily"
+          "in": "daily",
+          "tx": 7.0,
+          "ty": 3.0
         },
         {
           "piece": "shop2/laurel_right",
@@ -3610,18 +3639,20 @@
           "w": 420,
           "h": 96,
           "text": "동물 조각 뽑기",
-          "size": 44,
-          "ty": -4,
+          "size": 48,
+          "ty": 6.0,
           "color": "#ffffff",
           "outline": "#1a2a7a",
-          "in": "daily"
+          "in": "daily",
+          "style": "title",
+          "tx": 0.0
         },
         {
           "piece": "shop2/tag_pill",
-          "x": 920,
-          "y": 1538,
-          "w": 170,
-          "h": 44,
+          "x": 925.0,
+          "y": 1547.0,
+          "w": 212.5,
+          "h": 55.0,
           "text": "확률 보기",
           "size": 26,
           "color": "#3a2410",
@@ -3665,15 +3696,16 @@
       "nodes": [
         {
           "piece": "shop2/sign_shop",
-          "x": 540,
-          "y": 140,
-          "w": 420,
-          "h": 110,
+          "x": 540.0,
+          "y": 141.0,
+          "w": 441.0,
+          "h": 115.5,
           "text": "상점",
-          "size": 56,
+          "size": 73,
           "ty": 0,
           "color": "#ffe27a",
-          "outline": "#5a3410"
+          "outline": "#5a3410",
+          "style": "title"
         },
         {
           "pieces": [
@@ -3682,8 +3714,8 @@
             "shop2/tab_pill_off",
             "shop2/tab_pill_on"
           ],
-          "x": 192,
-          "y": 243,
+          "x": 206.0,
+          "y": 241.0,
           "w": 236,
           "h": 84,
           "n": 4,
@@ -3702,15 +3734,15 @@
             "shop2/icon_puzzle",
             "shop2/icon_coin_stack"
           ],
-          "x": 128,
-          "y": 243,
+          "x": 161.0,
+          "y": 241.0,
           "h": 50,
           "n": 4,
           "dx": 239
         },
         {
-          "x": 220,
-          "y": 247,
+          "x": 232.0,
+          "y": 244.0,
           "tw": 130,
           "texts": [
             "추천",
@@ -3723,8 +3755,8 @@
           "dx": 239
         },
         {
-          "x": 937,
-          "y": 247,
+          "x": 947.0,
+          "y": 246.0,
           "tw": 130,
           "text": "재화",
           "size": 36,
@@ -3747,16 +3779,18 @@
           "h": 96,
           "text": "동물 조각 뽑기",
           "size": 44,
-          "ty": -4,
+          "ty": 7.0,
           "color": "#ffffff",
-          "outline": "#1a2a7a"
+          "outline": "#1a2a7a",
+          "style": "title",
+          "tx": 1.0
         },
         {
           "piece": "shop2/tag_pill",
-          "x": 920,
-          "y": 372,
-          "w": 170,
-          "h": 44,
+          "x": 937.0,
+          "y": 369.0,
+          "w": 178.5,
+          "h": 46.2,
           "text": "확률 보기",
           "size": 26,
           "color": "#3a2410"
@@ -3779,70 +3813,73 @@
         },
         {
           "piece": "shared2/label_pill",
-          "x": 327,
-          "y": 804,
-          "w": 410,
-          "h": 96,
+          "x": 366.0,
+          "y": 805.0,
+          "w": 512.5,
+          "h": 120.0,
           "go": "gacha"
         },
         {
           "piece": "shared2/icon_ad",
-          "x": 205,
-          "y": 804,
-          "h": 56
+          "x": 214.0,
+          "y": 792.0,
+          "h": 70.0
         },
         {
-          "x": 360,
-          "y": 804,
+          "x": 368.0,
+          "y": 807.0,
           "text": "광고 보고 1회",
-          "size": 38
+          "size": 34
         },
         {
           "piece": "shared2/btn_blue_gold",
-          "x": 752,
-          "y": 804,
-          "w": 395,
-          "h": 96,
+          "x": 753.0,
+          "y": 809.0,
+          "w": 414.8,
+          "h": 100.8,
           "go": "gacha"
         },
         {
           "piece": "shared2/icon_droplet",
-          "x": 660,
-          "y": 804,
-          "h": 56
+          "x": 670.0,
+          "y": 803.0,
+          "h": 70.6
         },
         {
-          "x": 785,
-          "y": 804,
+          "x": 792.0,
+          "y": 807.0,
           "text": "1회 100",
           "size": 44,
           "color": "#ffffff",
-          "outline": "#0a1a5a"
+          "outline": "#0a1a5a",
+          "style": "title"
         },
         {
           "id": "엽전 교환",
           "piece": "shop2/panel_cream_gold",
-          "x": 540,
-          "y": 1085,
+          "x": 545.0,
+          "y": 1095.0,
           "w": 1030,
           "h": 366
         },
         {
           "piece": "shop2/ribbon_title_blue",
-          "x": 540,
-          "y": 924,
-          "w": 380,
-          "h": 92,
+          "x": 540.0,
+          "y": 931.0,
+          "w": 418.0,
+          "h": 101.2,
           "text": "엽전 교환",
-          "size": 42,
-          "ty": -4,
+          "size": 46,
+          "ty": 0.0,
           "color": "#ffffff",
-          "outline": "#1a2a7a"
+          "outline": "#1a2a7a",
+          "style": "title",
+          "tx": 0.0
         },
         {
           "piece": "shop2/card_shop_item",
-          "x": 207,
-          "y": 1112,
+          "x": 210.0,
+          "y": 1117.0,
           "w": 315,
           "h": 270,
           "n": 3,
@@ -3861,8 +3898,8 @@
           "dx": 331
         },
         {
-          "x": 207,
-          "y": 1127,
+          "x": 208.0,
+          "y": 1132.0,
           "texts": [
             "2,000",
             "15,000",
@@ -3878,10 +3915,10 @@
             "shared2/btn_blue_gold",
             "shared2/btn_blue_gold"
           ],
-          "x": 207,
-          "y": 1192,
-          "w": 281,
-          "h": 72,
+          "x": 224.0,
+          "y": 1196.0,
+          "w": 323.1,
+          "h": 82.8,
           "n": 3,
           "dx": 331,
           "gos": [
@@ -3896,9 +3933,9 @@
             "shared2/icon_droplet",
             "shared2/icon_droplet"
           ],
-          "x": 126,
-          "y": 1192,
-          "h": 46,
+          "x": 150.0,
+          "y": 1191.0,
+          "h": 60.4,
           "n": 3,
           "dx": 331
         },
@@ -3918,8 +3955,8 @@
           "dx": 331
         },
         {
-          "x": 556,
-          "y": 1192,
+          "x": 581.0,
+          "y": 1195.0,
           "tw": 190,
           "texts": [
             "500",
@@ -3934,29 +3971,31 @@
         {
           "id": "보석 상점",
           "piece": "shop2/panel_cream_gold",
-          "x": 540,
-          "y": 1477,
+          "x": 543.0,
+          "y": 1485.0,
           "w": 1030,
           "h": 362
         },
         {
           "piece": "shop2/ribbon_title_blue",
-          "x": 540,
-          "y": 1322,
-          "w": 380,
-          "h": 92,
+          "x": 541.0,
+          "y": 1326.0,
+          "w": 418.0,
+          "h": 101.2,
           "text": "보석 상점",
-          "size": 42,
-          "ty": -4,
+          "size": 46,
+          "ty": 2.0,
           "color": "#ffffff",
-          "outline": "#1a2a7a"
+          "outline": "#1a2a7a",
+          "style": "title",
+          "tx": -1.0
         },
         {
           "piece": "shop2/card_shop_item",
-          "x": 207,
-          "y": 1506,
-          "w": 315,
-          "h": 270,
+          "x": 208.0,
+          "y": 1507.0,
+          "w": 330.8,
+          "h": 283.5,
           "n": 3,
           "dx": 331
         },
@@ -3966,15 +4005,15 @@
             "shop2/icon_gem_pile",
             "shop2/icon_gem_chest"
           ],
-          "x": 207,
-          "y": 1447,
-          "h": 100,
+          "x": 204.0,
+          "y": 1450.0,
+          "h": 122.5,
           "n": 3,
           "dx": 331
         },
         {
-          "x": 207,
-          "y": 1527,
+          "x": 204.0,
+          "y": 1533.0,
           "texts": [
             "100",
             "550",
@@ -3986,16 +4025,16 @@
         },
         {
           "piece": "shared2/btn_blue_gold",
-          "x": 207,
-          "y": 1590,
-          "w": 281,
-          "h": 72,
+          "x": 210.0,
+          "y": 1594.0,
+          "w": 309.9,
+          "h": 79.4,
           "n": 3,
           "dx": 331,
           "texts": [
-            "1,100원",
-            "5,500원",
-            "11,000원"
+            "₩1,100",
+            "₩5,500",
+            "₩11,000"
           ],
           "size": 38,
           "color": "#ffffff",
@@ -4020,10 +4059,10 @@
         },
         {
           "piece": "shop2/plaque_wood",
-          "x": 540,
-          "y": 1701,
-          "w": 330,
-          "h": 72,
+          "x": 536.0,
+          "y": 1705.0,
+          "w": 346.5,
+          "h": 75.6,
           "text": "구매 복원",
           "size": 36,
           "color": "#fff3d6",
@@ -4038,37 +4077,41 @@
       "navAs": "home",
       "nodes": [
         {
-          "piece": "shared/sign_title",
-          "x": 540,
-          "y": 205,
-          "w": 420,
-          "h": 200
+          "piece": "map2/sign_chapter_cut",
+          "x": 535,
+          "y": 189,
+          "w": 418,
+          "h": 210
         },
         {
-          "x": 540,
-          "y": 190,
+          "x": 538,
+          "y": 143,
           "text": "제2장",
-          "size": 28
+          "size": 34,
+          "color": "#3b220c"
         },
         {
-          "x": 540,
-          "y": 240,
+          "x": 538,
+          "y": 214,
           "text": "푸른 숲",
-          "size": 56
+          "size": 76,
+          "color": "#3b220c"
         },
         {
-          "piece": "shared/icon_back",
-          "x": 290,
-          "y": 205,
-          "h": 66,
-          "go": "prevChapter"
+          "piece": "map2/arrow_left_cut",
+          "x": 280,
+          "y": 200,
+          "h": 80,
+          "go": "prevChapter",
+          "w": 75
         },
         {
-          "piece": "shared/icon_arrow_right",
-          "x": 790,
-          "y": 205,
-          "h": 66,
-          "go": "nextChapter"
+          "piece": "map2/arrow_right_cut",
+          "x": 800,
+          "y": 200,
+          "h": 80,
+          "go": "nextChapter",
+          "w": 76
         },
         {
           "piece": "shared/tab_leaf_on",
@@ -4092,30 +4135,30 @@
         },
         {
           "piece": "map2/animal_dragon_scene",
-          "x": 143,
-          "y": 409,
+          "x": 134.0,
+          "y": 404.0,
           "w": 126,
           "anchor": "mid"
         },
         {
           "piece": "map2/animal_boar_scene",
-          "x": 572,
-          "y": 395,
-          "w": 126,
+          "x": 571.0,
+          "y": 389.0,
+          "w": 138.6,
           "anchor": "mid"
         },
         {
           "piece": "map2/animal_tiger_scene",
-          "x": 747,
-          "y": 572,
-          "w": 143,
+          "x": 751.0,
+          "y": 570.0,
+          "w": 150.2,
           "anchor": "mid"
         },
         {
           "piece": "map2/animal_rabbit_scene",
-          "x": 956,
-          "y": 550,
-          "w": 115,
+          "x": 960.0,
+          "y": 548.0,
+          "w": 97.8,
           "anchor": "mid"
         },
         {
@@ -4127,23 +4170,23 @@
         },
         {
           "piece": "map2/animal_phoenix_scene",
-          "x": 305,
-          "y": 725,
-          "w": 161,
+          "x": 303.0,
+          "y": 725.0,
+          "w": 144.9,
           "anchor": "mid"
         },
         {
           "piece": "map2/animal_monkey_scene",
-          "x": 962,
-          "y": 724,
-          "w": 138,
+          "x": 978.0,
+          "y": 724.0,
+          "w": 124.2,
           "anchor": "mid"
         },
         {
           "piece": "map2/animal_ox_scene",
-          "x": 972,
-          "y": 900,
-          "w": 161,
+          "x": 981.0,
+          "y": 893.0,
+          "w": 152.9,
           "anchor": "mid"
         },
         {
@@ -4242,8 +4285,8 @@
         },
         {
           "anchor": "mid",
-          "x": 187,
-          "y": 927,
+          "x": 186.0,
+          "y": 930.0,
           "text": "2-1",
           "size": 34,
           "color": "#fff3d6",
@@ -4260,8 +4303,8 @@
         },
         {
           "anchor": "mid",
-          "x": 574,
-          "y": 893,
+          "x": 577.0,
+          "y": 898.0,
           "text": "2-3",
           "size": 34,
           "color": "#fff3d6",
@@ -4269,8 +4312,8 @@
         },
         {
           "anchor": "mid",
-          "x": 761,
-          "y": 838,
+          "x": 761.0,
+          "y": 842.0,
           "text": "2-4",
           "size": 40,
           "color": "#ffffff",
@@ -4278,8 +4321,8 @@
         },
         {
           "anchor": "mid",
-          "x": 723,
-          "y": 677,
+          "x": 723.0,
+          "y": 684.0,
           "text": "2-5",
           "size": 32,
           "color": "#fff3d6",
@@ -4287,8 +4330,8 @@
         },
         {
           "anchor": "mid",
-          "x": 454,
-          "y": 631,
+          "x": 457.0,
+          "y": 640.0,
           "text": "2-6",
           "size": 32,
           "color": "#fff3d6",
@@ -4296,8 +4339,8 @@
         },
         {
           "anchor": "mid",
-          "x": 287,
-          "y": 539,
+          "x": 287.0,
+          "y": 557.0,
           "text": "2-7",
           "size": 32,
           "color": "#fff3d6",
@@ -4305,8 +4348,8 @@
         },
         {
           "anchor": "mid",
-          "x": 454,
-          "y": 475,
+          "x": 455.0,
+          "y": 495.0,
           "text": "2-8",
           "size": 32,
           "color": "#fff3d6",
@@ -4314,8 +4357,8 @@
         },
         {
           "anchor": "mid",
-          "x": 674,
-          "y": 443,
+          "x": 675.0,
+          "y": 464.0,
           "text": "2-9",
           "size": 32,
           "color": "#fff3d6",
@@ -4323,8 +4366,8 @@
         },
         {
           "anchor": "mid",
-          "x": 884,
-          "y": 379,
+          "x": 883.0,
+          "y": 400.0,
           "text": "2-10",
           "size": 36,
           "color": "#fff3d6",
@@ -4339,17 +4382,19 @@
           "h": 100,
           "text": "일반",
           "size": 46,
-          "color": "#2c4a14"
+          "color": "#2c4a14",
+          "tx": -4.0,
+          "ty": -1.0
         },
         {
           "piece": "shared/tab_leaf_off",
           "anchor": "bottom",
-          "x": 710,
-          "y": 1068,
-          "w": 270,
-          "h": 88,
+          "x": 703.0,
+          "y": 1053.0,
+          "w": 297.0,
+          "h": 96.8,
           "text": "도전",
-          "size": 42,
+          "size": 46,
           "go": "hard"
         },
         {
@@ -4364,14 +4409,14 @@
           "anchor": "bottom",
           "x": 276,
           "y": 1220,
-          "text": "2-4  오래된 숲",
+          "text": "2-4 · 오래된 숲",
           "size": 46
         },
         {
           "piece": "shared/nav_label",
           "anchor": "bottom",
-          "x": 218,
-          "y": 1290,
+          "x": 219.0,
+          "y": 1273.0,
           "w": 250,
           "h": 56,
           "text": "출현 몬스터",
@@ -4390,55 +4435,55 @@
         {
           "piece": "traits/icon_attack",
           "anchor": "bottom",
-          "x": 637,
-          "y": 1265,
-          "h": 40,
+          "x": 637.0,
+          "y": 1275.0,
+          "h": 34.0,
           "n": 2,
           "dy": 62
         },
         {
           "anchor": "bottom",
-          "x": 750,
-          "y": 1265,
+          "x": 766.0,
+          "y": 1250.0,
           "texts": [
             "추천 전투력",
             "내 전투력"
           ],
-          "size": 30,
+          "size": 33,
           "n": 2,
           "dy": 62
         },
         {
           "anchor": "bottom",
-          "x": 925,
-          "y": 1265,
+          "x": 935.0,
+          "y": 1250.0,
           "text": "1,200",
           "size": 34
         },
         {
           "anchor": "bottom",
-          "x": 925,
-          "y": 1327,
+          "x": 947.0,
+          "y": 1312.0,
           "text": "1,350",
-          "size": 34,
+          "size": 39,
           "color": "#2e8b2e"
         },
         {
           "piece": "shared/nav_label",
           "anchor": "bottom",
-          "x": 712,
-          "y": 1400,
-          "w": 220,
-          "h": 54,
+          "x": 695.0,
+          "y": 1391.0,
+          "w": 242.0,
+          "h": 59.4,
           "text": "획득 보상",
-          "size": 30
+          "size": 33
         },
         {
           "piece": "shared/icon_coin",
           "anchor": "bottom",
-          "x": 643,
-          "y": 1470,
-          "h": 56
+          "x": 643.0,
+          "y": 1464.0,
+          "h": 70.0
         },
         {
           "anchor": "bottom",
@@ -4450,9 +4495,9 @@
         {
           "piece": "shared/icon_essence",
           "anchor": "bottom",
-          "x": 850,
-          "y": 1470,
-          "h": 56
+          "x": 854.0,
+          "y": 1460.0,
+          "h": 70.0
         },
         {
           "anchor": "bottom",
@@ -4464,42 +4509,44 @@
         {
           "piece": "shared/btn_wood_arrow",
           "anchor": "bottom",
-          "x": 545,
-          "y": 1600,
-          "w": 565,
-          "h": 175,
+          "x": 529.0,
+          "y": 1606.0,
+          "w": 649.8,
+          "h": 201.2,
           "go": "battle"
         },
         {
           "anchor": "bottom",
-          "x": 455,
-          "y": 1600,
+          "x": 441.0,
+          "y": 1606.0,
           "text": "도전",
-          "size": 62,
+          "size": 71,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "shared/icon_heart",
           "anchor": "bottom",
-          "x": 600,
-          "y": 1600,
-          "h": 50
+          "x": 614.0,
+          "y": 1601.0,
+          "h": 65.6
         },
         {
           "anchor": "bottom",
-          "x": 655,
-          "y": 1600,
+          "x": 641.0,
+          "y": 1606.0,
           "text": "5",
-          "size": 54,
+          "size": 62,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "shared/icon_check",
-          "x": 187,
-          "y": 876,
-          "h": 44,
+          "x": 188.0,
+          "y": 885.0,
+          "h": 39.6,
           "anchor": "mid"
         },
         {
@@ -4511,44 +4558,44 @@
         },
         {
           "piece": "shared/icon_check",
-          "x": 574,
-          "y": 842,
-          "h": 44,
+          "x": 578.0,
+          "y": 859.0,
+          "h": 39.6,
           "anchor": "mid"
         },
         {
           "piece": "shared/icon_lock",
-          "x": 723,
-          "y": 635,
-          "h": 44,
+          "x": 723.0,
+          "y": 636.0,
+          "h": 50.6,
           "anchor": "mid"
         },
         {
           "piece": "shared/icon_lock",
-          "x": 454,
-          "y": 589,
-          "h": 44,
+          "x": 457.0,
+          "y": 592.0,
+          "h": 50.6,
           "anchor": "mid"
         },
         {
           "piece": "shared/icon_lock",
-          "x": 287,
-          "y": 497,
-          "h": 44,
+          "x": 286.0,
+          "y": 508.0,
+          "h": 50.6,
           "anchor": "mid"
         },
         {
           "piece": "shared/icon_lock",
-          "x": 454,
-          "y": 433,
-          "h": 44,
+          "x": 454.0,
+          "y": 449.0,
+          "h": 50.6,
           "anchor": "mid"
         },
         {
           "piece": "shared/icon_lock",
-          "x": 674,
-          "y": 401,
-          "h": 44,
+          "x": 674.0,
+          "y": 418.0,
+          "h": 50.6,
           "anchor": "mid"
         },
         {
@@ -4560,10 +4607,10 @@
         },
         {
           "piece": "element/emblem_fire",
-          "x": 189,
-          "y": 1343,
+          "x": 184.0,
+          "y": 1345.0,
           "anchor": "bottom",
-          "h": 46
+          "h": 57.5
         },
         {
           "piece": "traits2/animal_snake_card",
@@ -4574,10 +4621,10 @@
         },
         {
           "piece": "element/emblem_water",
-          "x": 344,
-          "y": 1343,
+          "x": 339.0,
+          "y": 1345.0,
           "anchor": "bottom",
-          "h": 46
+          "h": 43.7
         },
         {
           "piece": "map2/animal_goat_scene",
@@ -4588,10 +4635,10 @@
         },
         {
           "piece": "element/emblem_earth",
-          "x": 499,
-          "y": 1343,
+          "x": 503.0,
+          "y": 1348.0,
           "anchor": "bottom",
-          "h": 46
+          "h": 55.2
         },
         {
           "piece": "shared/top_bar",
@@ -4602,89 +4649,90 @@
         },
         {
           "text": "천명록",
-          "x": 129,
-          "y": 49,
+          "x": 131.0,
+          "y": 55.0,
           "size": 46,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "shared/icon_heart",
-          "x": 304,
-          "y": 49,
+          "x": 308.0,
+          "y": 54.0,
           "h": 46
         },
         {
           "text": "30/30",
-          "x": 379,
-          "y": 49,
+          "x": 380.0,
+          "y": 55.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 453,
-          "y": 49,
+          "x": 453.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 47.1
         },
         {
           "piece": "shared/icon_coin",
-          "x": 557,
-          "y": 49,
-          "h": 46
+          "x": 558.0,
+          "y": 51.0,
+          "h": 50.6
         },
         {
           "text": "2,480",
-          "x": 631,
-          "y": 49,
+          "x": 636.0,
+          "y": 56.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 694,
-          "y": 49,
+          "x": 710.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 47.1
         },
         {
           "piece": "shared/icon_essence",
-          "x": 809,
-          "y": 49,
-          "h": 46
+          "x": 814.0,
+          "y": 49.0,
+          "h": 55.2
         },
         {
           "text": "120",
-          "x": 884,
-          "y": 49,
+          "x": 878.0,
+          "y": 55.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 935,
-          "y": 49,
+          "x": 933.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 49.2
         },
         {
           "piece": "shared/icon_settings",
-          "x": 1016,
-          "y": 49,
+          "x": 1016.0,
+          "y": 51.0,
           "go": "settings",
-          "h": 63
+          "h": 59.8
         },
         {
           "piece": "shared/nav_bar",
-          "x": 539,
-          "y": 1841,
+          "x": 531.0,
+          "y": 1845.0,
           "anchor": "bottom",
-          "w": 1080,
-          "h": 138
+          "w": 1026.0,
+          "h": 131.1
         },
         {
           "piece": "shared/nav_glow",
@@ -4696,16 +4744,16 @@
         },
         {
           "piece": "shared/nav_home",
-          "x": 172,
-          "y": 1776,
+          "x": 177.0,
+          "y": 1774.0,
           "anchor": "bottom",
           "go": "home",
-          "w": 172
+          "w": 163.4
         },
         {
           "piece": "shared/nav_label",
-          "x": 172,
-          "y": 1848,
+          "x": 181.0,
+          "y": 1852.0,
           "anchor": "bottom",
           "text": "홈",
           "size": 40,
@@ -4715,27 +4763,27 @@
         },
         {
           "piece": "shared/nav_traits",
-          "x": 419,
-          "y": 1776,
+          "x": 414.0,
+          "y": 1774.0,
           "anchor": "bottom",
           "go": "traits",
-          "w": 172
+          "w": 154.8
         },
         {
           "piece": "shared/nav_label",
-          "x": 419,
-          "y": 1848,
+          "x": 419.0,
+          "y": 1853.0,
           "anchor": "bottom",
           "text": "특성",
-          "size": 40,
+          "size": 36,
           "go": "traits",
           "w": 172,
           "h": 67
         },
         {
           "piece": "shared/nav_map",
-          "x": 666,
-          "y": 1776,
+          "x": 657.0,
+          "y": 1778.0,
           "anchor": "bottom",
           "go": "map",
           "w": 172
@@ -4746,29 +4794,31 @@
           "y": 1848,
           "anchor": "bottom",
           "text": "맵",
-          "size": 40,
+          "size": 48,
           "go": "map",
           "w": 172,
-          "h": 67
+          "h": 67,
+          "tx": -14.0,
+          "ty": 10.0
         },
         {
           "piece": "shared/nav_shop",
-          "x": 912,
-          "y": 1776,
+          "x": 894.0,
+          "y": 1769.0,
           "anchor": "bottom",
           "go": "shop",
-          "w": 172
+          "w": 154.8
         },
         {
           "piece": "shared/nav_label",
-          "x": 912,
-          "y": 1848,
+          "x": 903.0,
+          "y": 1854.0,
           "anchor": "bottom",
           "text": "상점",
           "size": 40,
           "go": "shop",
-          "w": 172,
-          "h": 67
+          "w": 163.4,
+          "h": 63.6
         }
       ],
       "top": false,
@@ -4793,8 +4843,9 @@
           "w": 440,
           "h": 160,
           "text": "여정 기록",
-          "size": 58,
-          "ty": 18
+          "size": 70,
+          "ty": 9.0,
+          "tx": 4.0
         },
         {
           "piece": "shared/icon_back",
@@ -4816,17 +4867,19 @@
           "y": 508,
           "w": 560,
           "h": 96,
-          "text": "제2장  푸른 숲",
-          "size": 48
+          "text": "제2장 · 푸른 숲",
+          "size": 48,
+          "tx": -9.0,
+          "ty": 3.0
         },
         {
           "piece": "shared/nav_label",
-          "x": 540,
-          "y": 568,
-          "w": 520,
-          "h": 58,
+          "x": 540.0,
+          "y": 569.0,
+          "w": 572.0,
+          "h": 63.8,
           "text": "숲의 수호자를 찾아서",
-          "size": 30
+          "size": 33
         },
         {
           "piece": "shared/tab_leaf_on",
@@ -4837,32 +4890,34 @@
           "h": 100,
           "text": "일반",
           "size": 46,
-          "color": "#2c4a14"
+          "color": "#2c4a14",
+          "tx": 10.0,
+          "ty": 13.0
         },
         {
           "piece": "shared/tab_leaf_off",
           "anchor": "mid",
-          "x": 723,
-          "y": 672,
+          "x": 723.0,
+          "y": 707.0,
           "w": 280,
           "h": 88,
           "text": "정예",
-          "size": 42,
+          "size": 48,
           "go": "elite"
         },
         {
           "piece": "map2/book_detail",
           "anchor": "mid",
-          "x": 540,
-          "y": 1013,
+          "x": 546.0,
+          "y": 1025.0,
           "w": 1040,
           "h": 730
         },
         {
           "piece": "journey/card_stage_open",
           "anchor": "mid",
-          "x": 258,
-          "y": 786,
+          "x": 258.0,
+          "y": 789.0,
           "w": 270,
           "h": 124,
           "n": 3,
@@ -4879,26 +4934,26 @@
         {
           "piece": "journey/card_stage_selected",
           "anchor": "mid",
-          "x": 258,
-          "y": 918,
+          "x": 266.0,
+          "y": 929.0,
           "w": 270,
           "h": 124
         },
         {
           "piece": "journey/card_stage_locked",
           "anchor": "mid",
-          "x": 543,
-          "y": 918,
-          "w": 270,
-          "h": 124,
+          "x": 550.0,
+          "y": 928.0,
+          "w": 283.5,
+          "h": 130.2,
           "n": 2,
           "dx": 285
         },
         {
           "piece": "journey/card_stage_locked",
           "anchor": "mid",
-          "x": 258,
-          "y": 1050,
+          "x": 268.0,
+          "y": 1062.0,
           "w": 270,
           "h": 124,
           "n": 3,
@@ -4906,8 +4961,8 @@
         },
         {
           "anchor": "mid",
-          "x": 258,
-          "y": 772,
+          "x": 267.0,
+          "y": 782.0,
           "texts": [
             "2-1",
             "2-2",
@@ -4928,15 +4983,15 @@
         },
         {
           "anchor": "mid",
-          "x": 258,
-          "y": 918,
+          "x": 267.0,
+          "y": 929.0,
           "text": "2-4",
           "size": 52
         },
         {
           "anchor": "mid",
-          "x": 543,
-          "y": 902,
+          "x": 555.0,
+          "y": 913.0,
           "texts": [
             "2-5",
             "2-6"
@@ -4948,8 +5003,8 @@
         },
         {
           "anchor": "mid",
-          "x": 258,
-          "y": 1034,
+          "x": 269.0,
+          "y": 1046.0,
           "texts": [
             "2-7",
             "2-8",
@@ -4963,60 +5018,61 @@
         {
           "piece": "shared/icon_lock",
           "anchor": "mid",
-          "x": 543,
-          "y": 948,
-          "h": 40,
+          "x": 554.0,
+          "y": 951.0,
+          "h": 48.0,
           "n": 2,
           "dx": 285
         },
         {
           "piece": "shared/icon_lock",
           "anchor": "mid",
-          "x": 258,
-          "y": 1080,
-          "h": 40,
+          "x": 267.0,
+          "y": 1085.0,
+          "h": 50.0,
           "n": 3,
           "dx": 285
         },
         {
           "piece": "journey/boss_card",
           "anchor": "mid",
-          "x": 540,
-          "y": 1211,
+          "x": 543.0,
+          "y": 1233.0,
           "w": 940,
           "h": 170
         },
         {
           "anchor": "mid",
-          "x": 281,
-          "y": 1195,
+          "x": 284.0,
+          "y": 1215.0,
           "text": "2-10",
           "size": 52,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "shared/icon_lock",
           "anchor": "mid",
-          "x": 281,
-          "y": 1245,
-          "h": 44
+          "x": 288.0,
+          "y": 1257.0,
+          "h": 50.6
         },
         {
           "piece": "shared/panel_paper",
           "anchor": "bottom",
-          "x": 540,
-          "y": 1418,
+          "x": 550.0,
+          "y": 1416.0,
           "w": 1010,
           "h": 124
         },
         {
           "piece": "shared/btn_wood_big",
           "anchor": "bottom",
-          "x": 143,
-          "y": 1418,
-          "w": 190,
-          "h": 96,
+          "x": 159.0,
+          "y": 1425.0,
+          "w": 237.5,
+          "h": 120.0,
           "text": "챕터 보상\n(제2장)",
           "size": 26,
           "color": "#fff3d6",
@@ -5064,8 +5120,8 @@
         },
         {
           "anchor": "bottom",
-          "x": 572,
-          "y": 1468,
+          "x": 561.0,
+          "y": 1475.0,
           "texts": [
             "10",
             "20",
@@ -5091,16 +5147,18 @@
           "w": 200,
           "h": 80,
           "text": "2-4",
-          "size": 48,
-          "color": "#2c4a14"
+          "size": 53,
+          "color": "#2c4a14",
+          "tx": 10.0,
+          "ty": 8.0
         },
         {
           "piece": "shared/btn_paper_small",
           "anchor": "bottom",
-          "x": 149,
-          "y": 1622,
-          "w": 160,
-          "h": 50,
+          "x": 176.0,
+          "y": 1637.0,
+          "w": 176.4,
+          "h": 55.1,
           "text": "획득 보상",
           "size": 26
         },
@@ -5113,15 +5171,15 @@
         },
         {
           "anchor": "bottom",
-          "x": 413,
-          "y": 1530,
+          "x": 415.0,
+          "y": 1545.0,
           "text": "권장 전투력",
           "size": 28
         },
         {
           "anchor": "bottom",
-          "x": 551,
-          "y": 1530,
+          "x": 555.0,
+          "y": 1547.0,
           "text": "1,200",
           "size": 34,
           "color": "#b07800"
@@ -5150,8 +5208,8 @@
         },
         {
           "anchor": "bottom",
-          "x": 385,
-          "y": 1612,
+          "x": 392.0,
+          "y": 1628.0,
           "texts": [
             "엽전\n300",
             "정수\n20"
@@ -5171,24 +5229,25 @@
         },
         {
           "anchor": "bottom",
-          "x": 840,
-          "y": 1562,
+          "x": 851.0,
+          "y": 1580.0,
           "text": "전투 시작",
           "size": 44,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "shared/icon_heart",
           "anchor": "bottom",
-          "x": 820,
-          "y": 1614,
-          "h": 34
+          "x": 833.0,
+          "y": 1628.0,
+          "h": 40.4
         },
         {
           "anchor": "bottom",
-          "x": 860,
-          "y": 1614,
+          "x": 871.0,
+          "y": 1631.0,
           "text": "5",
           "size": 32,
           "color": "#fff3d6",
@@ -5227,86 +5286,87 @@
         },
         {
           "text": "천명록",
-          "x": 129,
-          "y": 49,
+          "x": 131.0,
+          "y": 54.0,
           "size": 46,
           "color": "#fff3d6",
-          "outline": "#3a200c"
+          "outline": "#3a200c",
+          "style": "title"
         },
         {
           "piece": "shared/icon_heart",
-          "x": 304,
-          "y": 49,
+          "x": 308.0,
+          "y": 54.0,
           "h": 46
         },
         {
           "text": "30/30",
-          "x": 379,
-          "y": 49,
+          "x": 380.0,
+          "y": 56.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 453,
-          "y": 49,
+          "x": 452.0,
+          "y": 53.0,
           "go": "shop",
-          "h": 41
+          "h": 47.1
         },
         {
           "piece": "shared/icon_coin",
-          "x": 557,
-          "y": 49,
-          "h": 46
+          "x": 557.0,
+          "y": 52.0,
+          "h": 48.3
         },
         {
           "text": "2,480",
-          "x": 631,
-          "y": 49,
+          "x": 638.0,
+          "y": 55.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 694,
-          "y": 49,
+          "x": 708.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 45.1
         },
         {
           "piece": "shared/icon_essence",
-          "x": 809,
-          "y": 49,
-          "h": 46
+          "x": 812.0,
+          "y": 49.0,
+          "h": 55.2
         },
         {
           "text": "120",
-          "x": 884,
-          "y": 49,
+          "x": 881.0,
+          "y": 55.0,
           "size": 32,
           "color": "#fff3d6",
           "outline": "#3a200c"
         },
         {
           "piece": "shared/icon_plus",
-          "x": 935,
-          "y": 49,
+          "x": 932.0,
+          "y": 52.0,
           "go": "shop",
-          "h": 41
+          "h": 47.1
         },
         {
           "piece": "shared/icon_settings",
-          "x": 1016,
-          "y": 49,
+          "x": 1017.0,
+          "y": 51.0,
           "go": "settings",
-          "h": 63
+          "h": 59.8
         },
         {
           "piece": "shared/nav_bar",
-          "x": 539,
-          "y": 1841,
+          "x": 532.0,
+          "y": 1849.0,
           "anchor": "bottom",
           "w": 1080,
           "h": 138
@@ -5321,8 +5381,8 @@
         },
         {
           "piece": "shared/nav_home",
-          "x": 172,
-          "y": 1776,
+          "x": 159.0,
+          "y": 1770.0,
           "anchor": "bottom",
           "go": "home",
           "w": 172
@@ -5336,20 +5396,22 @@
           "size": 40,
           "go": "home",
           "w": 172,
-          "h": 67
+          "h": 67,
+          "tx": 0.0,
+          "ty": -7.0
         },
         {
           "piece": "shared/nav_traits",
-          "x": 419,
-          "y": 1776,
+          "x": 412.0,
+          "y": 1772.0,
           "anchor": "bottom",
           "go": "traits",
           "w": 172
         },
         {
           "piece": "shared/nav_label",
-          "x": 419,
-          "y": 1848,
+          "x": 418.0,
+          "y": 1857.0,
           "anchor": "bottom",
           "text": "특성",
           "size": 40,
@@ -5367,14 +5429,16 @@
         },
         {
           "piece": "shared/nav_label",
-          "x": 666,
-          "y": 1848,
+          "x": 665.0,
+          "y": 1850.0,
           "anchor": "bottom",
           "text": "맵",
-          "size": 40,
+          "size": 46,
           "go": "map",
-          "w": 172,
-          "h": 67
+          "w": 154.8,
+          "h": 60.3,
+          "tx": -13.0,
+          "ty": 13.0
         },
         {
           "piece": "shared/nav_shop",
@@ -5386,14 +5450,14 @@
         },
         {
           "piece": "shared/nav_label",
-          "x": 912,
-          "y": 1848,
+          "x": 904.0,
+          "y": 1859.0,
           "anchor": "bottom",
           "text": "상점",
           "size": 40,
           "go": "shop",
-          "w": 172,
-          "h": 67
+          "w": 163.4,
+          "h": 63.6
         }
       ],
       "top": false,
@@ -5407,8 +5471,8 @@
       "nodes": [
         {
           "piece": "shared/btn_paper_small",
-          "x": 109,
-          "y": 69,
+          "x": 105.0,
+          "y": 73.0,
           "w": 120,
           "h": 80,
           "go": "back"
@@ -5421,23 +5485,25 @@
         },
         {
           "piece": "shared/btn_paper_small",
-          "x": 804,
-          "y": 52,
-          "w": 150,
-          "h": 62,
+          "x": 801.0,
+          "y": 51.0,
+          "w": 172.5,
+          "h": 71.3,
           "text": "음향",
           "size": 30,
           "go": "sound"
         },
         {
           "piece": "shared/btn_paper_small",
-          "x": 987,
-          "y": 52,
-          "w": 160,
-          "h": 62,
+          "x": 983.0,
+          "y": 51.0,
+          "w": 176.0,
+          "h": 68.2,
           "text": "도움말",
           "size": 30,
-          "go": "help"
+          "go": "help",
+          "tx": 25.0,
+          "ty": 1.0
         },
         {
           "piece": "onboarding/title_plate",
@@ -5448,16 +5514,19 @@
           "text": "천명록",
           "size": 100,
           "color": "#fff3d6",
-          "outline": "#5a2c0c"
+          "outline": "#5a2c0c",
+          "style": "title"
         },
         {
           "piece": "shared/nav_label",
-          "x": 540,
-          "y": 300,
-          "w": 440,
-          "h": 66,
+          "x": 540.0,
+          "y": 300.0,
+          "w": 484.0,
+          "h": 72.6,
           "text": "나의 운명을 펼치다.",
-          "size": 34
+          "size": 37,
+          "tx": 0.0,
+          "ty": -5.0
         },
         {
           "piece": "onboarding/form_panel",
@@ -5473,7 +5542,7 @@
           "w": 840,
           "h": 70,
           "text": "태어난 순간, 당신의 수호동물이 깨어납니다.",
-          "size": 32
+          "size": 37
         },
         {
           "piece": "shared/tab_leaf_on",
@@ -5488,7 +5557,9 @@
             "생년월일"
           ],
           "size": 32,
-          "color": "#2c4a14"
+          "color": "#2c4a14",
+          "tx": 6.0,
+          "ty": 3.0
         },
         {
           "piece": "shared/tab_leaf_on",
@@ -5503,7 +5574,9 @@
             "출생 지역"
           ],
           "size": 32,
-          "color": "#2c4a14"
+          "color": "#2c4a14",
+          "tx": 6.0,
+          "ty": 4.0
         },
         {
           "piece": "onboarding/input_field",
@@ -5517,10 +5590,10 @@
         },
         {
           "piece": "onboarding/input_field_alt",
-          "x": 436,
-          "y": 574,
-          "w": 200,
-          "h": 60,
+          "x": 434.0,
+          "y": 579.0,
+          "w": 210.0,
+          "h": 63.0,
           "n": 3,
           "dx": 223,
           "texts": [
@@ -5534,8 +5607,8 @@
         },
         {
           "piece": "shared/btn_gold",
-          "x": 419,
-          "y": 649,
+          "x": 439.0,
+          "y": 650.0,
           "w": 150,
           "h": 56,
           "text": "양력",
@@ -5543,8 +5616,8 @@
         },
         {
           "piece": "shared/btn_paper_small",
-          "x": 606,
-          "y": 649,
+          "x": 628.0,
+          "y": 651.0,
           "w": 150,
           "h": 56,
           "text": "음력",
@@ -5558,17 +5631,17 @@
           "h": 44
         },
         {
-          "x": 870,
-          "y": 649,
+          "x": 874.0,
+          "y": 649.0,
           "text": "윤달",
-          "size": 30
+          "size": 27
         },
         {
           "piece": "onboarding/input_field_alt",
-          "x": 427,
-          "y": 727,
-          "w": 180,
-          "h": 60,
+          "x": 425.0,
+          "y": 731.0,
+          "w": 198.0,
+          "h": 66.0,
           "n": 2,
           "dx": 202,
           "texts": [
@@ -5587,8 +5660,8 @@
           "h": 44
         },
         {
-          "x": 900,
-          "y": 727,
+          "x": 900.0,
+          "y": 733.0,
           "text": "시간 모름",
           "size": 30
         },
@@ -5598,16 +5671,16 @@
           "y": 821,
           "w": 450,
           "h": 62,
-          "text": "대한민국  서울",
-          "size": 30,
+          "text": "대한민국 · 서울",
+          "size": 33,
           "tx": -30
         },
         {
           "piece": "shared/panel_paper_pinned",
-          "x": 540,
-          "y": 1277,
-          "w": 1010,
-          "h": 500
+          "x": 536.0,
+          "y": 1292.0,
+          "w": 1060.5,
+          "h": 525.0
         },
         {
           "piece": "shared/tab_leaf_on",
@@ -5615,9 +5688,11 @@
           "y": 1016,
           "w": 480,
           "h": 92,
-          "text": "나의 명식  미리보기",
+          "text": "나의 명식 · 미리보기",
           "size": 40,
-          "color": "#2c4a14"
+          "color": "#2c4a14",
+          "tx": 5.0,
+          "ty": 3.0
         },
         {
           "piece": "shared/tab_leaf_off",
@@ -5637,36 +5712,38 @@
         },
         {
           "piece": "onboarding/pillar_card_empty",
-          "x": 218,
-          "y": 1205,
-          "h": 132,
+          "x": 220.0,
+          "y": 1208.0,
+          "h": 124.7,
           "n": 4,
           "dx": 214,
           "text": "?",
-          "size": 70,
+          "size": 94,
           "color": "#8a8a8a",
-          "w": 200
+          "w": 189.0
         },
         {
           "piece": "onboarding/pillar_card_empty",
-          "x": 218,
-          "y": 1349,
-          "h": 132,
+          "x": 220.0,
+          "y": 1350.0,
+          "h": 124.7,
           "n": 4,
           "dx": 214,
           "text": "?",
-          "size": 70,
+          "size": 94,
           "color": "#8a8a8a",
-          "w": 200
+          "w": 189.0
         },
         {
           "piece": "onboarding/input_field_alt",
-          "x": 540,
-          "y": 1452,
-          "w": 800,
-          "h": 52,
+          "x": 540.0,
+          "y": 1452.0,
+          "w": 840.0,
+          "h": 54.6,
           "text": "입력한 정보로 생성되는 내 사주(명식)를 미리보는 화면입니다.",
-          "size": 24
+          "size": 24,
+          "tx": 20.0,
+          "ty": 4.0
         },
         {
           "piece": "shared/btn_wood_arrow",
@@ -5676,27 +5753,28 @@
           "w": 680,
           "h": 180,
           "text": "내 사주 확인",
-          "size": 72,
+          "size": 79,
           "tx": -20,
           "color": "#fff3d6",
           "outline": "#3a200c",
-          "go": "home"
+          "go": "home",
+          "style": "title"
         },
         {
           "piece": "shared/btn_paper_small",
           "anchor": "bottom",
-          "x": 528,
-          "y": 1739,
-          "w": 330,
-          "h": 80,
+          "x": 533.0,
+          "y": 1749.0,
+          "w": 396.0,
+          "h": 96.0,
           "text": "나중에 입력",
-          "size": 40,
+          "size": 48,
           "go": "home"
         },
         {
           "anchor": "bottom",
-          "x": 540,
-          "y": 1831,
+          "x": 539.0,
+          "y": 1836.0,
           "text": "게임 속 해석으로 가볍게 즐겨주세요.",
           "size": 28,
           "color": "#fff3d6",
@@ -5704,37 +5782,37 @@
         },
         {
           "piece": "onboarding/dropdown_arrow",
-          "x": 506,
-          "y": 574,
-          "h": 34,
+          "x": 505.0,
+          "y": 576.0,
+          "h": 46.8,
           "n": 3,
           "dx": 223
         },
         {
           "piece": "onboarding/dropdown_arrow",
-          "x": 487,
-          "y": 727,
-          "h": 34,
+          "x": 488.0,
+          "y": 730.0,
+          "h": 42.5,
           "n": 2,
           "dx": 202
         },
         {
           "piece": "onboarding/dropdown_arrow",
-          "x": 755,
-          "y": 821,
-          "h": 34
+          "x": 758.0,
+          "y": 821.0,
+          "h": 53.1
         },
         {
           "piece": "onboarding2/animal_rat_scribe",
-          "x": 946,
-          "y": 872,
-          "w": 241
+          "x": 946.0,
+          "y": 865.0,
+          "w": 228.9
         },
         {
           "text": "子",
-          "x": 896,
-          "y": 916,
-          "size": 36
+          "x": 886.0,
+          "y": 913.0,
+          "size": 45
         }
       ]
     },
@@ -6686,6 +6764,20 @@
         }
       ],
       "nav": false
+    }
+  ],
+  "textStyle": "base",
+  "styles": [
+    {
+      "name": "base",
+      "font": "Fonts/ui_bold"
+    },
+    {
+      "name": "title",
+      "font": "Fonts/ui_bold",
+      "ow": 4,
+      "shadow": "#00000066",
+      "sy": 4
     }
   ]
 }

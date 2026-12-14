@@ -68,3 +68,6 @@ crashlytics-buildid.txt
 # 시뮬레이션 등 임시 빌드 결과
 tools/**/bin/
 tools/**/obj/
+
+# page_check 임시 확인 그림 (2026-12-14)
+ArtConcepts/**/_*

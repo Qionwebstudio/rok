@@ -26,3 +26,11 @@ Add-Type -Path tools/art/Sheet.cs -ReferencedAssemblies System.Drawing
 
 ## hole_fix.cs (2026-12-12)
 동물 그림 구멍 고치기. PowerShell `Add-Type -Path tools/art/hole_fix.cs -ReferencedAssemblies System.Drawing` 뒤 `[Holes]::Check`(몸 안 구멍 빨강 표시) · `[Holes]::Repair`(어두운 구멍 채움·칸 경계 이웃 조각 지움) · `[Holes]::Bucket`(씨앗에서 외곽선까지 원본 색으로 채움, BarR = 외곽선 두께 보강). 좌표는 `측정값.json`(common_scale·shadow_center)으로 원본 시트와 맞춘다.
+
+## 페이지 시안 맞춤 (2026-12-14, AGENTS.md "바깥 페이지 시안 맞춤 기준")
+파이썬 도구는 numpy·opencv-python-headless·Pillow가 필요하다(`python -m pip install numpy opencv-python-headless pillow`). 저장소 루트에서 `python -I`로 실행한다.
+- `page_refs.json`: 페이지마다 정답 시안 경로, "제외"(시안에 없는데 사용자 결정으로 더한 요소 이름).
+- `page_check.py <페이지|all> [--fix] [--map]`: 미리보기와 시안을 요소마다 비교한다. 그림 요소는 배율 0.8~1.25·위치 ±48px에서 시안과 가장 닮은 곳을 찾아 위치 차이·크기 비·닮음(0~1)을 내고, 글자는 글자만 그린 그림을 배율 0.7~1.65로 찾아 글자 크기 비를 낸다. `--fix`는 페이지 노드의 x·y·w·h·scale·size·tx·ty를 고쳐 `Pages.json`에 저장하고 다시 잰다(위·아래 공통 메뉴는 재기만). `--map`은 조각 지도(시안 위 모든 요소 상자 + 분홍 = 시안과 크게 다른 곳). 결과는 `ArtConcepts/<오늘>_페이지시안맞춤-정량검수/`의 `검수-<페이지>.md/.json/.jpg`(왼쪽 시안·오른쪽 지금, 빨간 번호 = 불합격).
+  - 닮음이 낮은 요소는 위치가 아니라 그림 자체가 다르다는 뜻이다. 닮음 0.45 미만은 위치 측정도 믿을 수 없어 `--fix`가 건드리지 않는다. 그런 요소는 `text_erase.py`로 시안에서 다시 오린다.
+- `text_erase.py <시안> <결과.png> --box l,t,r,b --text l,t,r,b [--key auto] [--pad 3~6]`: 시안(1080×1920 좌표)에서 조각을 오려 글자 획만 주변 색으로 메운다. `--key auto`는 조각 바깥 배경을 투명하게. 같은 이름 `-확인.png`(시안 / 지운 자리 / 결과)를 눈으로 본다. 글자 테두리가 얼룩으로 남으면 `--pad`를 5~6으로.
+- `page_preview.ps1 -mode notext|textonly`: 글자 빼고 / 글자만(투명 바탕) 그린다. 글자 스타일(`Pages.json` `styles`: font·size·color·outline·ow·shadow·sx·sy)은 게임(`RokPages.Label`)과 같은 순서로 적용한다(노드 값 > 스타일 > 기본).

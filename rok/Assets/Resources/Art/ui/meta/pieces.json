@@ -2238,6 +2238,21 @@
       "w": 500,
       "h": 144,
       "slice": null
+    },
+    {
+      "name": "map2/sign_chapter_cut",
+      "w": 418,
+      "h": 210
+    },
+    {
+      "name": "map2/arrow_left_cut",
+      "w": 75,
+      "h": 80
+    },
+    {
+      "name": "map2/arrow_right_cut",
+      "w": 76,
+      "h": 80
     }
   ]
 }

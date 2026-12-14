@@ -30,9 +30,11 @@ namespace Rok
         public string tint;
         public string text;
         public string[] texts;          // 반복할 때 칸마다 다른 글자
-        public float size = 36f;
+        public string style;            // 글자 스타일 이름 (PagesData.styles). 아래 글자 값을 적으면 그 값이 스타일보다 앞선다
+        public float size;              // 0이면 스타일 크기, 스타일도 없으면 36
         public string color;
         public string outline;
+        public float ow;                // 테두리 두께 px (0이면 스타일 값, 그것도 없으면 크기 x 0.06)
         public float tx, ty, tw;        // 글자 위치 어긋남, 글자 칸 너비 (0이면 w)
         public string align;            // left·right·center(기본)
         public string go;               // 누르면: 페이지 이름·battle·back
@@ -60,11 +62,21 @@ namespace Rok
         public string startPage = "home";   // battle이면 바로 전투
         public string font;
         public string textColor;
+        public string textStyle;            // style을 적지 않은 글자가 쓰는 스타일 이름
+        public TextStyle[] styles;          // 글자 스타일 (2026-12-14: 시안 글자 굵기·테두리·그림자를 한곳에서 맞춤)
         public string[] navPages;
         public float[] navX;
         public PageNode[] top;
         public PageNode[] nav;
         public PageDef[] pages;
+    }
+
+    // 글자 스타일: 시안에서 잰 글자 높이·색·테두리·그림자. 미리보기(tools/art/page_preview)도 같은 값으로 그린다.
+    [Serializable] public sealed class TextStyle
+    {
+        public string name, font, color, outline, shadow;
+        public float size, ow;          // 크기, 테두리 두께 px
+        public float sx, sy;            // 그림자 어긋남 px (아래가 +)
     }
 
     [Serializable] public sealed class PageScroll
@@ -313,28 +325,50 @@ namespace Rok
             }
         }
 
+        TextStyle StyleOf(PageNode nd)
+        {
+            string name = string.IsNullOrEmpty(nd.style) ? data.textStyle : nd.style;
+            if (!string.IsNullOrEmpty(name) && data.styles != null)
+                foreach (var st in data.styles) if (st.name == name) return st;
+            return null;
+        }
+
+        static string Pick(string a, string b) => string.IsNullOrEmpty(a) ? b : a;
+
         void Label(RectTransform parent, PageNode nd, string s, float w, float h)
         {
+            var st = StyleOf(nd);
+            float size = nd.size > 0f ? nd.size : st != null && st.size > 0f ? st.size : 36f;
             var rt = NewRect("글자", parent);
             rt.anchorMin = rt.anchorMax = new Vector2(.5f, .5f);
             rt.pivot = new Vector2(.5f, .5f);
             float tw = nd.tw > 0f ? nd.tw : Mathf.Max(w, 40f);
-            rt.sizeDelta = new Vector2(tw, Mathf.Max(h, nd.size * 1.6f));
+            rt.sizeDelta = new Vector2(tw, Mathf.Max(h, size * 1.6f));
             rt.anchoredPosition = new Vector2(nd.tx, -nd.ty); // 그림 가운데 기준
             if (nd.flip) rt.localScale = new Vector3(-1f, 1f, 1f);
             var t = rt.gameObject.AddComponent<Text>();
             string path = nd.font;
             if (string.IsNullOrEmpty(path)) foreach (char c in s) if (c >= '\u4e00' && c <= '\u9fff') { path = data.hanjaFont; break; }
+            // 글꼴 순서: 노드 font > 한자가 들면 한자 글꼴 > 스타일 font > 기본 font
+            if (string.IsNullOrEmpty(path) && st != null) path = st.font;
             t.font = string.IsNullOrEmpty(path) ? font : Resources.Load<Font>(path) ?? font;
-            t.text = s; t.fontSize = Mathf.RoundToInt(nd.size > 0f ? nd.size : 36f);
-            t.color = Hex(nd.color ?? data.textColor, new Color(.29f, .17f, .07f));
+            t.text = s; t.fontSize = Mathf.RoundToInt(size);
+            t.color = Hex(Pick(nd.color, Pick(st?.color, data.textColor)), new Color(.29f, .17f, .07f));
             t.alignment = nd.align == "left" ? TextAnchor.MiddleLeft : nd.align == "right" ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
-            if (!string.IsNullOrEmpty(nd.outline)) {
-                var o = rt.gameObject.AddComponent<Outline>();
-                o.effectColor = Hex(nd.outline, Color.black);
-                float d = Mathf.Max(1.5f, nd.size * .06f); o.effectDistance = new Vector2(d, -d);
+            string outline = Pick(nd.outline, st?.outline);
+            if (!string.IsNullOrEmpty(outline)) {
+                float d = nd.ow > 0f ? nd.ow : st != null && st.ow > 0f ? st.ow : Mathf.Max(1.5f, size * .06f);
+                var oc = Hex(outline, Color.black);
+                var o = rt.gameObject.AddComponent<Outline>(); o.effectColor = oc; o.effectDistance = new Vector2(d, -d);
+                if (d >= 3f) { var o2 = rt.gameObject.AddComponent<Outline>(); o2.effectColor = oc; o2.effectDistance = new Vector2(d * .5f, -d * .5f); }
+            }
+            // 그림자는 테두리 뒤에 붙여 테두리까지 함께 드리운다
+            if (st != null && !string.IsNullOrEmpty(st.shadow)) {
+                var sh = rt.gameObject.AddComponent<Shadow>();
+                sh.effectColor = Hex(st.shadow, new Color(0f, 0f, 0f, .5f));
+                sh.effectDistance = new Vector2(st.sx, -(st.sy != 0f ? st.sy : Mathf.Max(2f, size * .06f)));
             }
         }
 
