@@ -5,6 +5,7 @@
 ## 필요할 때만 읽는 문서
 - `docs/DESIGN.md`: 원형 전장 기획 논의 전체(합의/제안/기각과 이유). 기획을 이어갈 때 먼저 읽는다.
 - `docs/simulations.md`: 기획 시뮬레이션 결과.
+- `docs/FUN.md`: 재미 규칙 10개(논문·책·강연 출처). 새 기능·숫자를 정할 때 비춰 본다.
 - `docs/CODING.md`: 코딩 형식과 Unity 작업 방식(천명록에서 가져옴). 코드 구조를 만들거나 바꿀 때 읽는다.
 
 ## 작업 규칙
@@ -44,7 +45,7 @@
 ## 폴더 지도
 ```
 /                          git 루트 (AGENTS.md, CLAUDE.md, HANDOFF.md, docs/)
-├─ docs/                   DESIGN.md(기획), simulations.md, CODING.md
+├─ docs/                   DESIGN.md(기획), simulations.md, CODING.md, FUN.md(재미 규칙)
 ├─ tools/art/              그림 분리·측정 도구 (덩어리 분리, 시트 칸 측정·맞춤, README)
 ├─ tools/sim/               밸런스 시뮬레이터 (RokRun.cs를 그대로 돌림, Unity 내장 dotnet으로 실행)
 ├─ tools/unity/            Unity 프로젝트에 넣을 파일 (ArtImport.cs → Assets/Editor/)
