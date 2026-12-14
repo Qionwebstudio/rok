@@ -1708,75 +1708,9 @@
       "h": 287
     },
     {
-      "name": "traits2/card_animal",
-      "w": 250,
-      "h": 291,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/card_animal_locked",
-      "w": 250,
-      "h": 291,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
       "name": "traits2/card_select_glow",
       "w": 257,
       "h": 298,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/tab_tray",
-      "w": 395,
-      "h": 121,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/tab_on",
-      "w": 320,
-      "h": 125,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/tab_off",
-      "w": 319,
-      "h": 122,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/card_stat",
-      "w": 292,
-      "h": 181,
       "slice": [
         35,
         35,
@@ -1791,28 +1725,6 @@
       "slice": [
         35,
         35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/row_trait",
-      "w": 407,
-      "h": 103,
-      "slice": [
-        35,
-        35,
-        35,
-        35
-      ]
-    },
-    {
-      "name": "traits2/row_trait_locked",
-      "w": 405,
-      "h": 103,
-      "slice": [
-        35,
-        95,
         35,
         35
       ]
@@ -1882,11 +1794,6 @@
         35,
         35
       ]
-    },
-    {
-      "name": "traits2/emblem_medallion",
-      "w": 377,
-      "h": 197
     },
     {
       "name": "traits2/title_cloud_deco",
@@ -2141,15 +2048,160 @@
       "slice": null
     },
     {
-      "name": "traits2/nav_tray",
-      "w": 1088,
-      "h": 214,
+      "name": "traits2/screen_frame",
+      "w": 1080,
+      "h": 1920,
+      "slice": null
+    },
+    {
+      "name": "traits2/emblem_medallion",
+      "w": 600,
+      "h": 219,
+      "slice": null
+    },
+    {
+      "name": "traits2/stage_stone",
+      "w": 800,
+      "h": 142,
+      "slice": null
+    },
+    {
+      "name": "traits2/card_animal",
+      "w": 252,
+      "h": 316,
       "slice": [
-        90,
-        90,
-        30,
-        30
+        42,
+        42,
+        42,
+        42
       ]
+    },
+    {
+      "name": "traits2/card_animal_locked",
+      "w": 253,
+      "h": 316,
+      "slice": [
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "traits2/nav_tile_off",
+      "w": 249,
+      "h": 171,
+      "slice": [
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "traits2/nav_tile_on",
+      "w": 252,
+      "h": 173,
+      "slice": [
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "traits2/tab_on",
+      "w": 328,
+      "h": 96,
+      "slice": [
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "traits2/tab_off",
+      "w": 311,
+      "h": 86,
+      "slice": [
+        41,
+        41,
+        41,
+        41
+      ]
+    },
+    {
+      "name": "traits2/tab_tray",
+      "w": 473,
+      "h": 103,
+      "slice": [
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "traits2/label_leaf",
+      "w": 326,
+      "h": 73,
+      "slice": [
+        65,
+        65,
+        20,
+        20
+      ]
+    },
+    {
+      "name": "traits2/card_stat",
+      "w": 260,
+      "h": 140,
+      "slice": [
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "traits2/row_trait",
+      "w": 430,
+      "h": 68,
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "traits2/row_trait_locked",
+      "w": 429,
+      "h": 68,
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "traits2/nav_tray",
+      "w": 328,
+      "h": 133,
+      "slice": [
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "traits2/logo_cheongmyeong",
+      "w": 640,
+      "h": 248,
+      "slice": null
     },
     {
       "name": "traits2/bg_traits_list",
@@ -2161,6 +2213,30 @@
       "name": "traits2/bg_traits_detail",
       "w": 1080,
       "h": 1920,
+      "slice": null
+    },
+    {
+      "name": "traits2/badge_water_round",
+      "w": 158,
+      "h": 160,
+      "slice": null
+    },
+    {
+      "name": "traits2/icon_lock_simple",
+      "w": 145,
+      "h": 160,
+      "slice": null
+    },
+    {
+      "name": "traits2/icon_back_chevron",
+      "w": 115,
+      "h": 160,
+      "slice": null
+    },
+    {
+      "name": "traits2/cloud_stage",
+      "w": 500,
+      "h": 144,
       "slice": null
     }
   ]

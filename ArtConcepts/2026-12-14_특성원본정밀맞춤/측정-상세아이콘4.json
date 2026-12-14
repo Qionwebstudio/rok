@@ -1,0 +1,38 @@
+[
+  {
+    "name": "badge_water_round",
+    "box": [
+      233,
+      107,
+      524,
+      402
+    ]
+  },
+  {
+    "name": "icon_lock_simple",
+    "box": [
+      1122,
+      116,
+      1356,
+      375
+    ]
+  },
+  {
+    "name": "icon_back_chevron",
+    "box": [
+      279,
+      526,
+      482,
+      812
+    ]
+  },
+  {
+    "name": "cloud_stage",
+    "box": [
+      787,
+      517,
+      1647,
+      760
+    ]
+  }
+]

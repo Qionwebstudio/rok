@@ -1,0 +1,492 @@
+[
+  {
+    "name": "home2/bar_fill_cyan",
+    "w": 390,
+    "h": 139,
+    "slice": [
+      30,
+      30,
+      30,
+      30
+    ]
+  },
+  {
+    "name": "home2/bar_frame_dark",
+    "w": 395,
+    "h": 138,
+    "slice": [
+      30,
+      30,
+      30,
+      30
+    ]
+  },
+  {
+    "name": "shared2/btn_settings_round",
+    "w": 265,
+    "h": 267
+  },
+  {
+    "name": "shared2/icon_coin2",
+    "w": 268,
+    "h": 268
+  },
+  {
+    "name": "shared2/icon_droplet",
+    "w": 255,
+    "h": 284
+  },
+  {
+    "name": "shared2/icon_heart2",
+    "w": 288,
+    "h": 253
+  },
+  {
+    "name": "shared2/icon_plus_green",
+    "w": 263,
+    "h": 267
+  },
+  {
+    "name": "shared2/label_pill",
+    "w": 309,
+    "h": 114,
+    "slice": [
+      30,
+      30,
+      30,
+      30
+    ]
+  },
+  {
+    "name": "shared2/nav5_codex",
+    "w": 308,
+    "h": 201
+  },
+  {
+    "name": "shared2/nav5_home",
+    "w": 280,
+    "h": 232
+  },
+  {
+    "name": "shared2/nav5_quest",
+    "w": 239,
+    "h": 235
+  },
+  {
+    "name": "shared2/nav5_shop",
+    "w": 280,
+    "h": 212
+  },
+  {
+    "name": "shared2/nav5_traits",
+    "w": 273,
+    "h": 215
+  },
+  {
+    "name": "shared2/res_pill",
+    "w": 303,
+    "h": 103,
+    "slice": [
+      30,
+      30,
+      30,
+      30
+    ]
+  },
+  {
+    "name": "traits2/animal_dog_card",
+    "w": 262,
+    "h": 201
+  },
+  {
+    "name": "traits2/animal_dragon_card",
+    "w": 280,
+    "h": 226
+  },
+  {
+    "name": "traits2/animal_goat_card",
+    "w": 258,
+    "h": 214
+  },
+  {
+    "name": "traits2/animal_horse_card",
+    "w": 271,
+    "h": 217
+  },
+  {
+    "name": "traits2/animal_monkey_card",
+    "w": 273,
+    "h": 209
+  },
+  {
+    "name": "traits2/animal_ox_card",
+    "w": 263,
+    "h": 196
+  },
+  {
+    "name": "traits2/animal_pig_card",
+    "w": 258,
+    "h": 200
+  },
+  {
+    "name": "traits2/animal_rabbit_card",
+    "w": 251,
+    "h": 216
+  },
+  {
+    "name": "traits2/animal_rat_card",
+    "w": 249,
+    "h": 200
+  },
+  {
+    "name": "traits2/animal_rooster_card",
+    "w": 259,
+    "h": 216
+  },
+  {
+    "name": "traits2/animal_snake_card",
+    "w": 258,
+    "h": 207
+  },
+  {
+    "name": "traits2/animal_tiger_card",
+    "w": 265,
+    "h": 200
+  },
+  {
+    "name": "traits2/badge_water_round",
+    "w": 158,
+    "h": 160,
+    "slice": null
+  },
+  {
+    "name": "traits2/bar_fill_green",
+    "w": 441,
+    "h": 140,
+    "slice": [
+      30,
+      30,
+      30,
+      30
+    ]
+  },
+  {
+    "name": "traits2/bg_traits_detail",
+    "w": 1080,
+    "h": 1920,
+    "slice": null
+  },
+  {
+    "name": "traits2/bg_traits_list",
+    "w": 1080,
+    "h": 1920,
+    "slice": null
+  },
+  {
+    "name": "traits2/btn_grey",
+    "w": 291,
+    "h": 117,
+    "slice": [
+      35,
+      35,
+      35,
+      35
+    ]
+  },
+  {
+    "name": "traits2/btn_teal",
+    "w": 300,
+    "h": 118,
+    "slice": [
+      35,
+      35,
+      35,
+      35
+    ]
+  },
+  {
+    "name": "traits2/card_animal",
+    "w": 252,
+    "h": 316,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  },
+  {
+    "name": "traits2/card_animal_locked",
+    "w": 253,
+    "h": 316,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  },
+  {
+    "name": "traits2/card_select_glow",
+    "w": 257,
+    "h": 298,
+    "slice": [
+      35,
+      35,
+      35,
+      35
+    ]
+  },
+  {
+    "name": "traits2/card_stat",
+    "w": 260,
+    "h": 140,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  },
+  {
+    "name": "traits2/cloud_stage",
+    "w": 500,
+    "h": 144,
+    "slice": null
+  },
+  {
+    "name": "traits2/emblem_medallion",
+    "w": 600,
+    "h": 219,
+    "slice": null
+  },
+  {
+    "name": "traits2/icon_arrow_up",
+    "w": 188,
+    "h": 213
+  },
+  {
+    "name": "traits2/icon_back_chevron",
+    "w": 115,
+    "h": 160,
+    "slice": null
+  },
+  {
+    "name": "traits2/icon_cloud_spirit",
+    "w": 279,
+    "h": 184
+  },
+  {
+    "name": "traits2/icon_feather",
+    "w": 223,
+    "h": 208
+  },
+  {
+    "name": "traits2/icon_lock_simple",
+    "w": 145,
+    "h": 160,
+    "slice": null
+  },
+  {
+    "name": "traits2/icon_paw",
+    "w": 270,
+    "h": 205
+  },
+  {
+    "name": "traits2/icon_puzzle_empty",
+    "w": 165,
+    "h": 168,
+    "slice": null
+  },
+  {
+    "name": "traits2/icon_star4",
+    "w": 226,
+    "h": 292
+  },
+  {
+    "name": "traits2/icon_sword",
+    "w": 221,
+    "h": 196
+  },
+  {
+    "name": "traits2/icon_target",
+    "w": 232,
+    "h": 211
+  },
+  {
+    "name": "traits2/label_leaf",
+    "w": 326,
+    "h": 73,
+    "slice": [
+      65,
+      65,
+      20,
+      20
+    ]
+  },
+  {
+    "name": "traits2/logo_cheongmyeong",
+    "w": 640,
+    "h": 248,
+    "slice": null
+  },
+  {
+    "name": "traits2/nav_tile_off",
+    "w": 249,
+    "h": 171,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  },
+  {
+    "name": "traits2/nav_tile_on",
+    "w": 252,
+    "h": 173,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  },
+  {
+    "name": "traits2/nav_tray",
+    "w": 328,
+    "h": 133,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  },
+  {
+    "name": "traits2/panel_bottom",
+    "w": 428,
+    "h": 168,
+    "slice": [
+      35,
+      35,
+      35,
+      35
+    ]
+  },
+  {
+    "name": "traits2/panel_skill",
+    "w": 420,
+    "h": 187,
+    "slice": [
+      35,
+      35,
+      35,
+      35
+    ]
+  },
+  {
+    "name": "traits2/pill_lv_cyan",
+    "w": 249,
+    "h": 96,
+    "slice": [
+      35,
+      35,
+      35,
+      35
+    ]
+  },
+  {
+    "name": "traits2/pill_lv_grey",
+    "w": 259,
+    "h": 99,
+    "slice": [
+      35,
+      35,
+      35,
+      35
+    ]
+  },
+  {
+    "name": "traits2/puzzle_rat_face",
+    "w": 293,
+    "h": 287
+  },
+  {
+    "name": "traits2/row_trait",
+    "w": 430,
+    "h": 68,
+    "slice": [
+      32,
+      32,
+      32,
+      32
+    ]
+  },
+  {
+    "name": "traits2/row_trait_locked",
+    "w": 429,
+    "h": 68,
+    "slice": [
+      32,
+      32,
+      32,
+      32
+    ]
+  },
+  {
+    "name": "traits2/screen_frame",
+    "w": 1080,
+    "h": 1920,
+    "slice": null
+  },
+  {
+    "name": "traits2/skill_water_drop",
+    "w": 257,
+    "h": 234
+  },
+  {
+    "name": "traits2/skill_water_wave",
+    "w": 256,
+    "h": 235
+  },
+  {
+    "name": "traits2/stage_stone",
+    "w": 800,
+    "h": 142,
+    "slice": null
+  },
+  {
+    "name": "traits2/tab_off",
+    "w": 311,
+    "h": 86,
+    "slice": [
+      41,
+      41,
+      41,
+      41
+    ]
+  },
+  {
+    "name": "traits2/tab_on",
+    "w": 328,
+    "h": 96,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  },
+  {
+    "name": "traits2/tab_tray",
+    "w": 473,
+    "h": 103,
+    "slice": [
+      42,
+      42,
+      42,
+      42
+    ]
+  }
+]
